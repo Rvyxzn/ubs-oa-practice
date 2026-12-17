@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Online Assessment Practice – UBS-style</title>
+<style>
+  :root{
+    --bg:#f6f5f3; --card:#fff; --ink:#1d1d1f; --muted:#6b6b70; --line:#e3e1dc;
+    --accent:#c8102e; --accent-soft:#f9e3e6; --ok:#1f7a4d; --ok-soft:#e2f3ea; --bad:#b42318; --bad-soft:#fde8e6;
+    --c1:#0b2a5b; --c2:#8ec5ea; --c3:#2f78b7; --c4:#f08a3c; --c5:#cfd3d8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+  header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+  .hwrap{max-width:1040px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:12px 20px}
+  .brand{font-weight:700;letter-spacing:.2px}
+  .brand span{color:var(--accent)}
+  nav{margin-left:auto;display:flex;gap:4px}
+  nav button{background:none;border:0;padding:8px 12px;border-radius:8px;cursor:pointer;font:inherit;color:var(--muted)}
+  nav button.on,nav button:hover{background:var(--bg);color:var(--ink)}
+  main{max-width:1040px;margin:0 auto;padding:24px 20px 80px}
+  h1{font-size:26px;margin:4px 0 6px} h2{font-size:19px;margin:28px 0 10px} h3{font-size:16px;margin:18px 0 6px}
+  p{margin:6px 0 10px}
+  .muted{color:var(--muted)} .small{font-size:13px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .card h3{margin-top:0}
+  .pill{display:inline-block;font-size:12px;padding:2px 9px;border-radius:99px;background:var(--bg);border:1px solid var(--line);margin:0 4px 4px 0;color:var(--muted)}
+  .pill.red{background:var(--accent-soft);border-color:#f3c3ca;color:var(--accent)}
+  .btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;padding:9px 15px;border-radius:9px;cursor:pointer;font:inherit;color:var(--ink)}
+  .btn:hover{border-color:#bdbab3}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.primary:hover{filter:brightness(.93)}
+  .btn:disabled{opacity:.45;cursor:default}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .soon{opacity:.6}
+  table.hist{width:100%;border-collapse:collapse;font-size:14px}
+  table.hist td,table.hist th{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}
+  .notice{background:#fff8e6;border:1px solid #f1dfa8;border-radius:10px;padding:10px 14px;font-size:14px}
+
+  /* test shell */
+  .tbar{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:14px}
+  .tbar .title{font-weight:600}
+  .timer{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:600;padding:3px 10px;border-radius:7px;background:var(--bg)}
+  .timer.low{background:var(--bad-soft);color:var(--bad)}
+  .count{font-variant-numeric:tabular-nums;color:var(--muted)}
+  .stage{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+  .tabs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
+  .tabs button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;cursor:pointer;font:inherit;font-size:13px;color:var(--muted)}
+  .tabs button.on{background:#55565a;border-color:#55565a;color:#fff}
+  .sheet{min-height:330px;display:flex;flex-direction:column;align-items:center}
+  .sheet h4{margin:4px 0 8px;font-weight:600}
+  table.data{border-collapse:collapse;font-size:14px;min-width:420px}
+  table.data th{background:#d9d9db;font-weight:500;text-align:left;padding:7px 12px}
+  table.data td{padding:6px 12px;border-bottom:1px solid #eee}
+  table.data td.n,table.data th.n{text-align:right;font-variant-numeric:tabular-nums}
+  table.data tr.tot td{font-weight:600;border-top:2px solid #bbb}
+  .statement{font-size:16px;margin:18px 4px 6px;min-height:48px}
+  .choices{display:flex;gap:14px;justify-content:center;margin:16px 0 4px;flex-wrap:wrap}
+  .choice{min-width:150px;padding:11px 16px;border:1px solid var(--line);border-radius:8px;background:#f0f0f1;cursor:pointer;font:inherit;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+  .choice:hover{background:#e7e7e9}
+  .choice.sel{background:var(--accent);border-color:var(--accent);color:#fff}
+  .choice.right{background:var(--ok);border-color:var(--ok);color:#fff}
+  .choice.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+  .navrow{display:flex;gap:8px;align-items:center;margin-top:16px;flex-wrap:wrap}
+  .navrow .spacer{flex:1}
+  .qgrid{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .qgrid button{width:34px;height:34px;border-radius:7px;border:1px solid var(--line);background:#fff;cursor:pointer;font:inherit;font-size:13px}
+  .qgrid button.ans{background:#e9e9eb}
+  .qgrid button.cur{outline:2px solid var(--accent)}
+  .feedback{margin-top:12px;padding:10px 14px;border-radius:10px;font-size:14px}
+  .feedback.ok{background:var(--ok-soft)} .feedback.bad{background:var(--bad-soft)} .feedback.half{background:#fff4d6}
+  .calc{display:flex;gap:6px;align-items:center;font-size:13px}
+  .calc input{width:170px;padding:5px 8px;border:1px solid var(--line);border-radius:6px;font:inherit}
+  .calc output{min-width:70px;font-variant-numeric:tabular-nums;font-weight:600}
+  kbd{font-size:11px;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 4px;background:#fff}
+
+  /* inductive */
+  .figs{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+  .fig{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;padding:8px;border-radius:10px;border:2px solid transparent}
+  .fig.sel{border-color:var(--accent);background:var(--accent-soft)}
+  .fig.right{border-color:var(--ok);background:var(--ok-soft)}
+  .fig.wrong{border-color:var(--bad);background:var(--bad-soft)}
+  .fig b{font-size:14px}
+
+  /* results */
+  .score{font-size:44px;font-weight:700;line-height:1}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .stat .k{font-size:12px;color:var(--muted)} .stat .v{font-size:22px;font-weight:700}
+  .rev{border-top:1px solid var(--line);padding:12px 0}
+  .tag{font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px}
+  .tag.ok{background:var(--ok-soft);color:var(--ok)} .tag.bad{background:var(--bad-soft);color:var(--bad)} .tag.skip{background:var(--bg);color:var(--muted)}
+  .tag.half{background:#fff4d6;color:#8a6100} .tag.you{background:#e8eefc;color:#2b4aa0}
+  .pill.amber{background:#fff4d6;border-color:#f1dfa8;color:#8a6100}
+  details summary{cursor:pointer;color:var(--accent);font-size:14px}
+
+  /* verbal */
+  .passage{background:#fafaf8;border:1px solid var(--line);border-radius:10px;padding:14px 20px;max-width:760px;margin:0 auto}
+  .passage h4{margin:0 0 6px}
+  .passage p{margin:0;line-height:1.65}
+
+  /* sjt */
+  .scenario{font-size:16px;background:#fafaf8;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:12px 16px}
+  table.sjt{width:100%;border-collapse:collapse}
+  table.sjt td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+  table.sjt td.lt{width:28px;font-weight:700;color:var(--muted)}
+  table.sjt td.pk{width:84px;text-align:center}
+  .mini{border:1px solid var(--line);background:#f0f0f1;border-radius:7px;padding:6px 10px;cursor:pointer;font:inherit;font-size:13px;min-width:66px}
+  .mini:hover{background:#e7e7e9}
+  .mini.sel{background:var(--accent);border-color:var(--accent);color:#fff}
+  .mini.right{background:var(--ok);border-color:var(--ok);color:#fff}
+  .mini.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+
+  /* guide */
+  .guide li{margin:4px 0}
+  .guide table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+  .guide td,.guide th{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top;background:#fff}
+  .guide th{background:#efeeea}
+</style>
+</head>
+<body>
+<header><div class="hwrap">
+  <div class="brand">OA<span>·</span>Practice <span class="muted small" style="font-weight:400">UBS-style</span></div>
+  <nav>
+    <button data-go="home" class="on">Practice</button>
+    <button data-go="guide">Guide</button>
+  </nav>
+</div></header>
+<main id="app"></main>
+
+<script>
+/* ================= utilities ================= */
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const rint = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const sample = (a, n) => shuffle(a).slice(0, n);
+const sum = a => a.reduce((x, y) => x + y, 0);
+const fmt = n => Math.round(n).toLocaleString('en-GB');
+const f1 = n => (Math.round(n * 10) / 10).toFixed(1);
+const range = (a, b) => { const r = []; for (let i = a; i <= b; i++) r.push(i); return r; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const mmss = s => { s = Math.max(0, Math.round(s)); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
+const lc = s => s.startsWith('R&D') ? s : s[0].toLowerCase() + s.slice(1);
+
+let activeTimer = null;
+function stopTimer() { if (activeTimer) { clearInterval(activeTimer); activeTimer = null; } document.onkeydown = null; }
+
+/* ================= history ================= */
+const HKEY = 'oa_practice_history_v1';
+let memHist = []; // fallback when localStorage is unavailable (e.g. some sandboxed previews)
+const loadHist = () => { try { return JSON.parse(localStorage.getItem(HKEY)) || []; } catch { return memHist; } };
+const saveHist = r => { const h = loadHist(); h.unshift(r); memHist = h.slice(0, 100); try { localStorage.setItem(HKEY, JSON.stringify(memHist)); } catch { } };
+const clearHist = () => { memHist = []; try { localStorage.removeItem(HKEY); } catch { } };
+
+/* ================= NUMERICAL: data generation ================= */
+const REGIONS = ['Germany', 'Europe (excl. Germany)', 'Asia/Pacific', 'Americas', 'Others'];
+const REGION_RANGE = { 'Germany': [15, 30], 'Europe (excl. Germany)': [12, 30], 'Asia/Pacific': [10, 25], 'Americas': [5, 15], 'Others': [1, 6] };
+const COST_RANGE = { 'Personnel costs': [9000, 14000], 'Material costs': [800, 2500], 'Energy costs': [150, 700], 'Depreciation costs': [1500, 2600], 'External services costs': [500, 1300], 'Administration costs': [500, 1000], 'R&D costs': [600, 4000], 'Marketing costs': [2000, 3500] };
+
+function genCompany() {
+  const name = pick(['Evergreen Ltd', 'Northwind plc', 'Bluehaven Group', 'Kestrel Holdings', 'Aurelia Ltd', 'Meridian plc']);
+  const comps = sample(['Roger & Tample Inc.', 'Beaumetics', 'Stratus', 'Lumio', 'Vantage Co.', 'Halden AG'], 3);
+  const c = { name, comps };
+  // Revenues FY6..FY4
+  c.revYears = [6, 5, 4];
+  c.products = sample(['Wound care', 'Cleaning products', 'Adhesives', 'Skin care', 'Hair care', 'Fragrances', 'Oral care', 'Baby care'], 6);
+  c.rev = {};
+  c.products.forEach(p => { const base = rint(1500, 9000); c.rev[p] = {}; c.revYears.forEach(y => c.rev[p][y] = Math.max(300, Math.round(base * (0.7 + Math.random() * 0.6)))); });
+  // Costs FY7..FY5 (deliberately different years from revenues)
+  c.costYears = [7, 6, 5];
+  c.costRows = Object.keys(COST_RANGE);
+  c.cost = {};
+  c.costRows.forEach(r => { c.cost[r] = {}; c.costYears.forEach(y => c.cost[r][y] = rint(...COST_RANGE[r])); });
+  // Market shares (one segment, one year)
+  c.segment = pick(['Skin care', 'Hair care', 'Fragrances', 'Body care']);
+  c.mktCos = [name, ...comps];
+  let parts;
+  do { parts = [rint(15, 48), rint(10, 40), rint(5, 25)]; } while (100 - sum(parts) < 1);
+  parts.push(100 - sum(parts));
+  parts = shuffle(parts);
+  c.mkt = {}; c.mktCos.forEach((k, i) => c.mkt[k] = parts[i]);
+  c.vol = rint(200, 950) * 1000;
+  // Employees FY2..FY6 (thousands)
+  c.years5 = [2, 3, 4, 5, 6];
+  c.regions = REGIONS;
+  c.emp = {};
+  REGIONS.forEach(r => { c.emp[r] = {}; c.years5.forEach(y => c.emp[r][y] = rint(...REGION_RANGE[r])); });
+  // Equity return FY2..FY6 (%)
+  c.eqCos = [name, comps[0], comps[1]];
+  c.eq = {};
+  c.eqCos.forEach(k => { c.eq[k] = {}; c.years5.forEach(y => c.eq[k][y] = +(3 + Math.random() * 22).toFixed(1)); });
+  // Forecast: two product ranges' market share
+  c.ranges = sample(['Young Beauty', 'Man', 'Sensitive', 'Pure', 'Active'], 2);
+  c.periods = ['FY', 'FY+1', 'FY+2'];
+  c.fc = {};
+  c.ranges.forEach(r => { c.fc[r] = {}; c.periods.forEach(p => c.fc[r][p] = rint(24, 54) / 2); });
+  return c;
+}
+
+/* statement templates: s=sheet, w=which answers it can produce, g=generator (return undefined to retry) */
+const TPL = [
+  /* ---- Employees ---- */
+  { s: 'emp', w: 'TF', g: (c, w) => {
+    const [a, b] = sample(c.years5, 2).sort((x, y) => x - y);
+    const ta = sum(c.regions.map(r => c.emp[r][a])), tb = sum(c.regions.map(r => c.emp[r][b]));
+    const d = tb - ta; if (!d) return;
+    const word = d > 0 ? 'fewer' : 'more', actual = Math.abs(d) * 1000;
+    let claim = actual;
+    if (w === 'F') { claim = actual + pick([-1, 1]) * rint(3, 6) * 1000; if (claim <= 0) claim = actual + rint(3, 6) * 1000; }
+    return { text: `In total, ${c.name} employed around ${fmt(claim)} ${word} employees across all regions in fiscal year ${a} than in fiscal year ${b}.`,
+      exp: `Employees: FY${a} total = ${c.regions.map(r => c.emp[r][a]).join(' + ')} = ${ta}k. FY${b} total = ${c.regions.map(r => c.emp[r][b]).join(' + ')} = ${tb}k. So FY${a} had ${fmt(actual)} ${word}.` };
+  } },
+  { s: 'emp', w: 'TF', g: (c, w) => {
+    const y = pick(c.years5), r = pick(c.regions);
+    const t = sum(c.regions.map(q => c.emp[q][y])), sh = c.emp[r][y] / t * 100;
+    const more = Math.random() < .5;
+    const X = more ? (w === 'T' ? Math.floor(sh) - rint(1, 3) : Math.ceil(sh) + rint(2, 5)) : (w === 'T' ? Math.ceil(sh) + rint(1, 3) : Math.floor(sh) - rint(2, 5));
+    if (X <= 0) return;
+    return { text: `In fiscal year ${y}, the region ${r} accounted for ${more ? 'more' : 'less'} than ${X}% of all ${c.name} employees.`,
+      exp: `Employees, FY${y}: ${r} = ${c.emp[r][y]}k out of ${t}k total = ${f1(sh)}%.` };
+  } },
+  { s: 'emp', w: 'TF', g: (c, w) => {
+    const y = pick(c.years5); let [r1, r2] = sample(c.regions, 2);
+    if (c.emp[r1][y] === c.emp[r2][y]) return;
+    if ((c.emp[r1][y] > c.emp[r2][y]) !== (w === 'T')) [r1, r2] = [r2, r1];
+    return { text: `In fiscal year ${y}, more people worked for ${c.name} in ${r1} than in ${r2}.`,
+      exp: `Employees, FY${y}: ${r1} = ${c.emp[r1][y]}k, ${r2} = ${c.emp[r2][y]}k.` };
+  } },
+  { s: 'emp', w: 'TF', g: (c, w) => {
+    const r = pick(c.regions); const [a, b] = sample(c.years5, 2).sort((x, y) => x - y);
+    const va = c.emp[r][a], vb = c.emp[r][b];
+    const truth = Math.abs(va * 2 - vb) <= 1;
+    if (truth !== (w === 'T')) return;
+    return { text: `In fiscal year ${a}, ${c.name} employed only about half as many people in ${r} as in fiscal year ${b}.`,
+      exp: `Employees, ${r}: FY${a} = ${va}k, FY${b} = ${vb}k. Half of ${vb}k is ${vb / 2}k${truth ? ' – close enough to ' + va + 'k.' : ', not ' + va + 'k.'}` };
+  } },
+  { s: 'emp', w: 'C', g: c => { const [a, b] = sample(c.years5, 2).sort((x, y) => x - y); return pick([
+    { text: `${c.name} employed approximately the same number of trainees in Germany in fiscal years ${a} and ${b}.`, exp: `The Employees sheet gives total headcount by region only – trainees are not broken out.` },
+    { text: `In fiscal year 7, more than 20,000 people worked for ${c.name} in Germany.`, exp: `The Employees sheet covers fiscal years 2–6 only.` },
+    { text: `Average salaries in Asia/Pacific rose between fiscal years ${a} and ${b}.`, exp: `No salary data appears on any sheet – only headcount.` }]); } },
+
+  /* ---- Equity return ---- */
+  { s: 'eq', w: 'TF', g: (c, w) => {
+    const co = pick(c.eqCos); const [a, b] = sample(c.years5, 2);
+    const r = c.eq[co][a] / c.eq[co][b];
+    if (Math.abs(r - 2) < .15 || (r > 2) !== (w === 'T')) return;
+    return { text: `The equity return of ${co} was more than twice as high in fiscal year ${a} as in fiscal year ${b}.`,
+      exp: `Equity return, ${co}: FY${a} = ${c.eq[co][a]}%, FY${b} = ${c.eq[co][b]}%. Ratio = ${r.toFixed(2)}×.` };
+  } },
+  { s: 'eq', w: 'TF', g: (c, w) => {
+    const y = pick(c.years5), co = pick(c.eqCos);
+    const vals = c.eqCos.map(k => c.eq[k][y]), mx = Math.max(...vals);
+    if (vals.filter(v => v === mx).length > 1 || (c.eq[co][y] === mx) !== (w === 'T')) return;
+    return { text: `In fiscal year ${y}, ${co} achieved the highest equity return of the three companies shown.`,
+      exp: `Equity return, FY${y}: ${c.eqCos.map(k => `${k} ${c.eq[k][y]}%`).join(', ')}.` };
+  } },
+  { s: 'eq', w: 'TF', g: (c, w) => {
+    const co = pick(c.eqCos), a = rint(2, 4), b = rint(a + 2, 6);
+    let up = true; for (let y = a; y < b; y++) if (c.eq[co][y + 1] <= c.eq[co][y]) up = false;
+    if (up !== (w === 'T')) return;
+    return { text: `The equity return of ${co} increased in every year from fiscal year ${a} to fiscal year ${b}.`,
+      exp: `Equity return, ${co}: ${range(a, b).map(y => `FY${y} ${c.eq[co][y]}%`).join(' → ')}.` };
+  } },
+  { s: 'eq', w: 'C', g: c => { const co = pick(c.eqCos.slice(1)), y = pick(c.years5); return pick([
+    { text: `In fiscal year ${y}, the ${co} share cost ${rint(5, 40)}.50 Euro.`, exp: `The sheet shows equity return (%) – not share prices.` },
+    { text: `The equity return of ${c.name} will be above 20% in fiscal year 7.`, exp: `The data stops at FY6 and there is no forecast of equity return.` }]); } },
+
+  /* ---- Costs (FY5–7) ---- */
+  { s: 'cost', w: 'TF', g: (c, w) => {
+    const y = pick(c.costYears); const [A, B] = sample(c.costRows, 2);
+    const r = c.cost[A][y] / c.cost[B][y]; if (r < 2) return;
+    const k = w === 'T' ? Math.floor(r) : Math.floor(r) + 1;
+    if (Math.abs(r - k) < .12) return;
+    return { text: `In fiscal year ${y}, ${lc(A)} were more than ${k === 2 ? 'twice' : k + ' times'} as high as ${lc(B)}.`,
+      exp: `Costs, FY${y}: ${A} ${fmt(c.cost[A][y])} ÷ ${B} ${fmt(c.cost[B][y])} = ${r.toFixed(2)}×.` };
+  } },
+  { s: 'cost', w: 'TF', g: (c, w) => {
+    const t = y => sum(c.costRows.map(r => c.cost[r][y]));
+    const d1 = Math.abs(t(6) - t(5)), d2 = Math.abs(t(7) - t(6));
+    if (Math.abs(d1 - d2) < 150) return;
+    const firstBigger = (d1 > d2) === (w === 'T');
+    const [p, q] = firstBigger ? ['5 and 6', '6 and 7'] : ['6 and 7', '5 and 6'];
+    return { text: `Total costs changed by a larger amount between fiscal years ${p} than between fiscal years ${q}.`,
+      exp: `Total costs: FY5 ${fmt(t(5))}, FY6 ${fmt(t(6))}, FY7 ${fmt(t(7))}. Change FY5→6 = ${fmt(d1)}, FY6→7 = ${fmt(d2)}.` };
+  } },
+  { s: 'cost', w: 'TF', g: (c, w) => {
+    const y = pick(c.costYears), A = pick(c.costRows);
+    const t = sum(c.costRows.map(r => c.cost[r][y])), sh = c.cost[A][y] / t * 100;
+    const X = w === 'T' ? Math.floor(sh) - rint(1, 3) : Math.ceil(sh) + rint(2, 5);
+    if (X <= 0) return;
+    return { text: `${A[0].toUpperCase() + A.slice(1)} made up more than ${X}% of total costs in fiscal year ${y}.`,
+      exp: `Costs, FY${y}: ${fmt(c.cost[A][y])} ÷ ${fmt(t)} = ${f1(sh)}%.` };
+  } },
+  { s: 'cost', w: 'C', g: c => pick([
+    { text: `In fiscal year 4, ${c.name}'s R&D costs were higher than in fiscal year 5.`, exp: `The Costs sheet only covers fiscal years 5–7.` },
+    { text: `In fiscal year 7, revenue from ${c.products[0]} amounted to around ${fmt(rint(2000, 6000))} million Euro.`, exp: `Revenues are only given for fiscal years 4–6; the Costs sheet has no revenue figures.` },
+    { text: `More than half of ${c.name}'s personnel costs in fiscal year 6 were paid to staff in Germany.`, exp: `Costs are not broken down by region anywhere.` }]) },
+
+  /* ---- Revenues (FY4–6) ---- */
+  { s: 'rev', w: 'TF', g: (c, w) => {
+    const p = pick(c.products), a = c.rev[p][4], b = c.rev[p][6];
+    const pct = (b - a) / a * 100; if (Math.abs(pct) < 4) return;
+    const ap = Math.abs(pct);
+    const X = w === 'T' ? Math.max(1, Math.floor(ap) - rint(1, 3)) : Math.ceil(ap) + rint(2, 6);
+    if (w === 'T' && X >= ap) return;
+    return { text: `Revenue from ${p} ${pct > 0 ? 'rose' : 'fell'} by more than ${X}% between fiscal year 4 and fiscal year 6.`,
+      exp: `Revenues, ${p}: FY4 ${fmt(a)} → FY6 ${fmt(b)}. (${fmt(b)} − ${fmt(a)}) ÷ ${fmt(a)} = ${pct > 0 ? '+' : ''}${f1(pct)}%.` };
+  } },
+  { s: 'rev', w: 'TF', g: (c, w) => {
+    const y = pick(c.revYears); let [P, Q] = sample(c.products, 2);
+    if (c.rev[P][y] === c.rev[Q][y]) return;
+    if ((c.rev[P][y] > c.rev[Q][y]) !== (w === 'T')) [P, Q] = [Q, P];
+    return { text: `In fiscal year ${y}, ${P} generated higher revenues than ${Q}.`,
+      exp: `Revenues, FY${y}: ${P} ${fmt(c.rev[P][y])}, ${Q} ${fmt(c.rev[Q][y])}.` };
+  } },
+  { s: 'rev', w: 'TF', g: (c, w) => {
+    const y = pick(c.revYears), p = pick(c.products);
+    const t = sum(c.products.map(q => c.rev[q][y])), sh = c.rev[p][y] / t * 100;
+    let X = Math.round(sh);
+    if (w === 'F') { X = X + pick([-1, 1]) * rint(5, 9); if (X <= 0) X = Math.round(sh) + rint(5, 9); }
+    return { text: `Around ${X}% of ${c.name}'s total revenues in fiscal year ${y} came from ${p}.`,
+      exp: `Revenues, FY${y}: ${fmt(c.rev[p][y])} ÷ ${fmt(t)} total = ${f1(sh)}%.` };
+  } },
+  { s: 'rev', w: 'C', g: c => { const p = pick(c.products); return pick([
+    { text: `In fiscal year 7, revenue from ${p} amounted to around ${fmt(rint(2000, 7000))} million Euro.`, exp: `The Revenues sheet covers fiscal years 4–6 only.` },
+    { text: `${p} was ${c.name}'s most profitable product range in fiscal year 5.`, exp: `Only revenues are given per product range – no costs per range – so profit can't be calculated.` }]); } },
+
+  /* ---- Market shares ---- */
+  { s: 'mkt', w: 'TF', g: (c, w) => {
+    const [A, B] = sample(c.mktCos, 2); const v = (c.mkt[A] + c.mkt[B]) / 100 * c.vol;
+    const N = w === 'T' ? Math.floor(v * 0.93 / 1000) * 1000 : Math.ceil(v * 1.07 / 1000) * 1000;
+    if (N <= 0) return;
+    return { text: `${A} and ${B} together hold market shares in the "${c.segment}" segment worth more than ${fmt(N)} million Euro.`,
+      exp: `Market shares: (${c.mkt[A]}% + ${c.mkt[B]}%) × ${fmt(c.vol)} = ${fmt(v)} million Euro.` };
+  } },
+  { s: 'mkt', w: 'TF', g: (c, w) => {
+    const [A, B] = sample(c.mktCos, 2); const r = c.mkt[A] / c.mkt[B]; if (r < 2) return;
+    const k = w === 'T' ? Math.floor(r) : Math.floor(r) + 1; if (Math.abs(r - k) < .12) return;
+    return { text: `The market share of ${A} is more than ${k === 2 ? 'twice' : k + ' times'} that of ${B}.`,
+      exp: `Market shares: ${A} ${c.mkt[A]}% ÷ ${B} ${c.mkt[B]}% = ${r.toFixed(2)}×.` };
+  } },
+  { s: 'mkt', w: 'C', g: c => { const A = pick(c.mktCos); return pick([
+    { text: `${A} increased its share of the "${c.segment}" segment compared with the previous year.`, exp: `Only one year of market-share data is shown, so no change can be measured.` },
+    { text: `The "${c.segment}" market volume is expected to grow next year.`, exp: `No forecast of the segment's market volume is given (the Forecast sheet covers ${c.name}'s own ranges).` }]); } },
+
+  /* ---- Forecast ---- */
+  { s: 'fc', w: 'TF', g: (c, w) => {
+    const r = pick(c.ranges); const d = c.fc[r]['FY+2'] - c.fc[r]['FY']; if (Math.abs(d) < 1) return;
+    let dir = d > 0 ? 'higher' : 'lower', claim = Math.abs(d);
+    if (w === 'F') { if (Math.random() < .5) claim = Math.abs(d) + rint(2, 4); else dir = d > 0 ? 'lower' : 'higher'; }
+    return { text: `The market share of the "${r}" range is expected to be around ${claim} percentage points ${dir} two years from now (FY+2) than in the current fiscal year (FY).`,
+      exp: `Forecast, "${r}": FY ${c.fc[r].FY}% → FY+2 ${c.fc[r]['FY+2']}%, a change of ${d > 0 ? '+' : ''}${d} points.` };
+  } },
+  { s: 'fc', w: 'TF', g: (c, w) => {
+    let [X, Y] = shuffle(c.ranges);
+    const truth = c.fc[X].FY < c.fc[Y].FY && c.fc[X]['FY+2'] < c.fc[Y]['FY+2'];
+    if (truth !== (w === 'T')) return;
+    return { text: `In both FY and FY+2, the predicted market share of the "${X}" range is lower than that of the "${Y}" range.`,
+      exp: `Forecast: FY – ${X} ${c.fc[X].FY}% vs ${Y} ${c.fc[Y].FY}%; FY+2 – ${X} ${c.fc[X]['FY+2']}% vs ${Y} ${c.fc[Y]['FY+2']}%.` };
+  } },
+  { s: 'fc', w: 'TF', g: (c, w) => {
+    const r = pick(c.ranges), vals = c.periods.map(p => c.fc[r][p]);
+    const truth = vals[0] < vals[1] && vals[1] < vals[2];
+    if (truth !== (w === 'T')) return;
+    return { text: `The market share of the "${r}" range is forecast to rise in each of the next two years.`,
+      exp: `Forecast, "${r}": ${c.periods.map(p => `${p} ${c.fc[r][p]}%`).join(' → ')}.` };
+  } },
+  { s: 'fc', w: 'C', g: c => { const [X, Y] = shuffle(c.ranges); return pick([
+    { text: `In FY+3, the "${X}" range is forecast to overtake the "${Y}" range.`, exp: `The forecast only runs to FY+2.` },
+    { text: `The "${X}" range had a higher market share last year (FY−1) than in the current year.`, exp: `No data is given for FY−1.` }]); } },
+];
+
+const SHEETS = [
+  { id: 'rev', label: 'Revenues' }, { id: 'cost', label: 'Costs' }, { id: 'mkt', label: 'Market shares' },
+  { id: 'emp', label: 'Employees' }, { id: 'eq', label: 'Equity return' }, { id: 'fc', label: 'Forecast' }];
+
+function genNumerical(n = 18) {
+  const c = genCompany();
+  const nC = Math.round(n * 4 / 18), nT = Math.ceil((n - nC) / 2), nF = n - nC - nT;
+  const wants = shuffle([...Array(nT).fill('T'), ...Array(nF).fill('F'), ...Array(nC).fill('C')]);
+  const sheetIds = SHEETS.map(s => s.id);
+  const order = shuffle(Array.from({ length: n }, (_, i) => sheetIds[i % 6]));
+  const items = [], seen = new Set();
+  for (let i = 0; i < n; i++) {
+    const s = order[i]; let st = null;
+    for (const w of [wants[i], ...shuffle(['T', 'F', 'C'])]) {
+      const cands = TPL.filter(t => t.s === s && t.w.includes(w));
+      for (let k = 0; k < 300 && !st; k++) {
+        const r = pick(cands).g(c, w);
+        if (r && !seen.has(r.text)) st = { ...r, ans: w, sheet: s };
+      }
+      if (st) break;
+    }
+    if (st) { seen.add(st.text); items.push(st); }
+  }
+  return { company: c, items: shuffle(items) };
+}
+
+/* ================= NUMERICAL: chart rendering ================= */
+const PAL = ['#0b2a5b', '#8ec5ea', '#2f78b7', '#f08a3c', '#cfd3d8'];
+
+function renderSheet(id, c) {
+  if (id === 'rev') return dataTable('Revenues', c.revYears, c.products, c.rev, 'Total revenues', 'All data in million Euro');
+  if (id === 'cost') return dataTable('Costs', c.costYears, c.costRows, c.cost, 'Total costs', 'All data in million Euro');
+  if (id === 'mkt') return donut(c);
+  if (id === 'emp') return stacked(c);
+  if (id === 'eq') return lines(c);
+  if (id === 'fc') return hbars(c);
+}
+function dataTable(title, years, rows, data, totLabel, note) {
+  const tot = y => sum(rows.map(r => data[r][y]));
+  return `<h4>${title}</h4><table class="data"><tr><th>Fiscal year</th>${years.map(y => `<th class="n">Year ${y}</th>`).join('')}</tr>
+    ${rows.map(r => `<tr><td>${esc(r)}</td>${years.map(y => `<td class="n">${fmt(data[r][y])}</td>`).join('')}</tr>`).join('')}
+    <tr class="tot"><td>${totLabel}</td>${years.map(y => `<td class="n">${fmt(tot(y))}</td>`).join('')}</tr></table>
+    <div class="small muted" style="margin-top:6px">${note}</div>`;
+}
+function legend(items) {
+  return `<div class="row small" style="justify-content:center;margin-top:6px">${items.map(([lab, col]) => `<span style="display:inline-flex;align-items:center;gap:5px;margin-right:10px"><span style="width:11px;height:11px;border-radius:50%;border:3px solid ${col}"></span>${esc(lab)}</span>`).join('')}</div>`;
+}
+function stacked(c) {
+  const W = 460, H = 270, L = 50, B = 236, T = 16, max = 100, bw = 34;
+  const y = v => B - (v / max) * (B - T);
+  const xs = c.years5.map((_, i) => L + 30 + i * 78);
+  let g = '';
+  for (let v = 0; v <= max; v += 20) g += `<line x1="${L}" x2="${W - 10}" y1="${y(v)}" y2="${y(v)}" stroke="#eee"/><text x="${L - 8}" y="${y(v) + 4}" font-size="11" text-anchor="end" fill="#555">${v}</text>`;
+  c.years5.forEach((yr, i) => {
+    let acc = 0, lastLabel = 1e9;
+    c.regions.forEach((r, ri) => {
+      const v = c.emp[r][yr], y0 = y(acc), y1 = y(acc + v);
+      g += `<rect x="${xs[i]}" y="${y1}" width="${bw}" height="${y0 - y1}" fill="${PAL[ri]}" stroke="#fff" stroke-width=".5"/>`;
+      const ly = Math.min((y0 + y1) / 2 + 4, lastLabel - 11); lastLabel = ly;
+      g += `<text x="${xs[i] + bw + 4}" y="${ly}" font-size="11" font-weight="600" fill="#333">${v}</text>`;
+      acc += v;
+    });
+    g += `<text x="${xs[i] + bw / 2}" y="${B + 16}" font-size="12" text-anchor="middle">${yr}</text>`;
+  });
+  g += `<text x="14" y="${(B + T) / 2}" font-size="11" transform="rotate(-90 14 ${(B + T) / 2})" text-anchor="middle">employees (thousands)</text>`;
+  g += `<text x="${(W + L) / 2}" y="${H - 2}" font-size="12" text-anchor="middle" font-weight="600">Fiscal year</text>`;
+  return `<h4>Employees</h4><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${g}</svg>${legend(c.regions.map((r, i) => [r, PAL[i]]))}`;
+}
+function lines(c) {
+  const W = 460, H = 260, L = 46, B = 222, T = 14, max = 30;
+  const y = v => B - (v / max) * (B - T), x = i => L + 30 + i * 85;
+  const cols = [PAL[3], PAL[0], PAL[1]];
+  let g = '';
+  for (let v = 0; v <= max; v += 5) g += `<line x1="${L}" x2="${W - 10}" y1="${y(v)}" y2="${y(v)}" stroke="#eee"/><text x="${L - 8}" y="${y(v) + 4}" font-size="11" text-anchor="end" fill="#555">${v}</text>`;
+  c.years5.forEach((yr, i) => g += `<text x="${x(i)}" y="${B + 16}" font-size="12" text-anchor="middle">${yr}</text>`);
+  c.eqCos.forEach((co, k) => {
+    const pts = c.years5.map((yr, i) => [x(i), y(c.eq[co][yr])]);
+    g += `<polyline fill="none" stroke="${cols[k]}" stroke-width="2.2" points="${pts.map(p => p.join(',')).join(' ')}"/>`;
+    pts.forEach(([px, py], i) => {
+      const yr = c.years5[i], v = c.eq[co][yr];
+      const rank = c.eqCos.map(k2 => c.eq[k2][yr]).sort((a, b) => b - a).indexOf(v); // 0 = highest
+      const [dx, dy, anc] = rank === 0 ? [0, -9, 'middle'] : rank === 2 ? [0, 17, 'middle'] : [8, 4, 'start'];
+      g += `<circle cx="${px}" cy="${py}" r="4" fill="${cols[k]}"/>`;
+      g += `<text x="${px + dx}" y="${py + dy}" font-size="11" text-anchor="${anc}" font-weight="600" fill="#222" paint-order="stroke" stroke="#fff" stroke-width="3">${v}</text>`;
+    });
+  });
+  g += `<text x="14" y="${(B + T) / 2}" font-size="11" transform="rotate(-90 14 ${(B + T) / 2})" text-anchor="middle">Equity return in %</text>`;
+  g += `<text x="${(W + L) / 2}" y="${H - 4}" font-size="12" text-anchor="middle" font-weight="600">Fiscal year</text>`;
+  return `<h4>Equity return</h4><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${g}</svg>${legend(c.eqCos.map((co, k) => [co, cols[k]]))}`;
+}
+function donut(c) {
+  const W = 360, H = 250, cx = 180, cy = 120, r = 78, C = 2 * Math.PI * r;
+  let g = '', acc = 0;
+  c.mktCos.forEach((co, i) => {
+    const p = c.mkt[co], len = p / 100 * C;
+    g += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${PAL[i]}" stroke-width="24" stroke-dasharray="${len} ${C - len}" stroke-dashoffset="${-acc / 100 * C}" transform="rotate(-90 ${cx} ${cy})"/>`;
+    const mid = ((acc + p / 2) / 100) * 2 * Math.PI - Math.PI / 2;
+    g += `<text x="${cx + Math.cos(mid) * (r + 30)}" y="${cy + Math.sin(mid) * (r + 30) + 4}" font-size="13" text-anchor="middle" font-weight="600">${p}%</text>`;
+    acc += p;
+  });
+  return `<h4>Market shares – segment "${esc(c.segment)}"</h4><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${g}</svg>
+    <div style="font-weight:600">Market volume: ${fmt(c.vol)} million Euro</div>${legend(c.mktCos.map((co, i) => [co, PAL[i]]))}`;
+}
+function hbars(c) {
+  const W = 460, H = 230, L = 70, max = 30, sc = v => (v / max) * (W - L - 50);
+  const cols = [PAL[1], PAL[2]];
+  let g = '';
+  for (let v = 0; v <= max; v += 5) g += `<line x1="${L + sc(v)}" x2="${L + sc(v)}" y1="10" y2="190" stroke="#eee"/><text x="${L + sc(v)}" y="206" font-size="11" text-anchor="middle" fill="#555">${v}</text>`;
+  c.periods.forEach((p, i) => {
+    const y0 = 18 + i * 60;
+    g += `<text x="${L - 10}" y="${y0 + 18}" font-size="12" text-anchor="end" font-weight="600">${p}</text>`;
+    c.ranges.forEach((r, k) => {
+      const v = c.fc[r][p], yy = y0 + k * 18;
+      g += `<rect x="${L}" y="${yy}" width="${sc(v)}" height="13" rx="6" fill="${cols[k]}"/><text x="${L + sc(v) + 5}" y="${yy + 11}" font-size="11">${v}</text>`;
+    });
+  });
+  g += `<text x="${L + (W - L - 50) / 2}" y="224" font-size="12" text-anchor="middle" font-weight="600">Forecast market share in %</text>`;
+  return `<h4>Forecast</h4><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${g}</svg>${legend(c.ranges.map((r, k) => [r, cols[k]]))}`;
+}
+
+/* ================= INDUCTIVE: generation ================= */
+const SHAPES = ['circle', 'square', 'triangle'];
+const cnt = (f, p) => f.filter(x => x && p(x)).length;
+const mirror = i => (i % 3 === 0 ? i + 2 : i % 3 === 2 ? i - 2 : i);
+const same = (a, b) => (!a && !b) || (a && b && a.s === b.s && a.f === b.f);
+const isSym = f => f.every((x, i) => same(x, f[mirror(i)]));
+function randFig() {
+  const f = Array(9).fill(null);
+  sample(range(0, 8), rint(3, 6)).forEach(i => f[i] = { s: pick(SHAPES), f: pick(['b', 'w']) });
+  return f;
+}
+function symFig(ok) {
+  let f;
+  do {
+    f = Array(9).fill(null);
+    for (let r = 0; r < 3; r++) {
+      if (Math.random() < .55) { const sh = { s: pick(SHAPES), f: pick(['b', 'w']) }; f[r * 3] = sh; f[r * 3 + 2] = { ...sh }; }
+      if (Math.random() < .5) f[r * 3 + 1] = { s: pick(SHAPES), f: pick(['b', 'w']) };
+    }
+  } while (cnt(f, () => 1) < 3);
+  if (!ok) {
+    const sides = range(0, 8).filter(i => i % 3 !== 1);
+    const i = pick(sides);
+    if (f[i]) f[i] = Math.random() < .5 ? null : { s: pick(SHAPES.filter(s => s !== f[i].s)), f: f[i].f };
+    else f[i] = { s: pick(SHAPES), f: pick(['b', 'w']) };
+  }
+  return f;
+}
+const RULES = [
+  { id: 'b2', d: 'Every figure contains exactly 2 black shapes.', t: f => cnt(f, x => x.f === 'b') === 2 },
+  { id: 'b3', d: 'Every figure contains exactly 3 black shapes.', t: f => cnt(f, x => x.f === 'b') === 3 },
+  { id: 'w2', d: 'Every figure contains exactly 2 white shapes.', t: f => cnt(f, x => x.f === 'w') === 2 },
+  { id: 'even', d: 'Every figure contains an even number of shapes.', t: f => cnt(f, () => 1) % 2 === 0 },
+  { id: 'cgts', d: 'Every figure has more circles than squares.', t: f => cnt(f, x => x.s === 'circle') > cnt(f, x => x.s === 'square') },
+  { id: 'tl', d: 'The top-left cell is always occupied.', t: f => !!f[0] },
+  { id: 'ctr', d: 'The centre cell is always empty.', t: f => !f[4] },
+  { id: 'bcirc', d: 'Every black shape is a circle.', t: f => f.every(x => !x || x.f !== 'b' || x.s === 'circle') },
+  { id: 'bw', d: 'Each figure has the same number of black and white shapes.', t: f => cnt(f, x => x.f === 'b') === cnt(f, x => x.f === 'w') },
+  { id: 'sym', d: 'Every figure is symmetrical about its vertical (left–right) axis.', t: isSym, gen: symFig },
+  { id: 'notri', d: 'No triangle ever appears in the middle row.', t: f => [3, 4, 5].every(i => !f[i] || f[i].s !== 'triangle') },
+  { id: 'tri1', d: 'Every figure contains exactly one triangle.', t: f => cnt(f, x => x.s === 'triangle') === 1 },
+  { id: 'diag', d: 'There is always a shape on the top-left → bottom-right diagonal (at least one of the three cells).', t: f => !!(f[0] || f[4] || f[8]) },
+];
+function genInductive() {
+  for (let attempt = 0; attempt < 2000; attempt++) {
+    const rule = pick(RULES), odd = rint(0, 4), figs = [];
+    let ok = true;
+    for (let i = 0; i < 5 && ok; i++) {
+      const want = i !== odd; let f = null;
+      for (let k = 0; k < 600 && !f; k++) { const c = rule.gen ? rule.gen(want) : randFig(); if (rule.t(c) === want) f = c; }
+      if (!f) ok = false; else figs.push(f);
+    }
+    if (!ok) continue;
+    // reject if another rule singles out a different figure
+    let amb = false;
+    for (const r of RULES) {
+      if (r === rule) continue;
+      const pass = figs.map(f => r.t(f)), np = pass.filter(Boolean).length;
+      if (np === 4 && pass[odd]) { amb = true; break; }          // r has a different single violator
+      if (np === 1 && !pass[odd]) { amb = true; break; }         // "not r" has a different single violator
+    }
+    if (amb) continue;
+    return { rule, figs, odd };
+  }
+}
+function figSVG(f, size = 96) {
+  const c = size / 3, pad = c * .2;
+  let g = `<rect x="1" y="1" width="${size - 2}" height="${size - 2}" fill="#fff" stroke="#444" stroke-width="1.5"/>`;
+  for (let i = 1; i < 3; i++) g += `<line x1="${i * c}" x2="${i * c}" y1="1" y2="${size - 1}" stroke="#ddd"/><line y1="${i * c}" y2="${i * c}" x1="1" x2="${size - 1}" stroke="#ddd"/>`;
+  f.forEach((x, i) => {
+    if (!x) return;
+    const X = (i % 3) * c, Y = Math.floor(i / 3) * c, fill = x.f === 'b' ? '#111' : '#fff';
+    const st = `fill="${fill}" stroke="#111" stroke-width="1.6"`;
+    if (x.s === 'circle') g += `<circle cx="${X + c / 2}" cy="${Y + c / 2}" r="${c / 2 - pad}" ${st}/>`;
+    if (x.s === 'square') g += `<rect x="${X + pad}" y="${Y + pad}" width="${c - 2 * pad}" height="${c - 2 * pad}" ${st}/>`;
+    if (x.s === 'triangle') g += `<polygon points="${X + c / 2},${Y + pad} ${X + c - pad},${Y + c - pad} ${X + pad},${Y + c - pad}" ${st}/>`;
+  });
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">${g}</svg>`;
+}
+
+/* ================= VERBAL: passage bank (original texts) ================= */
+const VERBAL = [
+  { title: 'Sustainable investing', text: `Demand for sustainable investment products has risen sharply among private clients over the past decade. Many wealth managers now offer portfolios that exclude companies involved in activities such as coal mining or tobacco production. However, there is no single global definition of "sustainable", and critics argue that this makes it hard for investors to compare products from different providers. Several regulators have responded by introducing labelling rules that require fund managers to provide evidence for any sustainability claims they make. Supporters of the rules believe they will reduce "greenwashing" – the practice of marketing a product as more environmentally friendly than it really is. Industry surveys suggest that younger clients are the most likely to ask for sustainable options, although interest is growing across all age groups.`,
+    s: [
+      ['There is currently no single global definition of what makes an investment sustainable.', 'T', 'Stated as fact: "there is no single global definition of sustainable". Only the consequence is the critics\' view.'],
+      ['Interest in sustainable investing is limited to younger clients.', 'F', 'Younger clients are the most likely to ask, but "interest is growing across all age groups".'],
+      ['Labelling rules have eliminated greenwashing.', 'C', 'Supporters only "believe they will reduce" greenwashing. No outcome is reported.'],
+      ['Greenwashing involves presenting a product as more environmentally friendly than it is.', 'T', 'This is the definition given in the passage.']] },
+  { title: 'Hybrid working', text: `Since 2020, many financial services firms have adopted hybrid working models, in which employees split their time between the office and home. At one large bank, staff are expected to spend at least three days a week in the office, although teams may agree different arrangements with their manager. The bank's internal survey found that 72% of employees felt hybrid working had improved their work–life balance. However, managers reported that it had become harder to train new joiners, who benefit from observing experienced colleagues. To address this, the bank introduced "anchor days", when entire teams are asked to be in the office at the same time. Early feedback on anchor days has been positive, but the bank has said it will review the policy after twelve months.`,
+    s: [
+      ['At the bank, every employee must work in the office at least three days per week.', 'F', 'Teams "may agree different arrangements with their manager", so it is not a rule for every employee.'],
+      ['Most employees surveyed felt that hybrid working had improved their work–life balance.', 'T', '72% is a majority.'],
+      ['Anchor days have made it easier to train new joiners.', 'C', 'Early feedback is "positive", but the passage says nothing specific about training outcomes.'],
+      ['The bank plans to review the anchor day policy after a year.', 'T', '"It will review the policy after twelve months."']] },
+  { title: 'Interest rates and savings', text: `When a central bank raises its base rate, commercial banks usually increase the interest they charge on loans more quickly than the interest they pay on savings accounts. The gap between the two rates, known as the net interest margin, is a major source of bank profits. Consumer groups have criticised banks for being slow to pass on rate rises to savers, and in some countries regulators have warned that firms which fail to offer fair value could face enforcement action. Banks argue that savings rates also depend on factors such as competition for deposits and their own funding needs. Customers who move their money to accounts paying higher rates can benefit, but research shows that a large proportion of savers never switch provider.`,
+    s: [
+      ['The net interest margin is the difference between the rates a bank charges on loans and pays on savings.', 'T', 'The passage defines it as "the gap between the two rates".'],
+      ['After a base-rate rise, banks typically raise savings rates faster than loan rates.', 'F', 'The reverse: loan rates usually rise "more quickly".'],
+      ['Banks have been fined for failing to pass on rate rises to savers.', 'C', 'Regulators have only "warned" that firms "could face" action. No fines are mentioned.'],
+      ['Banks say competition for deposits is one factor that affects savings rates.', 'T', '"Banks argue that savings rates also depend on… competition for deposits."']] },
+  { title: 'Phishing', text: `Phishing remains the most common way that criminals attempt to gain access to company systems. A typical phishing email imitates a trusted sender, such as a colleague or supplier, and asks the recipient to click a link or open an attachment. Banks train their staff to check the sender's address carefully, to hover over links before clicking, and to report suspicious messages to the security team rather than simply deleting them. Reporting allows the team to block similar emails before they reach other employees. Many firms also run simulated phishing exercises, sending fake emails to staff to test their responses. Employees who click on a simulated link are usually given extra training rather than being disciplined.`,
+    s: [
+      ['Phishing emails always contain an attachment.', 'F', 'They ask the recipient to "click a link or open an attachment", so not always an attachment.'],
+      ['Staff are advised to delete suspicious emails without reporting them.', 'F', 'Staff should report them "rather than simply deleting them".'],
+      ['Reporting a phishing email can help protect other employees.', 'T', 'Reporting lets the team "block similar emails before they reach other employees".'],
+      ['Simulated phishing exercises have reduced the number of successful attacks.', 'C', 'The passage describes the exercises but gives no evidence of their effect.']] },
+  { title: 'Degree apprenticeships', text: `Degree apprenticeships allow participants to earn a full bachelor's or master's degree while working for an employer. The cost of tuition is paid by the employer and the government, so apprentices do not take on student loans for their fees. Apprentices spend at least 20% of their working hours on off-the-job training, which may take place at university, online or in the workplace. Programmes typically last between three and six years. Employers value the scheme because it helps them develop talent with skills tailored to their business, while apprentices gain several years of work experience by the time they graduate. However, competition for places at large financial firms is intense, with some schemes receiving more than fifty applications per vacancy.`,
+    s: [
+      ['Degree apprentices pay their tuition fees using a student loan.', 'F', 'Tuition is paid by the employer and government, so apprentices "do not take on student loans for their fees".'],
+      ['Apprentices spend no more than 20% of their working hours on off-the-job training.', 'C', '"At least 20%" sets a minimum, so it could be exactly 20% or more. The passage does not say which.'],
+      ['Every degree apprenticeship programme lasts exactly three years.', 'F', 'Programmes "typically last between three and six years".'],
+      ['Some schemes receive more than fifty applications for each vacancy.', 'T', 'Stated directly in the last sentence.']] },
+  { title: 'Central bank digital currencies', text: `A central bank digital currency (CBDC) is a digital form of a country's official money, issued and backed by its central bank. Unlike cryptocurrencies such as Bitcoin, whose value can fluctuate widely, a CBDC would always be worth the same as the equivalent amount of cash. Several central banks are researching CBDCs, and a small number have already launched them. Supporters claim a CBDC could make payments faster and cheaper and help people without bank accounts access digital payments. Critics raise concerns about privacy, as a central bank could in theory see how individuals spend their money, and about the risk that people might move large sums out of commercial banks during a crisis.`,
+    s: [
+      ['Some central banks have already launched a CBDC.', 'T', '"A small number have already launched them."'],
+      ['The value of a CBDC would fluctuate in the same way as Bitcoin.', 'F', 'A CBDC "would always be worth the same as the equivalent amount of cash".'],
+      ['A CBDC would make payments cheaper.', 'C', 'This is only what "supporters claim". The passage does not establish it.'],
+      ['Privacy is one of the concerns raised about CBDCs.', 'T', '"Critics raise concerns about privacy."']] },
+  { title: 'Mentoring at work', text: `Mentoring programmes pair less experienced employees with more senior colleagues who offer guidance on career development. Unlike a line manager, a mentor is usually not responsible for assessing the mentee's performance, which can make it easier for mentees to discuss challenges openly. Research by a professional body found that employees with a mentor were more likely to report high job satisfaction than those without one. However, the same study noted that it could not prove mentoring caused the higher satisfaction, as employees who seek out mentors may already be more engaged. Reverse mentoring, in which junior staff advise senior leaders on topics such as technology or workplace culture, has also become more common.`,
+    s: [
+      ['Mentors are usually responsible for assessing their mentee\'s performance.', 'F', 'A mentor "is usually not responsible for assessing the mentee\'s performance".'],
+      ['The study proved that mentoring increases job satisfaction.', 'F', 'The study "could not prove mentoring caused the higher satisfaction".'],
+      ['In reverse mentoring, junior staff advise senior leaders.', 'T', 'This is the definition given.'],
+      ['Most large companies now run reverse mentoring schemes.', 'C', 'It has "become more common", but no proportion of companies is given.']] },
+  { title: 'Contactless payments', text: `Contactless card payments have grown rapidly in the UK over the past decade. The maximum value of a single contactless card payment was raised from £45 to £100 in 2021, a change intended to make shopping more convenient. To limit fraud, banks may occasionally ask customers to insert their card and enter their PIN, even for small purchases. Payments made using a mobile phone wallet are generally not subject to the same limit, because the customer must unlock the phone using a fingerprint, face recognition or passcode. Despite the growth of card and phone payments, cash remains important for some groups, including people who prefer to budget with physical money.`,
+    s: [
+      ['Immediately before the 2021 change, a single contactless card payment could not exceed £45.', 'T', 'The limit "was raised from £45 to £100 in 2021".'],
+      ['Phone wallet payments are subject to the same £100 limit as contactless cards.', 'F', 'They are "generally not subject to the same limit".'],
+      ['Customers may sometimes be asked for their PIN on small contactless purchases.', 'T', 'Banks "may occasionally ask customers to… enter their PIN, even for small purchases".'],
+      ['Cash use in the UK has increased since 2021.', 'C', 'The passage says cash "remains important for some groups" but gives no trend.']] },
+];
+function genVerbal(nPassages = 4) {
+  const items = [];
+  sample(VERBAL, nPassages).forEach(p => p.s.forEach(([text, ans, exp]) => items.push({ passage: p, text, ans, exp })));
+  return items;
+}
+
+/* ================= CULTURE MATCH (SJT): scenario bank =================
+   o = [most effective, middle, least effective]; shuffled at runtime.
+   Keyed to UBS's published behaviours: accountability with integrity, collaboration, innovation. */
+const SJT = [
+  { s: `You notice a mistake in a report you sent to your manager yesterday. Nobody has spotted it yet.`,
+    o: [`Tell your manager straight away, explain the error and send a corrected version.`, `Wait to see whether anyone notices before deciding what to do.`, `Quietly replace the file on the shared drive and say nothing.`],
+    why: `Accountability with integrity: own the mistake early. Silently replacing the file is concealment, which is the worst option at a regulated bank.` },
+  { s: `A teammate is struggling to meet a deadline. You have some spare capacity this week.`,
+    o: [`Offer to help after checking with your manager that your own priorities are covered.`, `Let your manager know the teammate seems to be falling behind.`, `Focus on your own work, since their deadline is their responsibility.`],
+    why: `Collaboration: help proactively without dropping your own commitments. Ignoring it lets the team fail.` },
+  { s: `A senior colleague from another department asks you for client information. You're not sure you're allowed to share it.`,
+    o: [`Tell them you'll check with your manager or compliance and get back to them quickly.`, `Politely decline and explain you can't help with that.`, `Share it, since they're senior and it will help them.`],
+    why: `Integrity: when unsure about confidential data, check first. Seniority doesn't override data-protection rules.` },
+  { s: `In a team meeting, a senior colleague proposes an approach you think has a significant flaw.`,
+    o: [`Respectfully raise your concern, explain your reasoning and suggest an alternative.`, `Stay quiet, as they have far more experience than you.`, `Say nothing in the meeting but criticise the idea to other juniors afterwards.`],
+    why: `Innovation and challenge: constructive challenge is expected even from juniors. Complaining behind someone's back undermines trust.` },
+  { s: `You see a colleague share their system login password with another team member so they can "get something done quickly".`,
+    o: [`Explain the security risk to them and let your manager know so it can be handled properly.`, `Mention casually that it's probably not allowed, then take no further action.`, `Say nothing, as it isn't your responsibility.`],
+    why: `Accountability with integrity: "step up when something isn't right". Security breaches need to be raised, not ignored.` },
+  { s: `Your manager gives you a task with unclear instructions and is now in back-to-back meetings all day.`,
+    o: [`Note your questions, ask a knowledgeable colleague, start on the parts that are clear and book a short check-in.`, `Make your best guess about what is wanted and submit it.`, `Wait until your manager is free before starting anything.`],
+    why: `Take ownership: make progress where you can and resolve uncertainty using the resources around you.` },
+  { s: `Two stakeholders have each given you an urgent task due at the same time. You can't finish both well.`,
+    o: [`Tell both stakeholders about the clash early and agree priorities with them or your manager.`, `Work very late to do both, accepting that quality may suffer.`, `Quietly prioritise the more senior person's task without telling the other.`],
+    why: `Transparent communication protects both outcomes. Leaving someone to find out at the deadline damages trust.` },
+  { s: `In your review, your manager gives you critical feedback that you feel is unfair.`,
+    o: [`Ask for specific examples and agree concrete actions to improve.`, `Accept it silently and move on.`, `Argue the point until your manager changes their view.`],
+    why: `Learning from feedback (improve every day). Seeking examples is constructive, while arguing defensively is not.` },
+  { s: `A client complains to you about a problem that was caused by another team.`,
+    o: [`Take ownership: apologise, bring in the right team and follow up with the client until it's resolved.`, `Pass the client's details to the other team and leave it with them.`, `Tell the client it wasn't your team's fault.`],
+    why: `Client focus and "Work as one UBS": the client sees one firm, not separate teams. Deflecting blame is the worst response.` },
+  { s: `You're asked to join a project that uses software you've never used before.`,
+    o: [`Accept, and set aside time to learn it using training materials and colleagues.`, `Accept and hope to pick it up as you go.`, `Decline because you don't have the skills yet.`],
+    why: `Growth mindset: accept stretch opportunities with a plan. Declining misses the chance to develop.` },
+  { s: `You overhear colleagues making jokes that could be offensive to a team member who isn't present.`,
+    o: [`Calmly say you don't think the jokes are appropriate, or raise it with your manager or HR in line with policy.`, `Ignore it unless the team member complains.`, `Laugh along so you fit in with the group.`],
+    why: `Inclusion and integrity: speak up appropriately. Joining in endorses the behaviour.` },
+  { s: `You notice a manual process in your team that wastes several hours every week.`,
+    o: [`Propose an improvement to your manager, with an estimate of the time it would save.`, `Keep following the existing process, as it works.`, `Change the process yourself without telling anyone.`],
+    why: `Innovation, done collaboratively. Unilateral changes to controlled processes can create risk.` },
+  { s: `A friend asks you about a confidential deal they've heard your team is working on.`,
+    o: [`Tell them clearly that you can't discuss work matters like that.`, `Change the subject without explanation.`, `Give them a vague hint without confirming details.`],
+    why: `Confidentiality is non-negotiable. Even hints can amount to a serious breach (e.g. insider information).` },
+  { s: `One member of your project group isn't contributing and the deadline is close.`,
+    o: [`Speak to them privately to understand why and agree how to split the remaining work.`, `Do their part yourself to make sure it's done well.`, `Complain about them to the rest of the group.`],
+    why: `Collaboration: address issues directly and respectfully. Public complaints damage the team.` },
+  { s: `An unexpected issue means you are going to miss a deadline you committed to.`,
+    o: [`Tell the stakeholder as early as possible, explain why and propose a new timeline.`, `Submit late and explain afterwards.`, `Submit incomplete work on time without mentioning the gaps.`],
+    why: `Accountability: early, honest communication. Hiding gaps is misleading and creates bigger problems later.` },
+  { s: `A manager asks you to do something that conflicts with a compliance procedure you were trained on.`,
+    o: [`Politely point out the conflict, ask for clarification and escalate to compliance if needed.`, `Do it, but keep a private note in case it's questioned later.`, `Do it, since the manager is senior and must know best.`],
+    why: `Integrity outranks hierarchy. Raising the conflict protects you, the manager and the firm.` },
+  { s: `You finish all your tasks early on a Friday afternoon.`,
+    o: [`Ask your team if anyone needs support, or use the time for relevant learning.`, `Try to look busy until the end of the day.`, `Leave early without telling anyone.`],
+    why: `Ownership and teamwork: use spare capacity productively and transparently.` },
+  { s: `A new joiner in your team seems isolated and rarely speaks in team chats.`,
+    o: [`Invite them for lunch or a coffee and offer to answer any questions.`, `Leave it, as they'll settle in eventually.`, `Mention to others that the new joiner seems unfriendly.`],
+    why: `Inclusion and collaboration: help people integrate. Labelling them negatively harms the team culture.` },
+];
+function genSJT() {
+  return shuffle(SJT).map(q => {
+    const order = shuffle([0, 1, 2]); // order[k] = original index shown at position k
+    return { scenario: q.s, opts: order.map(i => q.o[i]), most: order.indexOf(0), least: order.indexOf(2), why: q.why };
+  });
+}
+
+/* ================= generic test runner ================= */
+const isTF = k => k === 'num' || k === 'verb';
+const isAnswered = a => a !== null && a !== undefined && (typeof a !== 'object' || (a.most != null && a.least != null));
+const correctOf = (kind, it) => isTF(kind) ? it.ans : kind === 'ind' ? it.odd : null;
+const ptsFor = (kind, it, a) => kind === 'sjt' ? (a ? (a.most === it.most ? 1 : 0) + (a.least === it.least ? 1 : 0) : 0) : (a === correctOf(kind, it) ? 1 : 0);
+const maxPts = kind => kind === 'sjt' ? 2 : 1;
+const ABC = 'ABCDE';
+const NUM_CHOICES = [{ v: 'T', label: '✔ true', key: '1' }, { v: 'F', label: '✖ false', key: '2' }, { v: 'C', label: '☐ cannot say', key: '3' }];
+const IND_CHOICES = ['A', 'B', 'C', 'D', 'E'].map((l, i) => ({ v: i, label: l, key: String(i + 1) }));
+const ANS_NAME = { T: 'True', F: 'False', C: 'Cannot say' };
+const choicesFor = kind => isTF(kind) ? NUM_CHOICES : kind === 'ind' ? IND_CHOICES : [];
+
+function runTest(cfg) {
+  stopTimer();
+  const n = cfg.items.length, kind = cfg.kind;
+  const st = { i: 0, ans: Array(n).fill(null), locked: Array(n).fill(false), t0: Date.now(), sheet: 'rev', showGrid: false };
+  const practice = cfg.mode === 'practice';
+  const limit = practice ? null : cfg.seconds;
+
+  function finish() {
+    stopTimer();
+    cfg.onDone({ cfg, answers: st.ans, secs: (Date.now() - st.t0) / 1000 });
+  }
+  function tick() {
+    const el = $('#timer'); if (!el) return;
+    const used = (Date.now() - st.t0) / 1000;
+    if (limit) { const left = limit - used; el.textContent = mmss(left); el.classList.toggle('low', left <= 60); if (left <= 0) finish(); }
+    else el.textContent = mmss(used);
+  }
+  function choose(v) {
+    if (st.locked[st.i]) return;
+    if (kind === 'sjt') {
+      const a = { ...(st.ans[st.i] || { most: null, least: null }) };
+      const other = v.role === 'most' ? 'least' : 'most';
+      a[v.role] = v.k;
+      if (a[other] === v.k) a[other] = null;
+      st.ans[st.i] = a;
+    } else st.ans[st.i] = v;
+    if (practice && isAnswered(st.ans[st.i])) st.locked[st.i] = true;
+    draw();
+  }
+  function go(i) { st.i = Math.max(0, Math.min(n - 1, i)); draw(); }
+
+  function bodyHTML(it, a, lockedNow) {
+    if (kind === 'num') return `<div class="tabs">${SHEETS.map(s => `<button data-sheet="${s.id}" class="${st.sheet === s.id ? 'on' : ''}">${s.label}</button>`).join('')}</div>
+        <div class="sheet">${renderSheet(st.sheet, cfg.company)}</div>
+        <div class="statement">${esc(it.text)}</div>`;
+    if (kind === 'verb') return `<div class="passage"><h4>${esc(it.passage.title)}</h4><p>${esc(it.passage.text)}</p></div>
+        <div class="statement">${esc(it.text)}</div>`;
+    if (kind === 'ind') return `<div class="statement" style="text-align:center;min-height:0">Four of these figures follow the same rule. <b>Which figure does not?</b></div>
+        <div class="figs">${it.figs.map((f, k) => {
+          let cls = a === k ? 'sel' : '';
+          if (lockedNow) cls = k === it.odd ? 'right' : (a === k ? 'wrong' : '');
+          return `<div class="fig ${cls}" data-fig="${k}">${figSVG(f)}<b>${ABC[k]}</b></div>`; }).join('')}</div>`;
+    // sjt
+    const cell = (role, k) => {
+      const picked = a && a[role] === k, key = role === 'most' ? it.most : it.least;
+      let cls = picked ? 'sel' : '';
+      if (lockedNow) cls = k === key ? 'right' : (picked ? 'wrong' : '');
+      return `<button class="mini ${cls}" data-role="${role}" data-k="${k}">${role === 'most' ? 'Most' : 'Least'}</button>`;
+    };
+    return `<div class="scenario">${esc(it.scenario)}</div>
+      <p class="small muted" style="margin:4px 0 10px">Choose the <b>most effective</b> and the <b>least effective</b> response.</p>
+      <table class="sjt">${it.opts.map((o, k) => `<tr><td class="lt">${ABC[k]}</td><td>${esc(o)}</td><td class="pk">${cell('most', k)}</td><td class="pk">${cell('least', k)}</td></tr>`).join('')}</table>`;
+  }
+  function feedbackHTML(it, a) {
+    const p = ptsFor(kind, it, a), good = p === maxPts(kind);
+    let exp;
+    if (kind === 'num') exp = `<b>${ANS_NAME[it.ans]}.</b> ${esc(it.exp)} <span class="muted">(Sheet: ${SHEETS.find(s => s.id === it.sheet).label})</span>`;
+    else if (kind === 'verb') exp = `<b>${ANS_NAME[it.ans]}.</b> ${esc(it.exp)}`;
+    else if (kind === 'ind') exp = `<b>Figure ${ABC[it.odd]}.</b> Rule: ${esc(it.rule.d)}`;
+    else exp = `Most effective: <b>${ABC[it.most]}</b> · Least effective: <b>${ABC[it.least]}</b>. ${esc(it.why)}`;
+    const head = good ? '✅ Correct. ' : (kind === 'sjt' && p === 1 ? '🟡 Half right. ' : '❌ Not quite. ');
+    return `<div class="feedback ${good ? 'ok' : p ? 'half' : 'bad'}">${head}${exp}</div>`;
+  }
+
+  function draw() {
+    const it = cfg.items[st.i], a = st.ans[st.i], lockedNow = practice && st.locked[st.i];
+    const choices = choicesFor(kind);
+    const btns = choices.map(ch => {
+      let cls = a === ch.v ? 'sel' : '';
+      if (lockedNow) cls = ch.v === correctOf(kind, it) ? 'right' : (a === ch.v ? 'wrong' : '');
+      return `<button class="choice ${cls}" data-v="${ch.v}">${ch.label}</button>`;
+    }).join('');
+    const answered = st.ans.filter(isAnswered).length;
+    const keyHelp = kind === 'sjt' ? '<kbd>←</kbd>/<kbd>→</kbd> move' : `<kbd>1</kbd>–<kbd>${choices.length}</kbd> answer · <kbd>←</kbd>/<kbd>→</kbd> move${kind === 'num' ? ' · <kbd>Q</kbd>–<kbd>Y</kbd> switch data sheet' : ''}`;
+    app.innerHTML = `
+      <div class="tbar">
+        <span class="title">${esc(cfg.title)}</span>
+        ${kind === 'num' ? `<span class="calc">🧮 <input id="calc" placeholder="e.g. (87-77)/77*100" autocomplete="off"><output id="calcout"></output></span>` : ''}
+        <span class="timer" id="timer" title="${limit ? 'Time left' : 'Time elapsed'}">--:--</span>
+        <span class="count">${st.i + 1} / ${n}</span>
+      </div>
+      <div class="stage">
+        ${bodyHTML(it, a, lockedNow)}
+        ${btns ? `<div class="choices">${btns}</div>` : ''}
+        ${lockedNow ? feedbackHTML(it, a) : ''}
+        <div class="navrow">
+          <button class="btn" id="prev" ${st.i === 0 ? 'disabled' : ''}>← Back</button>
+          <button class="btn" id="next" ${st.i === n - 1 ? 'disabled' : ''}>Next →</button>
+          <button class="btn" id="grid">☰ ${answered}/${n} answered</button>
+          <span class="spacer"></span>
+          <button class="btn" id="quit">Quit</button>
+          <button class="btn primary" id="submit">Submit</button>
+        </div>
+        ${st.showGrid ? `<div class="qgrid">${cfg.items.map((_, k) => `<button data-q="${k}" class="${isAnswered(st.ans[k]) ? 'ans' : ''} ${k === st.i ? 'cur' : ''}">${k + 1}</button>`).join('')}</div>` : ''}
+        <p class="small muted" style="margin-top:12px">Keys: ${keyHelp}</p>
+      </div>`;
+    tick();
+    app.querySelectorAll('[data-sheet]').forEach(b => b.onclick = () => { st.sheet = b.dataset.sheet; draw(); });
+    app.querySelectorAll('[data-v]').forEach(b => b.onclick = () => choose(isTF(kind) ? b.dataset.v : +b.dataset.v));
+    app.querySelectorAll('[data-fig]').forEach(b => b.onclick = () => choose(+b.dataset.fig));
+    app.querySelectorAll('[data-role]').forEach(b => b.onclick = () => choose({ role: b.dataset.role, k: +b.dataset.k }));
+    app.querySelectorAll('[data-q]').forEach(b => b.onclick = () => go(+b.dataset.q));
+    $('#prev').onclick = () => go(st.i - 1);
+    $('#next').onclick = () => go(st.i + 1);
+    $('#grid').onclick = () => { st.showGrid = !st.showGrid; draw(); };
+    $('#quit').onclick = () => { if (confirm('Quit this test? Progress will be lost.')) { stopTimer(); showHome(); } };
+    $('#submit').onclick = () => {
+      const left = n - st.ans.filter(isAnswered).length;
+      if (left && !confirm(`${left} unanswered. Submit anyway?`)) return;
+      finish();
+    };
+    const calc = $('#calc');
+    if (calc) {
+      calc.value = st.calc || '';
+      calc.oninput = () => {
+        st.calc = calc.value;
+        const ex = calc.value.replace(/×/g, '*').replace(/÷/g, '/').replace(/,/g, '');
+        const out = $('#calcout');
+        if (/^[\d\s+\-*/().]+$/.test(ex)) { try { const v = Function('"use strict";return (' + ex + ')')(); out.textContent = Number.isFinite(v) ? '= ' + (+v.toFixed(4)).toLocaleString('en-GB') : ''; } catch { out.textContent = ''; } }
+        else out.textContent = '';
+      };
+      calc.oninput();
+      if (st.calcFocus) { calc.focus(); calc.setSelectionRange(calc.value.length, calc.value.length); }
+      calc.onfocus = () => st.calcFocus = true; calc.onblur = () => st.calcFocus = false;
+    }
+  }
+
+  document.onkeydown = e => {
+    if (e.target && e.target.id === 'calc') return;
+    const ch = choicesFor(kind).find(c => c.key === e.key);
+    if (ch) { choose(ch.v); return; }
+    if (e.key === 'ArrowRight') go(st.i + 1);
+    if (e.key === 'ArrowLeft') go(st.i - 1);
+    if (kind === 'num') { const k = 'qwerty'.indexOf(e.key.toLowerCase()); if (k >= 0) { st.sheet = SHEETS[k].id; draw(); } }
+  };
+  activeTimer = setInterval(tick, 250);
+  draw();
+}
+
+/* ================= results ================= */
+function scoreRun(run) {
+  const { cfg, answers } = run, k = cfg.kind;
+  return {
+    right: sum(cfg.items.map((it, i) => ptsFor(k, it, answers[i]))),
+    attempted: answers.filter(isAnswered).length,
+    total: cfg.items.length * maxPts(k),
+    n: cfg.items.length,
+  };
+}
+function reviewItemHTML(kind, it, a, i) {
+  const p = ptsFor(kind, it, a), full = p === maxPts(kind);
+  const tag = !isAnswered(a) ? '<span class="tag skip">skipped</span>' : full ? '<span class="tag ok">correct</span>' : p ? '<span class="tag half">half</span>' : '<span class="tag bad">wrong</span>';
+  if (isTF(kind)) {
+    const src = kind === 'num' ? `Sheet: ${SHEETS.find(x => x.id === it.sheet).label}` : `Passage: ${esc(it.passage.title)}`;
+    return `<div class="rev"><div class="row">${tag}<b>Q${i + 1}</b><span class="muted small">${src}</span></div>
+      <div style="margin:6px 0">${esc(it.text)}</div>
+      <div class="small">Your answer: <b>${a ? ANS_NAME[a] : '—'}</b> · Correct: <b>${ANS_NAME[it.ans]}</b></div>
+      <div class="small muted">${esc(it.exp)}</div></div>`;
+  }
+  if (kind === 'ind') return `<div class="rev"><div class="row">${tag}<b>Q${i + 1}</b><span class="small">Your answer: <b>${a === null ? '—' : 'Figure ' + ABC[a]}</b> · Correct: <b>Figure ${ABC[it.odd]}</b></span></div>
+      <div class="figs" style="justify-content:flex-start">${it.figs.map((f, k) => `<div class="fig ${k === it.odd ? 'right' : (a === k ? 'wrong' : '')}">${figSVG(f, 72)}<b>${ABC[k]}</b></div>`).join('')}</div>
+      <div class="small muted">Rule: ${esc(it.rule.d)}</div></div>`;
+  const mark = k => [k === it.most ? '<span class="tag ok">most</span>' : '', k === it.least ? '<span class="tag bad">least</span>' : '',
+    a && a.most === k ? '<span class="tag you">you: most</span>' : '', a && a.least === k ? '<span class="tag you">you: least</span>' : ''].join(' ');
+  return `<div class="rev"><div class="row">${tag}<b>Q${i + 1}</b><span class="small muted">${p}/2 points</span></div>
+    <div style="margin:6px 0">${esc(it.scenario)}</div>
+    <ol type="A" class="small" style="margin:4px 0 6px;padding-left:22px">${it.opts.map((o, k) => `<li style="margin:3px 0">${esc(o)} ${mark(k)}</li>`).join('')}</ol>
+    <div class="small muted">${esc(it.why)}</div></div>`;
+}
+function resultsHTML(run) {
+  const { cfg, answers, secs } = run, kind = cfg.kind;
+  const s = scoreRun(run);
+  const pct = Math.round(s.right / s.total * 100);
+  let breakdown = '';
+  if (isTF(kind)) {
+    breakdown = ['T', 'F', 'C'].map(k => {
+      const idx = cfg.items.map((it, i) => it.ans === k ? i : -1).filter(i => i >= 0);
+      return `<div class="stat"><div class="k">${ANS_NAME[k]} statements</div><div class="v">${idx.filter(i => answers[i] === k).length}/${idx.length}</div></div>`;
+    }).join('');
+  } else if (kind === 'sjt') {
+    const m = cfg.items.filter((it, i) => answers[i] && answers[i].most === it.most).length;
+    const l = cfg.items.filter((it, i) => answers[i] && answers[i].least === it.least).length;
+    breakdown = `<div class="stat"><div class="k">"Most effective" picks</div><div class="v">${m}/${s.n}</div></div><div class="stat"><div class="k">"Least effective" picks</div><div class="v">${l}/${s.n}</div></div>`;
+  }
+  return `
+    <div class="card">
+      <div class="row" style="align-items:flex-end;gap:18px"><div class="score">${s.right}/${s.total}</div><div class="muted">${pct}% · ${esc(cfg.title)}${cfg.mode === 'practice' ? ' (practice mode)' : ''}${kind === 'sjt' ? ' · points: 1 per correct most/least pick' : ''}</div></div>
+      <div class="stats">
+        <div class="stat"><div class="k">Attempted</div><div class="v">${s.attempted}/${s.n}</div></div>
+        <div class="stat"><div class="k">Accuracy on attempted</div><div class="v">${s.attempted ? Math.round(s.right / (s.attempted * maxPts(kind)) * 100) : 0}%</div></div>
+        <div class="stat"><div class="k">Time used</div><div class="v">${mmss(secs)}</div></div>
+        <div class="stat"><div class="k">Avg per question</div><div class="v">${s.attempted ? Math.round(secs / s.attempted) : 0}s</div></div>
+        ${breakdown}
+      </div>
+      ${tipFor(run, s)}
+      ${kind === 'num' ? `<details><summary>Show this test's data sheets</summary><div class="tabs" style="margin-top:10px">${SHEETS.map(x => `<button data-rs="${x.id}">${x.label}</button>`).join('')}</div><div class="sheet revsheet"></div></details>` : ''}
+    </div>
+    <h2>Review · ${esc(cfg.title)}</h2><div class="card">${cfg.items.map((it, i) => reviewItemHTML(kind, it, answers[i], i)).join('')}</div>`;
+}
+function tipFor(run, s) {
+  const { cfg, answers, secs } = run, kind = cfg.kind, tips = [];
+  const timed = cfg.mode !== 'practice' && cfg.seconds;
+  if (s.attempted < s.n && cfg.mode !== 'practice') tips.push(`You left ${s.n - s.attempted} unanswered. There's no sign of negative marking in these tests, so make an educated guess rather than leaving blanks.`);
+  if (isTF(kind)) {
+    const cMiss = cfg.items.filter((it, i) => it.ans === 'C' && answers[i] && answers[i] !== 'C').length;
+    if (cMiss) tips.push(kind === 'num'
+      ? `You missed ${cMiss} "Cannot say" statement(s). Before calculating, check that the year, the measure (e.g. share price vs return) and the category actually appear on a sheet.`
+      : `You missed ${cMiss} "Cannot say" statement(s). Watch for claims, beliefs, "could" and "may". They don't make something true. Ask yourself: "Does the passage actually <i>state</i> this?"`);
+    const falseC = cfg.items.filter((it, i) => answers[i] === 'C' && it.ans !== 'C').length;
+    if (falseC) tips.push(`You chose "Cannot say" ${falseC} time(s) when the ${kind === 'num' ? 'data' : 'passage'} did answer it. Only use it when the information is genuinely missing.`);
+    if (kind === 'verb') {
+      const tf = cfg.items.filter((it, i) => it.ans === 'F' && answers[i] === 'C').length;
+      if (tf) tips.push(`${tf} False statement(s) answered Cannot say. If the passage <i>contradicts</i> the statement (e.g. "always" vs "link or attachment"), it's False, not Cannot say.`);
+    }
+    const pace = kind === 'num' ? 20 : 30;
+    if (timed && s.attempted && secs / s.attempted > pace + 5) tips.push(`You averaged ${Math.round(secs / s.attempted)}s per answer against a target pace of about ${pace}s.${kind === 'num' ? ' Estimate and round instead of calculating exactly.' : ' Read the statement first, then scan the passage for its key words.'}`);
+  }
+  if (kind === 'sjt') {
+    const l = cfg.items.filter((it, i) => answers[i] && answers[i].least !== it.least).length;
+    if (l > 3) tips.push(`Several "least effective" picks were off. The least effective answer is usually the one that hides a problem, breaks a rule, blames others or ignores the issue, even if it looks "safe".`);
+    tips.push(`Real Culture Match scoring isn't published. These answers are keyed to UBS's stated behaviours (accountability with integrity, collaboration, innovation), so use them to learn the reasoning rather than as an exact score.`);
+  }
+  return tips.length ? `<div class="notice"><b>Coaching notes</b><ul style="margin:6px 0 0;padding-left:18px">${tips.map(t => `<li>${t}</li>`).join('')}</ul></div>` : '';
+}
+function showResults(runs, label, again) {
+  stopTimer();
+  runs.forEach(run => {
+    const s = scoreRun(run);
+    saveHist({ test: run.cfg.title + (run.cfg.mode === 'practice' ? ' (practice)' : ''), right: s.right, total: s.total, attempted: s.attempted, n: s.n, secs: Math.round(run.secs), date: new Date().toISOString() });
+  });
+  app.innerHTML = `<div class="row" style="margin-bottom:12px"><h1 style="margin:0">${esc(label || 'Results')}</h1><span class="spacer" style="flex:1"></span>
+    <button class="btn" id="home">Back to practice</button><button class="btn primary" id="again">Try again</button></div>
+    ${runs.length > 1 ? `<div class="stats">${runs.map(r => { const s = scoreRun(r); return `<div class="stat"><div class="k">${esc(r.cfg.title)}</div><div class="v">${Math.round(s.right / s.total * 100)}%</div></div>`; }).join('')}</div>` : ''}
+    ${runs.map(r => `<div class="runblock">${resultsHTML(r)}</div>`).join('<div style="height:24px"></div>')}`;
+  $('#home').onclick = showHome;
+  $('#again').onclick = again;
+  app.querySelectorAll('.runblock').forEach((blk, idx) => {
+    const run = runs[idx]; if (run.cfg.kind !== 'num') return;
+    blk.querySelectorAll('[data-rs]').forEach(b => b.onclick = () => {
+      blk.querySelectorAll('[data-rs]').forEach(x => x.classList.toggle('on', x === b));
+      blk.querySelector('.revsheet').innerHTML = renderSheet(b.dataset.rs, run.cfg.company);
+    });
+  });
+  window.scrollTo(0, 0);
+}
+
+/* ================= test definitions & launchers ================= */
+const TESTS = {
+  num: {
+    make: mode => { const { company, items } = genNumerical(18); return { kind: 'num', title: 'Numerical Reasoning', mode, seconds: 6 * 60, company, items, blurb: '18 statements in 6 minutes' }; },
+    intro: (cfg, mode) => [
+      `<b>${cfg.items.length} statements</b>${mode === 'practice' ? ', untimed, with instant feedback after each answer' : ` in <b>6 minutes</b> (≈20s each). The timer starts when you press Start`}.`,
+      `All figures relate to the company <b>${esc(cfg.company.name)}</b>. Each statement relates to <b>one</b> of the 6 data sheets, and you have to find which one.`,
+      `Answer <b>True</b> (the data confirms it), <b>False</b> (the data contradicts it) or <b>Cannot say</b> (the data needed isn't given).`,
+      `You can move back and change answers, as in the real test. A calculator box is in the top bar.`,
+      `Watch the year ranges: Revenues cover FY4–6, Costs cover FY5–7, Employees and Equity return cover FY2–6.`] },
+  ind: {
+    make: mode => ({ kind: 'ind', title: 'Inductive Reasoning', mode, seconds: 6 * 60, items: Array.from({ length: 12 }, genInductive), blurb: '12 tasks in 6 minutes' }),
+    intro: (cfg, mode) => [
+      `<b>${cfg.items.length} tasks</b>${mode === 'practice' ? ', untimed, with instant feedback' : ' in <b>6 minutes</b> (≈30s each)'}.`,
+      `Each task shows five 3×3 figures. Four follow a hidden rule, and you pick the <b>one that breaks it</b>.`,
+      `Rules involve: counts of shapes or colours, positions (corners, centre, rows), symmetry, and links between shape and colour.`,
+      `This mirrors the Aon "Inductive Reasoning (clx)" task UBS listed before Numerical, but UBS's exact item count and timing aren't confirmed, so treat the timing as a guide.`] },
+  verb: {
+    make: mode => ({ kind: 'verb', title: 'Verbal Reasoning', mode, seconds: 8 * 60, items: genVerbal(4), blurb: '16 statements on 4 passages in 8 minutes' }),
+    intro: (cfg, mode) => [
+      `<b>${cfg.items.length} statements</b> on 4 short passages${mode === 'practice' ? ', untimed, with instant feedback' : ' in <b>8 minutes</b> (≈30s each)'}.`,
+      `<b>True</b>: the passage states it or it follows directly. <b>False</b>: the passage contradicts it. <b>Cannot say</b>: the passage doesn't give enough information.`,
+      `Use <b>only</b> the passage, not your own knowledge, even if you know the real-world answer.`,
+      `This uses the Aon "scales verbal" format. It's reported for some UBS roles but wasn't in the 2024 recording, so the timing is an estimate.`] },
+  sjt: {
+    make: mode => ({ kind: 'sjt', title: 'Culture Match', mode, seconds: null, items: genSJT(), blurb: '18 workplace scenarios, untimed' }),
+    intro: (cfg, mode) => [
+      `<b>${cfg.items.length} workplace scenarios</b>, <b>untimed</b> (expect about 20 minutes)${mode === 'practice' ? ', with feedback after each one' : ''}.`,
+      `For each scenario, pick the <b>most effective</b> and the <b>least effective</b> of three responses. You get 1 point for each correct pick.`,
+      `Prep sites report this format for UBS's Culture Match (provider reported as Korn Ferry). UBS doesn't publish the scoring.`,
+      `Answers here are keyed to UBS's published behaviours: <b>accountability with integrity</b> (take ownership), <b>collaboration</b> (work as one UBS) and <b>innovation</b> (improve every day).`] },
+};
+function intro(title, bullets, onStart) {
+  stopTimer();
+  app.innerHTML = `<div class="card" style="max-width:720px;margin:0 auto">
+    <h1>${esc(title)}</h1><ul>${bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+    <div class="row" style="margin-top:14px"><button class="btn" id="back">← Back</button><span style="flex:1"></span><button class="btn primary" id="go">Start</button></div></div>`;
+  $('#back').onclick = showHome; $('#go').onclick = onStart;
+}
+function startTest(key, mode = 'timed') {
+  const T = TESTS[key], cfg = T.make(mode);
+  intro(cfg.title + (mode === 'practice' ? ' · practice mode' : ''), T.intro(cfg, mode),
+    () => runTest({ ...cfg, onDone: r => showResults([r], cfg.title + ' results', () => startTest(key, mode)) }));
+}
+function startMock(full = false) {
+  const keys = full ? ['ind', 'num', 'verb', 'sjt'] : ['ind', 'num'];
+  const cfgs = keys.map(k => TESTS[k].make('timed')), runs = [], N = cfgs.length;
+  const label = full ? 'All four tests' : 'Full UBS-style mock';
+  const step = i => {
+    if (i === N) return showResults(runs, label + ': results', () => startMock(full));
+    const c = cfgs[i];
+    const bullets = i === 0
+      ? [full ? `All four modules back to back: ${cfgs.map(x => `<b>${x.title}</b> (${x.blurb})`).join(' → ')}. Allow about 45 minutes.`
+              : `Same order as the real UBS portal: ${cfgs.map(x => `<b>${x.title}</b> (${x.blurb})`).join(' → ')}.`,
+         `No feedback until the end. Find somewhere quiet first.`]
+      : [`Section ${i} done. Next: <b>${c.title}</b> (${c.blurb}).`, 'Press Start when ready.'];
+    intro(i === 0 ? label : `Section ${i + 1} of ${N}: ${c.title}`, bullets,
+      () => runTest({ ...c, title: `${i + 1}/${N} · ${c.title}`, onDone: r => { runs.push(r); step(i + 1); } }));
+  };
+  step(0);
+}
+
+/* ================= home ================= */
+function showHome() {
+  stopTimer(); setNav('home');
+  const h = loadHist();
+  const best = t => { const r = h.filter(x => x.test === t || x.test.endsWith('· ' + t)); return r.length ? Math.max(...r.map(x => Math.round(x.right / x.total * 100))) + '%' : '—'; };
+  const NAMES = { num: 'Numerical Reasoning', ind: 'Inductive Reasoning', verb: 'Verbal Reasoning', sjt: 'Culture Match' };
+  const card = (key, pills, desc) => `<div class="card">${pills}<span class="pill">Best: ${best(NAMES[key])}</span>
+      <h3>${NAMES[key]}${key === 'sjt' ? ' (situational judgement)' : ''}</h3>
+      <p class="small muted">${desc}</p>
+      <div class="row"><button class="btn primary" data-start="${key}">${key === 'sjt' ? 'Start (untimed)' : 'Timed test'}</button><button class="btn" data-start="${key}-p">Practice + feedback</button></div></div>`;
+  const seen = '<span class="pill red">Seen in the real test</span>', rep = '<span class="pill amber">Reported for some roles</span>';
+  app.innerHTML = `
+    <h1>UBS online assessment practice</h1>
+    <p class="muted">Built around what the real UBS portal (run by Aon) showed in a 2024 recording, plus prep-site research. Unofficial: not affiliated with UBS or Aon. Numerical and inductive tests are freshly generated each time.</p>
+    <div class="grid" style="margin-top:18px">
+      ${card('num', seen, '18 statements · 6 minutes · True / False / Cannot say · 6 data sheets (tables, stacked bars, line, donut, forecast)')}
+      ${card('ind', seen, '12 tasks · 6 minutes · spot the figure that breaks the rule')}
+      ${card('verb', rep, '16 statements on 4 passages · 8 minutes · True / False / Cannot say · bank of 8 passages, so they rotate')}
+      ${card('sjt', rep, '18 workplace scenarios · untimed · pick the most and least effective response')}
+      <div class="card">
+        <span class="pill">Mock exams</span>
+        <h3>Full mock</h3>
+        <p class="small muted"><b>UBS-style</b>: Inductive → Numerical (≈15 min), the order seen on the real portal.<br><b>All four</b>: Inductive → Numerical → Verbal → Culture Match (≈45 min).</p>
+        <div class="row"><button class="btn primary" data-start="mock">UBS-style mock</button><button class="btn" data-start="mock-all">All four tests</button></div>
+      </div>
+      <div class="card soon">
+        <span class="pill">Coming next</span>
+        <h3>Video interview</h3>
+        <p class="small muted">Recorded (HireVue-style) questions with a timer and self-review checklist. This can be added later.</p>
+      </div>
+    </div>
+    <h2>Your recent results</h2>
+    ${h.length ? `<div class="card"><table class="hist"><tr><th>Date</th><th>Test</th><th>Score</th><th>Attempted</th><th>Time</th></tr>
+      ${h.slice(0, 12).map(r => `<tr><td>${new Date(r.date).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</td><td>${esc(r.test)}</td><td><b>${r.right}/${r.total}</b> (${Math.round(r.right / r.total * 100)}%)</td><td>${r.attempted}/${r.n || r.total}</td><td>${mmss(r.secs)}</td></tr>`).join('')}
+      </table><div class="row" style="margin-top:10px"><button class="btn small" id="clear">Clear history</button></div></div>`
+      : `<p class="muted">No attempts yet. Start with <b>Practice + feedback</b> to learn each format, then switch to timed tests.</p>`}
+  `;
+  app.querySelectorAll('[data-start]').forEach(b => b.onclick = () => {
+    const v = b.dataset.start;
+    if (v === 'mock') return startMock(false);
+    if (v === 'mock-all') return startMock(true);
+    const [key, p] = v.split('-');
+    startTest(key, p ? 'practice' : 'timed');
+  });
+  const cl = $('#clear'); if (cl) cl.onclick = () => { if (confirm('Clear all saved results?')) { clearHist(); showHome(); } };
+}
+
+/* ================= guide ================= */
+function showGuide() {
+  stopTimer(); setNav('guide');
+  app.innerHTML = `<div class="guide">
+  <h1>Online assessments: the guide</h1>
+  <p class="muted">Condensed from a recording of the real UBS test, prep-site guides, university careers services and student forums. Full notes with sources are in <code>RESEARCH.md</code>.</p>
+
+  <h2>1. What the UBS test actually looks like</h2>
+  <p>From a 2024 screen recording of the UBS Graduate Talent Program portal (maptq.com, © Aon):</p>
+  <table>
+    <tr><th>Section</th><th>Format</th><th>Confidence</th></tr>
+    <tr><td><b>Inductive Reasoning (clx)</b></td><td>Listed first on the task list and already completed in the video. Content not shown. Aon's version: spot the figure that breaks a rule.</td><td>Seen (content inferred)</td></tr>
+    <tr><td><b>Numerical Reasoning</b></td><td><b>18 statements, 6 minutes</b>. True / False / Cannot say. 6 data-sheet tabs for one fictional company (Revenues, Costs, Market shares, Employees, Equity return, Forecast). You find the right sheet yourself. You can go back and change answers, and the test auto-ends at 6:00. Portal estimate about 9 minutes including instructions; whole assessment about 18 minutes.</td><td>Seen directly</td></tr>
+    <tr><td>Verbal reasoning</td><td>Aon "scales verbal": passages with True / False / Cannot say statements.</td><td>Reported by prep sites, for some roles</td></tr>
+    <tr><td>Culture Match (SJT)</td><td>About 18 work scenarios. Pick the most and least effective response. Reported as untimed, about 20 minutes.</td><td>Reported by prep sites</td></tr>
+    <tr><td>Video interview</td><td>Recorded (HireVue-style) interview after passing the tests.</td><td>Reported</td></tr>
+  </table>
+  <p><b>Rules reported for apprenticeships:</b> complete within <b>7 days</b> of the invite, <b>one attempt</b>, no retakes. Tests vary by business area, so check your invitation email.</p>
+
+  <h2>2. What online assessments are</h2>
+  <p>Online assessments (OAs) are timed tests employers use to filter large applicant pools before interviews. They measure how fast and accurately you reason, not what you've memorised. For degree apprenticeships, they usually come straight after the application form.</p>
+  <table>
+    <tr><th>Type</th><th>What it tests</th><th>Main providers</th></tr>
+    <tr><td>Numerical reasoning</td><td>Reading tables and charts; %, ratios and differences under time pressure</td><td>Aon (cut-e), SHL, Cappfinity, Talent Q</td></tr>
+    <tr><td>Verbal reasoning</td><td>True / False / Cannot say from a passage</td><td>Aon, SHL, Kenexa</td></tr>
+    <tr><td>Inductive / logical / diagrammatic</td><td>Finding rules in shape patterns</td><td>Aon, SHL, Saville</td></tr>
+    <tr><td>Situational judgement (SJT)</td><td>Work behaviour and fit with company values</td><td>Korn Ferry, Cappfinity, SHL</td></tr>
+    <tr><td>Gamified</td><td>Attention, memory, risk (e.g. Aon switchChallenge, Arctic Shores, pymetrics)</td><td>Aon, Arctic Shores, Harver</td></tr>
+    <tr><td>Personality questionnaire</td><td>Work style; no right answers</td><td>SHL OPQ, Hogan</td></tr>
+    <tr><td>Video interview</td><td>Recorded answers to set questions</td><td>HireVue, Sonru</td></tr>
+  </table>
+
+  <h2>3. How to practise</h2>
+  <ol>
+    <li><b>Learn the format untimed first</b> (Practice + feedback mode), then switch to timed tests.</li>
+    <li><b>Review every mistake.</b> Careers advisers stress that repetition alone doesn't raise scores, but understanding errors does. Keep a log: misread year? wrong base for %? should have been Cannot say?</li>
+    <li><b>Do Aon's own free practice tests</b> (UBS reportedly links to them). Then use free sets on AssessmentDay, Graduates First and JobTestPrep's free samples.</li>
+    <li><b>Simulate the real conditions:</b> quiet room, laptop, a calculator you're fast with, pen and paper, no phone.</li>
+    <li><b>Spread practice across days</b> (e.g. 20 minutes a day for 1–2 weeks) rather than cramming the night before.</li>
+  </ol>
+
+  <h2>4. How to excel: tactics for each test</h2>
+  <h3>Numerical (True / False / Cannot say)</h3>
+  <ul>
+    <li><b>Pace: 20 seconds per statement.</b> Don't calculate exactly what you can estimate. For "about 20,000 fewer" with 87k vs 77k, the gap is 10k, so it's False in 3 seconds.</li>
+    <li><b>Cannot say is a real answer.</b> Check that the year range exists (e.g. Costs FY5–7 vs Revenues FY4–6), that the measure exists (equity <i>return</i> ≠ share <i>price</i>), and that the category exists (trainees, salaries, regions).</li>
+    <li><b>Read the statement first</b>, then jump straight to the right tab. Key words map to sheets ("employees" → Employees, "market share worth" → Market shares).</li>
+    <li><b>Percentage traps:</b> % change uses the <i>earlier</i> year as the base. "Percentage points" means a simple difference between two %s.</li>
+    <li><b>Absolute statements</b> ("every year", "in both years") are false if a single case fails.</li>
+    <li><b>Never leave blanks.</b> If time is running out, guess the rest.</li>
+  </ul>
+  <h3>Verbal (True / False / Cannot say)</h3>
+  <ul>
+    <li><b>Only the passage counts.</b> Real-world knowledge is irrelevant, even if you know the answer.</li>
+    <li><b>False means contradicted.</b> If the passage says the opposite ("a link <i>or</i> an attachment" vs "always an attachment"), it's False.</li>
+    <li><b>Cannot say means not established.</b> Claims, beliefs, hopes and "could/may" ("supporters claim…", "early feedback is positive") don't make the result true.</li>
+    <li><b>Watch absolutes and quantities</b>: all, every, always, never, most, only, "at least" vs "no more than".</li>
+    <li>Read the statement first, then scan the passage for its key words. Don't reread the whole text each time.</li>
+  </ul>
+  <h3>Inductive</h3>
+  <ul>
+    <li>Check in a fixed order: <b>count</b> (shapes, black/white) → <b>position</b> (corners, centre, rows, diagonals) → <b>symmetry</b> → <b>shape–colour links</b>.</li>
+    <li>Compare two figures that look most alike; the difference usually points to the rule.</li>
+    <li>Don't spend more than about 45 seconds on one. Guess and move on.</li>
+  </ul>
+  <h3>Culture Match / SJT</h3>
+  <ul>
+    <li>Know UBS's three behaviours: <b>accountability with integrity</b> ("take ownership", "step up when something isn't right"), <b>collaboration</b> ("work as one UBS") and <b>innovation</b> ("improve every day", challenge perspectives).</li>
+    <li><b>Most effective</b> is usually proactive, honest and transparent, sorts out the problem yourself where you can, and involves the right people.</li>
+    <li><b>Least effective</b> is usually concealing a mistake, breaking a rule because someone senior asked, blaming others, gossiping, or doing nothing.</li>
+    <li>Answer as the best version of yourself at work, not what you think you'd do on a bad day, but don't pick options that are unrealistically heroic.</li>
+  </ul>
+  <h3>On the day</h3>
+  <ul>
+    <li>Use a laptop with a stable connection, never your phone. Close other tabs. Have a calculator, paper and pen ready.</li>
+    <li>Read the instructions and do the example questions; the timer only starts with the first real statement.</li>
+    <li>Take the tests early in the 7-day window, when you're fresh, rather than at the deadline.</li>
+    <li>Need adjustments (extra time, screen reader)? Contact UBS <i>before</i> starting.</li>
+  </ul>
+  </div>`;
+}
+
+function setNav(v) { document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.go === v)); }
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
+  if (activeTimer && !confirm('Leave the current test? Progress will be lost.')) return;
+  b.dataset.go === 'guide' ? showGuide() : showHome();
+});
+showHome();
+</script>
+</body>
+</html>
