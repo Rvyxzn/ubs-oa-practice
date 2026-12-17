@@ -16,7 +16,17 @@ A free practice platform for the UBS degree apprenticeship / graduate online ass
 | **Culture Match** | 18 workplace scenarios: pick the most and least effective response, untimed | Prep-site descriptions; answers keyed to UBS's published behaviours |
 | **Mocks** | UBS-style (Inductive → Numerical, ~15 min) or all four (~45 min) | |
 
-Every mode has **Practice + feedback** (untimed, instant explanations) and a **timed** version. Results include a full review, a breakdown by answer type and coaching notes. Your history is saved in your browser.
+Every mode has **Practice + feedback** (untimed, instant explanations) and a **timed** version.
+
+### Learning features
+
+- **Worked examples:** an interactive walkthrough before each test (skippable, with "don't show again") that steps through the format, navigation and a first question.
+- **💡 Hints:** every question has a hint. Numerical hints name the right tab and highlight the exact cells or bars. Verbal hints highlight the key sentence and the statement's keywords.
+- **Strategy before each test:** what to read first, what to look for, what to avoid and how to pace yourself. Includes a keyword → tab map for numerical, a pattern checklist for inductive, and keyword matching for verbal.
+- **Culture Match firm guide:** how to tailor answers to a firm's values, with a UBS culture cheat-sheet, keywords and links.
+- **Pace coach (optional):** a per-question timer that pings when you pass the target (20s numerical, 30s inductive/verbal).
+- **Timing report:** per-question times with +/− against target (green = time to spare, red = over).
+- **Progress page:** score trends, accuracy per skill (e.g. percentage change, spotting Cannot say, symmetry, claims vs facts), pace and hint use, plus a "Focus next" list. Saved in your browser.
 
 ## Use it locally
 

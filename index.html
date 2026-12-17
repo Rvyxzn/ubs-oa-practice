@@ -96,6 +96,73 @@
   .pill.amber{background:#fff4d6;border-color:#f1dfa8;color:#8a6100}
   details summary{cursor:pointer;color:var(--accent);font-size:14px}
 
+  /* hints & highlighting */
+  mark.kw{background:#fff1a8;padding:0 2px;border-radius:3px;color:inherit}
+  mark.ev{background:#ffe27a;padding:1px 2px;border-radius:3px;color:inherit;box-shadow:0 0 0 2px #ffe27a}
+  table.data td.hl{background:#ffe27a;font-weight:700}
+  table.data td.hl-soft{background:#fff8d6}
+  table.data th.hlh{background:#f5d76e}
+  .hlinline{background:#ffe27a;border-radius:6px;padding:2px 8px}
+  .hintbox{margin-top:12px;background:#fffbe6;border:1px solid #f1dfa8;border-radius:10px;padding:10px 14px;font-size:14px;line-height:1.6}
+  .kwchip{background:#fff1a8;border-radius:6px;padding:1px 7px;font-size:13px;white-space:nowrap}
+  .btn.tiny{padding:4px 10px;font-size:12px;border-radius:7px}
+  .btn.hintbtn.on{background:#fffbe6;border-color:#f1dfa8}
+  .tabs button.nudge{border-color:#f5b400;box-shadow:0 0 0 2px #ffe27a;color:var(--ink)}
+  .tspacer{flex:1}
+  .tbar .timer{margin-left:0}
+  .pace{font-variant-numeric:tabular-nums;font-size:13px;padding:3px 10px;border-radius:7px;background:var(--ok-soft);color:var(--ok);font-weight:600;white-space:nowrap}
+  .pace.over{background:var(--bad-soft);color:var(--bad);animation:shake .45s 2}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+  #toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);background:#1d1d1f;color:#fff;padding:11px 18px;border-radius:11px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* walkthrough */
+  .tour{background:#fff;border:2px solid var(--accent);border-radius:14px;padding:14px 18px;margin-bottom:14px;box-shadow:0 8px 28px rgba(200,16,46,.08)}
+  .tour p{margin:8px 0 12px;line-height:1.6}
+  .tour-focus{outline:3px solid var(--accent);outline-offset:5px;border-radius:10px;animation:glow 1.8s infinite}
+  @keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(200,16,46,.22)}50%{box-shadow:0 0 0 9px rgba(200,16,46,0)}}
+  label.check{display:inline-flex;gap:7px;align-items:flex-start;cursor:pointer}
+  label.check input{margin-top:3px;accent-color:var(--accent)}
+
+  /* intro & advice */
+  .introcard{max-width:940px;margin:0 auto}
+  .introcard h2{margin-top:22px}
+  .advice{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px;margin-bottom:6px}
+  .abox{background:#fafaf8;border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:14px}
+  .abox h4{margin:0 0 6px;font-size:14px}
+  .abox ul,.abox ol{margin:0;padding-left:18px}
+  .abox li{margin:4px 0}
+  table.kwt{border-collapse:collapse;width:100%;font-size:13px}
+  table.kwt td{border-top:1px solid var(--line);padding:5px 4px;vertical-align:top}
+  table.kwt td:first-child{width:42%}
+  .opts{display:flex;gap:20px;flex-wrap:wrap;background:var(--bg);border-radius:10px;padding:11px 14px;margin-top:16px;font-size:14px}
+  .firm{background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:14px 18px;margin-top:14px}
+  .behav{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:6px}
+  .bcard{background:#fafaf8;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .tagline{color:var(--accent);font-size:13px;font-weight:600;margin:2px 0 4px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .chips span{background:var(--accent-soft);color:var(--accent);border-radius:99px;padding:3px 10px;font-size:12px;font-weight:600}
+  .toc{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:10px 0}
+  .toc a{color:var(--accent);text-decoration:none}
+
+  /* results & progress */
+  .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:6px;margin-top:10px}
+  .tcell{background:var(--bg);border-radius:8px;padding:5px 9px;font-size:13px;font-variant-numeric:tabular-nums}
+  .tcell.w{background:var(--bad-soft)}
+  .dplus{color:var(--ok);font-weight:700} .dminus{color:var(--bad);font-weight:700}
+  .tm{white-space:nowrap}
+  .skrow{display:grid;grid-template-columns:minmax(150px,230px) 1fr 92px;gap:10px;align-items:center;font-size:13px;margin:6px 0}
+  .skbar{height:9px;background:var(--bg);border-radius:9px;overflow:hidden}
+  .skbar span{display:block;height:100%;border-radius:9px}
+  .skbar .g{background:#3aa66e} .skbar .a{background:#e0a526} .skbar .r{background:#d9534f}
+  .skval{font-variant-numeric:tabular-nums}
+  .stat .v.bad{color:var(--bad)}
+  .stats.mini{grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;margin:12px 0}
+  .stats.mini .stat{padding:8px 10px} .stats.mini .v{font-size:18px}
+  .focus{border-left:4px solid var(--accent)}
+  .focus ol{margin:6px 0 0;padding-left:20px} .focus li{margin:6px 0}
+  @media (max-width:560px){ .skrow{grid-template-columns:1fr 70px} .skrow .skbar{grid-column:1/-1;grid-row:2} .tbar{flex-wrap:wrap} table.data{min-width:0} }
+
   /* verbal */
   .passage{background:#fafaf8;border:1px solid var(--line);border-radius:10px;padding:14px 20px;max-width:760px;margin:0 auto}
   .passage h4{margin:0 0 6px}
@@ -125,6 +192,7 @@
   <div class="brand">OA<span>·</span>Practice <span class="muted small" style="font-weight:400">UBS-style</span></div>
   <nav>
     <button data-go="home" class="on">Practice</button>
+    <button data-go="progress">Progress</button>
     <button data-go="guide">Guide</button>
   </nav>
 </div></header>
@@ -151,10 +219,16 @@ function stopTimer() { if (activeTimer) { clearInterval(activeTimer); activeTime
 
 /* ================= history ================= */
 const HKEY = 'oa_practice_history_v1';
-let memHist = []; // fallback when localStorage is unavailable (e.g. some sandboxed previews)
-const loadHist = () => { try { return JSON.parse(localStorage.getItem(HKEY)) || []; } catch { return memHist; } };
-const saveHist = r => { const h = loadHist(); h.unshift(r); memHist = h.slice(0, 100); try { localStorage.setItem(HKEY, JSON.stringify(memHist)); } catch { } };
-const clearHist = () => { memHist = []; try { localStorage.removeItem(HKEY); } catch { } };
+// Attempts (per-question detail for progress tracking). Falls back to memory when localStorage is unavailable.
+const AKEY = 'oa_attempts_v2';
+let memAtt = [];
+const loadAtt = () => { try { return JSON.parse(localStorage.getItem(AKEY)) || []; } catch { return memAtt; } };
+const saveAtt = r => { const h = loadAtt(); h.unshift(r); memAtt = h.slice(0, 300); try { localStorage.setItem(AKEY, JSON.stringify(memAtt)); } catch { } };
+const clearAtt = () => { memAtt = []; try { localStorage.removeItem(AKEY); localStorage.removeItem(HKEY); } catch { } };
+// Settings: pace coach, sound, which walkthroughs are switched off
+const SKEY = 'oa_settings_v1';
+const settings = Object.assign({ pace: false, sound: true, tourOff: {} }, (() => { try { return JSON.parse(localStorage.getItem(SKEY)) || {}; } catch { return {}; } })());
+const saveSettings = () => { try { localStorage.setItem(SKEY, JSON.stringify(settings)); } catch { } };
 
 /* ================= NUMERICAL: data generation ================= */
 const REGIONS = ['Germany', 'Europe (excl. Germany)', 'Asia/Pacific', 'Americas', 'Others'];
@@ -201,182 +275,238 @@ function genCompany() {
   return c;
 }
 
-/* statement templates: s=sheet, w=which answers it can produce, g=generator (return undefined to retry) */
+/* statement templates: s = sheet, w = answers it can produce, k = skill tag, g = generator (return undefined to retry).
+   A generated statement has: text, exp, kw (keywords to mark in the statement), hl (what to highlight on the sheet), hint (neutral method tip). */
 const TPL = [
   /* ---- Employees ---- */
-  { s: 'emp', w: 'TF', g: (c, w) => {
+  { s: 'emp', w: 'TF', k: 'diff', g: (c, w) => {
     const [a, b] = sample(c.years5, 2).sort((x, y) => x - y);
-    const ta = sum(c.regions.map(r => c.emp[r][a])), tb = sum(c.regions.map(r => c.emp[r][b]));
+    const va = c.regions.map(r => c.emp[r][a]), vb = c.regions.map(r => c.emp[r][b]);
+    const ta = sum(va), tb = sum(vb);
     const d = tb - ta; if (!d) return;
     const word = d > 0 ? 'fewer' : 'more', actual = Math.abs(d) * 1000;
     let claim = actual;
     if (w === 'F') { claim = actual + pick([-1, 1]) * rint(3, 6) * 1000; if (claim <= 0) claim = actual + rint(3, 6) * 1000; }
     return { text: `In total, ${c.name} employed around ${fmt(claim)} ${word} employees across all regions in fiscal year ${a} than in fiscal year ${b}.`,
-      exp: `Employees: FY${a} total = ${c.regions.map(r => c.emp[r][a]).join(' + ')} = ${ta}k. FY${b} total = ${c.regions.map(r => c.emp[r][b]).join(' + ')} = ${tb}k. So FY${a} had ${fmt(actual)} ${word}.` };
+      exp: `Employees: FY${a} total = ${va.join(' + ')} = ${ta}k. FY${b} total = ${vb.join(' + ')} = ${tb}k. So FY${a} had ${fmt(actual)} ${word}.`,
+      kw: ['employees', 'all regions', `fiscal year ${a}`, `fiscal year ${b}`], hl: { years: [a, b] },
+      hint: `Add up all five segments for FY${a} and for FY${b}, then subtract. Values are in thousands (1 = 1,000 employees). "Around" means a rough match is enough.`,
+      ex: { a, b, ta, tb, actual, word, claim, la: va.join(' + '), lb: vb.join(' + ') } };
   } },
-  { s: 'emp', w: 'TF', g: (c, w) => {
+  { s: 'emp', w: 'TF', k: 'share', g: (c, w) => {
     const y = pick(c.years5), r = pick(c.regions);
     const t = sum(c.regions.map(q => c.emp[q][y])), sh = c.emp[r][y] / t * 100;
     const more = Math.random() < .5;
     const X = more ? (w === 'T' ? Math.floor(sh) - rint(1, 3) : Math.ceil(sh) + rint(2, 5)) : (w === 'T' ? Math.ceil(sh) + rint(1, 3) : Math.floor(sh) - rint(2, 5));
     if (X <= 0) return;
     return { text: `In fiscal year ${y}, the region ${r} accounted for ${more ? 'more' : 'less'} than ${X}% of all ${c.name} employees.`,
-      exp: `Employees, FY${y}: ${r} = ${c.emp[r][y]}k out of ${t}k total = ${f1(sh)}%.` };
+      exp: `Employees, FY${y}: ${r} = ${c.emp[r][y]}k out of ${t}k total = ${f1(sh)}%.`,
+      kw: [r, `fiscal year ${y}`, `${X}%`], hl: { years: [y], regions: [r], whole: true },
+      hint: `Share = ${r} ÷ the total for that year. Quick check: work out ${X}% of the year's total and see whether ${r} is above or below it.` };
   } },
-  { s: 'emp', w: 'TF', g: (c, w) => {
+  { s: 'emp', w: 'TF', k: 'compare', g: (c, w) => {
     const y = pick(c.years5); let [r1, r2] = sample(c.regions, 2);
     if (c.emp[r1][y] === c.emp[r2][y]) return;
     if ((c.emp[r1][y] > c.emp[r2][y]) !== (w === 'T')) [r1, r2] = [r2, r1];
     return { text: `In fiscal year ${y}, more people worked for ${c.name} in ${r1} than in ${r2}.`,
-      exp: `Employees, FY${y}: ${r1} = ${c.emp[r1][y]}k, ${r2} = ${c.emp[r2][y]}k.` };
+      exp: `Employees, FY${y}: ${r1} = ${c.emp[r1][y]}k, ${r2} = ${c.emp[r2][y]}k.`,
+      kw: [r1, r2, `fiscal year ${y}`], hl: { years: [y], regions: [r1, r2] },
+      hint: 'Find both regions in the same year and compare the two labels. No calculation needed.' };
   } },
-  { s: 'emp', w: 'TF', g: (c, w) => {
+  { s: 'emp', w: 'TF', k: 'ratio', g: (c, w) => {
     const r = pick(c.regions); const [a, b] = sample(c.years5, 2).sort((x, y) => x - y);
     const va = c.emp[r][a], vb = c.emp[r][b];
     const truth = Math.abs(va * 2 - vb) <= 1;
     if (truth !== (w === 'T')) return;
     return { text: `In fiscal year ${a}, ${c.name} employed only about half as many people in ${r} as in fiscal year ${b}.`,
-      exp: `Employees, ${r}: FY${a} = ${va}k, FY${b} = ${vb}k. Half of ${vb}k is ${vb / 2}k${truth ? ' – close enough to ' + va + 'k.' : ', not ' + va + 'k.'}` };
+      exp: `Employees, ${r}: FY${a} = ${va}k, FY${b} = ${vb}k. Half of ${vb}k is ${vb / 2}k${truth ? ', close enough to ' + va + 'k.' : ', not ' + va + 'k.'}`,
+      kw: [r, 'half', `fiscal year ${a}`, `fiscal year ${b}`], hl: { years: [a, b], regions: [r] },
+      hint: 'Double the smaller value. Is it (roughly) equal to the larger one?' };
   } },
-  { s: 'emp', w: 'C', g: c => { const [a, b] = sample(c.years5, 2).sort((x, y) => x - y); return pick([
-    { text: `${c.name} employed approximately the same number of trainees in Germany in fiscal years ${a} and ${b}.`, exp: `The Employees sheet gives total headcount by region only – trainees are not broken out.` },
-    { text: `In fiscal year 7, more than 20,000 people worked for ${c.name} in Germany.`, exp: `The Employees sheet covers fiscal years 2–6 only.` },
-    { text: `Average salaries in Asia/Pacific rose between fiscal years ${a} and ${b}.`, exp: `No salary data appears on any sheet – only headcount.` }]); } },
+  { s: 'emp', w: 'C', k: 'cs', g: c => { const [a, b] = sample(c.years5, 2).sort((x, y) => x - y); return pick([
+    { text: `${c.name} employed approximately the same number of trainees in Germany in fiscal years ${a} and ${b}.`, exp: `The Employees sheet gives total headcount by region only. Trainees are not broken out.`,
+      kw: ['trainees', 'Germany', `fiscal years ${a} and ${b}`], hl: { years: [a, b], regions: ['Germany'] }, hint: 'Find Germany for both years, and check exactly what the chart counts.' },
+    { text: `In fiscal year 7, more than 20,000 people worked for ${c.name} in Germany.`, exp: `The Employees sheet covers fiscal years 2–6 only.`,
+      kw: ['fiscal year 7', 'Germany'], hl: { regions: ['Germany'] }, hint: 'Find Germany on the Employees chart and check which fiscal years it covers.' },
+    { text: `Average salaries in Asia/Pacific rose between fiscal years ${a} and ${b}.`, exp: `No salary data appears on any sheet, only headcount.`,
+      kw: ['Average salaries', 'Asia/Pacific'], hl: { years: [a, b], regions: ['Asia/Pacific'] }, hint: 'Which sheet would hold this measure? Check what the Employees chart actually measures.' }]); } },
 
   /* ---- Equity return ---- */
-  { s: 'eq', w: 'TF', g: (c, w) => {
+  { s: 'eq', w: 'TF', k: 'ratio', g: (c, w) => {
     const co = pick(c.eqCos); const [a, b] = sample(c.years5, 2);
     const r = c.eq[co][a] / c.eq[co][b];
     if (Math.abs(r - 2) < .15 || (r > 2) !== (w === 'T')) return;
     return { text: `The equity return of ${co} was more than twice as high in fiscal year ${a} as in fiscal year ${b}.`,
-      exp: `Equity return, ${co}: FY${a} = ${c.eq[co][a]}%, FY${b} = ${c.eq[co][b]}%. Ratio = ${r.toFixed(2)}×.` };
+      exp: `Equity return, ${co}: FY${a} = ${c.eq[co][a]}%, FY${b} = ${c.eq[co][b]}%. Ratio = ${r.toFixed(2)}×.`,
+      kw: ['equity return', co, 'twice', `fiscal year ${a}`, `fiscal year ${b}`], hl: { cos: [co], years: [a, b] },
+      hint: `Double the FY${b} value and compare it with the FY${a} value.` };
   } },
-  { s: 'eq', w: 'TF', g: (c, w) => {
+  { s: 'eq', w: 'TF', k: 'compare', g: (c, w) => {
     const y = pick(c.years5), co = pick(c.eqCos);
     const vals = c.eqCos.map(k => c.eq[k][y]), mx = Math.max(...vals);
     if (vals.filter(v => v === mx).length > 1 || (c.eq[co][y] === mx) !== (w === 'T')) return;
     return { text: `In fiscal year ${y}, ${co} achieved the highest equity return of the three companies shown.`,
-      exp: `Equity return, FY${y}: ${c.eqCos.map(k => `${k} ${c.eq[k][y]}%`).join(', ')}.` };
+      exp: `Equity return, FY${y}: ${c.eqCos.map(k => `${k} ${c.eq[k][y]}%`).join(', ')}.`,
+      kw: ['equity return', co, 'highest', `fiscal year ${y}`], hl: { years: [y] },
+      hint: 'Look only at that one year and compare all three companies.' };
   } },
-  { s: 'eq', w: 'TF', g: (c, w) => {
+  { s: 'eq', w: 'TF', k: 'trend', g: (c, w) => {
     const co = pick(c.eqCos), a = rint(2, 4), b = rint(a + 2, 6);
     let up = true; for (let y = a; y < b; y++) if (c.eq[co][y + 1] <= c.eq[co][y]) up = false;
     if (up !== (w === 'T')) return;
     return { text: `The equity return of ${co} increased in every year from fiscal year ${a} to fiscal year ${b}.`,
-      exp: `Equity return, ${co}: ${range(a, b).map(y => `FY${y} ${c.eq[co][y]}%`).join(' → ')}.` };
+      exp: `Equity return, ${co}: ${range(a, b).map(y => `FY${y} ${c.eq[co][y]}%`).join(' → ')}.`,
+      kw: ['equity return', co, 'every year', `fiscal year ${a}`, `fiscal year ${b}`], hl: { cos: [co], years: range(a, b) },
+      hint: 'Check each step from one year to the next, not just the first and last. A single dip breaks "every year".' };
   } },
-  { s: 'eq', w: 'C', g: c => { const co = pick(c.eqCos.slice(1)), y = pick(c.years5); return pick([
-    { text: `In fiscal year ${y}, the ${co} share cost ${rint(5, 40)}.50 Euro.`, exp: `The sheet shows equity return (%) – not share prices.` },
-    { text: `The equity return of ${c.name} will be above 20% in fiscal year 7.`, exp: `The data stops at FY6 and there is no forecast of equity return.` }]); } },
+  { s: 'eq', w: 'C', k: 'cs', g: c => { const co = pick(c.eqCos.slice(1)), y = pick(c.years5); return pick([
+    { text: `In fiscal year ${y}, the ${co} share cost ${rint(5, 40)}.50 Euro.`, exp: `The sheet shows equity return (%), not share prices.`,
+      kw: [co, 'share cost', `fiscal year ${y}`], hl: { cos: [co], years: [y] }, hint: 'Find this company and year, then check the chart title and axis. What exactly is being measured?' },
+    { text: `The equity return of ${c.name} will be above 20% in fiscal year 7.`, exp: `The data stops at FY6 and there is no forecast of equity return.`,
+      kw: ['equity return', c.name, 'fiscal year 7'], hl: { cos: [c.name] }, hint: `Find ${c.name}'s line and check which fiscal years the chart covers.` }]); } },
 
   /* ---- Costs (FY5–7) ---- */
-  { s: 'cost', w: 'TF', g: (c, w) => {
+  { s: 'cost', w: 'TF', k: 'ratio', g: (c, w) => {
     const y = pick(c.costYears); const [A, B] = sample(c.costRows, 2);
     const r = c.cost[A][y] / c.cost[B][y]; if (r < 2) return;
     const k = w === 'T' ? Math.floor(r) : Math.floor(r) + 1;
     if (Math.abs(r - k) < .12) return;
-    return { text: `In fiscal year ${y}, ${lc(A)} were more than ${k === 2 ? 'twice' : k + ' times'} as high as ${lc(B)}.`,
-      exp: `Costs, FY${y}: ${A} ${fmt(c.cost[A][y])} ÷ ${B} ${fmt(c.cost[B][y])} = ${r.toFixed(2)}×.` };
+    const kp = k === 2 ? 'twice' : k + ' times';
+    return { text: `In fiscal year ${y}, ${lc(A)} were more than ${kp} as high as ${lc(B)}.`,
+      exp: `Costs, FY${y}: ${A} ${fmt(c.cost[A][y])} ÷ ${B} ${fmt(c.cost[B][y])} = ${r.toFixed(2)}×.`,
+      kw: [lc(A), lc(B), kp, `fiscal year ${y}`], hl: { rows: [A, B], cols: [y] },
+      hint: `Multiply ${lc(B)} by ${k} and compare the result with ${lc(A)}. That's faster than dividing.` };
   } },
-  { s: 'cost', w: 'TF', g: (c, w) => {
+  { s: 'cost', w: 'TF', k: 'diff', g: (c, w) => {
     const t = y => sum(c.costRows.map(r => c.cost[r][y]));
     const d1 = Math.abs(t(6) - t(5)), d2 = Math.abs(t(7) - t(6));
     if (Math.abs(d1 - d2) < 150) return;
     const firstBigger = (d1 > d2) === (w === 'T');
     const [p, q] = firstBigger ? ['5 and 6', '6 and 7'] : ['6 and 7', '5 and 6'];
     return { text: `Total costs changed by a larger amount between fiscal years ${p} than between fiscal years ${q}.`,
-      exp: `Total costs: FY5 ${fmt(t(5))}, FY6 ${fmt(t(6))}, FY7 ${fmt(t(7))}. Change FY5→6 = ${fmt(d1)}, FY6→7 = ${fmt(d2)}.` };
+      exp: `Total costs: FY5 ${fmt(t(5))}, FY6 ${fmt(t(6))}, FY7 ${fmt(t(7))}. Change FY5→6 = ${fmt(d1)}, FY6→7 = ${fmt(d2)}.`,
+      kw: ['Total costs', `fiscal years ${p}`, `fiscal years ${q}`], hl: { rows: ['__total'] },
+      hint: 'Use only the Total costs row. Work out each year-to-year change (ignore whether it went up or down) and compare the two.' };
   } },
-  { s: 'cost', w: 'TF', g: (c, w) => {
+  { s: 'cost', w: 'TF', k: 'share', g: (c, w) => {
     const y = pick(c.costYears), A = pick(c.costRows);
     const t = sum(c.costRows.map(r => c.cost[r][y])), sh = c.cost[A][y] / t * 100;
     const X = w === 'T' ? Math.floor(sh) - rint(1, 3) : Math.ceil(sh) + rint(2, 5);
     if (X <= 0) return;
     return { text: `${A[0].toUpperCase() + A.slice(1)} made up more than ${X}% of total costs in fiscal year ${y}.`,
-      exp: `Costs, FY${y}: ${fmt(c.cost[A][y])} ÷ ${fmt(t)} = ${f1(sh)}%.` };
+      exp: `Costs, FY${y}: ${fmt(c.cost[A][y])} ÷ ${fmt(t)} = ${f1(sh)}%.`,
+      kw: [A, `${X}%`, 'total costs', `fiscal year ${y}`], hl: { rows: [A, '__total'], cols: [y] },
+      hint: `Work out ${X}% of total costs for that year (10% is easy, so scale from there) and compare it with ${lc(A)}.` };
   } },
-  { s: 'cost', w: 'C', g: c => pick([
-    { text: `In fiscal year 4, ${c.name}'s R&D costs were higher than in fiscal year 5.`, exp: `The Costs sheet only covers fiscal years 5–7.` },
-    { text: `In fiscal year 7, revenue from ${c.products[0]} amounted to around ${fmt(rint(2000, 6000))} million Euro.`, exp: `Revenues are only given for fiscal years 4–6; the Costs sheet has no revenue figures.` },
-    { text: `More than half of ${c.name}'s personnel costs in fiscal year 6 were paid to staff in Germany.`, exp: `Costs are not broken down by region anywhere.` }]) },
+  { s: 'cost', w: 'C', k: 'cs', g: c => pick([
+    { text: `In fiscal year 4, ${c.name}'s R&D costs were higher than in fiscal year 5.`, exp: `The Costs sheet only covers fiscal years 5–7.`,
+      kw: ['R&D costs', 'fiscal year 4', 'fiscal year 5'], hl: { rows: ['R&D costs'] }, hint: 'Find the R&D row and check which years the Costs table covers.' },
+    { text: `In fiscal year 7, revenue from ${c.products[0]} amounted to around ${fmt(rint(2000, 6000))} million Euro.`, exp: `Revenues are only given for fiscal years 4–6, and the Costs sheet has no revenue figures.`,
+      kw: ['fiscal year 7', 'revenue', c.products[0]], hl: { cols: [7] }, hint: 'Which sheet shows revenue by product, and which years does it cover?' },
+    { text: `More than half of ${c.name}'s personnel costs in fiscal year 6 were paid to staff in Germany.`, exp: `Costs are not broken down by region anywhere.`,
+      kw: ['personnel costs', 'Germany', 'fiscal year 6'], hl: { rows: ['Personnel costs'], cols: [6] }, hint: 'Find personnel costs for FY6. Is anything on the Costs sheet split by region?' }]) },
 
   /* ---- Revenues (FY4–6) ---- */
-  { s: 'rev', w: 'TF', g: (c, w) => {
+  { s: 'rev', w: 'TF', k: 'pct', g: (c, w) => {
     const p = pick(c.products), a = c.rev[p][4], b = c.rev[p][6];
     const pct = (b - a) / a * 100; if (Math.abs(pct) < 4) return;
     const ap = Math.abs(pct);
     const X = w === 'T' ? Math.max(1, Math.floor(ap) - rint(1, 3)) : Math.ceil(ap) + rint(2, 6);
     if (w === 'T' && X >= ap) return;
     return { text: `Revenue from ${p} ${pct > 0 ? 'rose' : 'fell'} by more than ${X}% between fiscal year 4 and fiscal year 6.`,
-      exp: `Revenues, ${p}: FY4 ${fmt(a)} → FY6 ${fmt(b)}. (${fmt(b)} − ${fmt(a)}) ÷ ${fmt(a)} = ${pct > 0 ? '+' : ''}${f1(pct)}%.` };
+      exp: `Revenues, ${p}: FY4 ${fmt(a)} → FY6 ${fmt(b)}. (${fmt(b)} − ${fmt(a)}) ÷ ${fmt(a)} = ${pct > 0 ? '+' : ''}${f1(pct)}%.`,
+      kw: ['Revenue', p, `${X}%`, 'fiscal year 4', 'fiscal year 6'], hl: { rows: [p], cols: [4, 6] },
+      hint: `% change = (FY6 − FY4) ÷ FY4. Quicker: work out ${X}% of the FY4 value and see whether the change is bigger.` };
   } },
-  { s: 'rev', w: 'TF', g: (c, w) => {
+  { s: 'rev', w: 'TF', k: 'compare', g: (c, w) => {
     const y = pick(c.revYears); let [P, Q] = sample(c.products, 2);
     if (c.rev[P][y] === c.rev[Q][y]) return;
     if ((c.rev[P][y] > c.rev[Q][y]) !== (w === 'T')) [P, Q] = [Q, P];
     return { text: `In fiscal year ${y}, ${P} generated higher revenues than ${Q}.`,
-      exp: `Revenues, FY${y}: ${P} ${fmt(c.rev[P][y])}, ${Q} ${fmt(c.rev[Q][y])}.` };
+      exp: `Revenues, FY${y}: ${P} ${fmt(c.rev[P][y])}, ${Q} ${fmt(c.rev[Q][y])}.`,
+      kw: [P, Q, 'revenues', `fiscal year ${y}`], hl: { rows: [P, Q], cols: [y] },
+      hint: 'Find both rows in the same year column and compare. No calculation needed.' };
   } },
-  { s: 'rev', w: 'TF', g: (c, w) => {
+  { s: 'rev', w: 'TF', k: 'share', g: (c, w) => {
     const y = pick(c.revYears), p = pick(c.products);
     const t = sum(c.products.map(q => c.rev[q][y])), sh = c.rev[p][y] / t * 100;
     let X = Math.round(sh);
     if (w === 'F') { X = X + pick([-1, 1]) * rint(5, 9); if (X <= 0) X = Math.round(sh) + rint(5, 9); }
     return { text: `Around ${X}% of ${c.name}'s total revenues in fiscal year ${y} came from ${p}.`,
-      exp: `Revenues, FY${y}: ${fmt(c.rev[p][y])} ÷ ${fmt(t)} total = ${f1(sh)}%.` };
+      exp: `Revenues, FY${y}: ${fmt(c.rev[p][y])} ÷ ${fmt(t)} total = ${f1(sh)}%.`,
+      kw: [`${X}%`, 'total revenues', p, `fiscal year ${y}`], hl: { rows: [p, '__total'], cols: [y] },
+      hint: `Compare ${p} with ${X}% of total revenues for that year. "Around" means within a point or two.` };
   } },
-  { s: 'rev', w: 'C', g: c => { const p = pick(c.products); return pick([
-    { text: `In fiscal year 7, revenue from ${p} amounted to around ${fmt(rint(2000, 7000))} million Euro.`, exp: `The Revenues sheet covers fiscal years 4–6 only.` },
-    { text: `${p} was ${c.name}'s most profitable product range in fiscal year 5.`, exp: `Only revenues are given per product range – no costs per range – so profit can't be calculated.` }]); } },
+  { s: 'rev', w: 'C', k: 'cs', g: c => { const p = pick(c.products); return pick([
+    { text: `In fiscal year 7, revenue from ${p} amounted to around ${fmt(rint(2000, 7000))} million Euro.`, exp: `The Revenues sheet covers fiscal years 4–6 only.`,
+      kw: ['fiscal year 7', 'revenue', p], hl: { rows: [p] }, hint: 'Find this product row and check which years the Revenues table covers.' },
+    { text: `${p} was ${c.name}'s most profitable product range in fiscal year 5.`, exp: `Only revenues are given per product range, with no costs per range, so profit can't be calculated.`,
+      kw: [p, 'most profitable', 'fiscal year 5'], hl: { cols: [5] }, hint: 'Profit = revenue − costs. Is there cost data for each product range anywhere?' }]); } },
 
   /* ---- Market shares ---- */
-  { s: 'mkt', w: 'TF', g: (c, w) => {
+  { s: 'mkt', w: 'TF', k: 'value', g: (c, w) => {
     const [A, B] = sample(c.mktCos, 2); const v = (c.mkt[A] + c.mkt[B]) / 100 * c.vol;
     const N = w === 'T' ? Math.floor(v * 0.93 / 1000) * 1000 : Math.ceil(v * 1.07 / 1000) * 1000;
     if (N <= 0) return;
     return { text: `${A} and ${B} together hold market shares in the "${c.segment}" segment worth more than ${fmt(N)} million Euro.`,
-      exp: `Market shares: (${c.mkt[A]}% + ${c.mkt[B]}%) × ${fmt(c.vol)} = ${fmt(v)} million Euro.` };
+      exp: `Market shares: (${c.mkt[A]}% + ${c.mkt[B]}%) × ${fmt(c.vol)} = ${fmt(v)} million Euro.`,
+      kw: [A, B, 'market shares', 'worth', `${fmt(N)} million Euro`], hl: { cos: [A, B] },
+      hint: 'Add the two percentages first, then apply them to the market volume once. Round, e.g. 49% ≈ half.' };
   } },
-  { s: 'mkt', w: 'TF', g: (c, w) => {
+  { s: 'mkt', w: 'TF', k: 'ratio', g: (c, w) => {
     const [A, B] = sample(c.mktCos, 2); const r = c.mkt[A] / c.mkt[B]; if (r < 2) return;
     const k = w === 'T' ? Math.floor(r) : Math.floor(r) + 1; if (Math.abs(r - k) < .12) return;
-    return { text: `The market share of ${A} is more than ${k === 2 ? 'twice' : k + ' times'} that of ${B}.`,
-      exp: `Market shares: ${A} ${c.mkt[A]}% ÷ ${B} ${c.mkt[B]}% = ${r.toFixed(2)}×.` };
+    const kp = k === 2 ? 'twice' : k + ' times';
+    return { text: `The market share of ${A} is more than ${kp} that of ${B}.`,
+      exp: `Market shares: ${A} ${c.mkt[A]}% ÷ ${B} ${c.mkt[B]}% = ${r.toFixed(2)}×.`,
+      kw: ['market share', A, B, kp], hl: { cos: [A, B] },
+      hint: `Multiply ${B}'s share by ${k} and compare it with ${A}'s.` };
   } },
-  { s: 'mkt', w: 'C', g: c => { const A = pick(c.mktCos); return pick([
-    { text: `${A} increased its share of the "${c.segment}" segment compared with the previous year.`, exp: `Only one year of market-share data is shown, so no change can be measured.` },
-    { text: `The "${c.segment}" market volume is expected to grow next year.`, exp: `No forecast of the segment's market volume is given (the Forecast sheet covers ${c.name}'s own ranges).` }]); } },
+  { s: 'mkt', w: 'C', k: 'cs', g: c => { const A = pick(c.mktCos); return pick([
+    { text: `${A} increased its share of the "${c.segment}" segment compared with the previous year.`, exp: `Only one year of market-share data is shown, so no change can be measured.`,
+      kw: [A, 'previous year', c.segment], hl: { cos: [A] }, hint: 'How many years of market-share data does the chart show?' },
+    { text: `The "${c.segment}" market volume is expected to grow next year.`, exp: `No forecast of the segment's market volume is given (the Forecast sheet covers ${c.name}'s own ranges).`,
+      kw: ['market volume', 'next year', c.segment], hl: {}, hint: 'Find the market volume figure. Is there any forecast for it, on this sheet or the Forecast sheet?' }]); } },
 
   /* ---- Forecast ---- */
-  { s: 'fc', w: 'TF', g: (c, w) => {
+  { s: 'fc', w: 'TF', k: 'pp', g: (c, w) => {
     const r = pick(c.ranges); const d = c.fc[r]['FY+2'] - c.fc[r]['FY']; if (Math.abs(d) < 1) return;
     let dir = d > 0 ? 'higher' : 'lower', claim = Math.abs(d);
     if (w === 'F') { if (Math.random() < .5) claim = Math.abs(d) + rint(2, 4); else dir = d > 0 ? 'lower' : 'higher'; }
     return { text: `The market share of the "${r}" range is expected to be around ${claim} percentage points ${dir} two years from now (FY+2) than in the current fiscal year (FY).`,
-      exp: `Forecast, "${r}": FY ${c.fc[r].FY}% → FY+2 ${c.fc[r]['FY+2']}%, a change of ${d > 0 ? '+' : ''}${d} points.` };
+      exp: `Forecast, "${r}": FY ${c.fc[r].FY}% → FY+2 ${c.fc[r]['FY+2']}%, a change of ${d > 0 ? '+' : ''}${d} points.`,
+      kw: [r, 'percentage points', 'FY+2', 'expected'], hl: { ranges: [r], periods: ['FY', 'FY+2'] },
+      hint: 'Percentage points = a simple subtraction of the two percentages. Then check the direction (higher or lower).' };
   } },
-  { s: 'fc', w: 'TF', g: (c, w) => {
+  { s: 'fc', w: 'TF', k: 'compare', g: (c, w) => {
     let [X, Y] = shuffle(c.ranges);
     const truth = c.fc[X].FY < c.fc[Y].FY && c.fc[X]['FY+2'] < c.fc[Y]['FY+2'];
     if (truth !== (w === 'T')) return;
     return { text: `In both FY and FY+2, the predicted market share of the "${X}" range is lower than that of the "${Y}" range.`,
-      exp: `Forecast: FY – ${X} ${c.fc[X].FY}% vs ${Y} ${c.fc[Y].FY}%; FY+2 – ${X} ${c.fc[X]['FY+2']}% vs ${Y} ${c.fc[Y]['FY+2']}%.` };
+      exp: `Forecast: FY: ${X} ${c.fc[X].FY}% vs ${Y} ${c.fc[Y].FY}%; FY+2: ${X} ${c.fc[X]['FY+2']}% vs ${Y} ${c.fc[Y]['FY+2']}%.`,
+      kw: ['both', 'FY+2', 'predicted', X, Y], hl: { periods: ['FY', 'FY+2'] },
+      hint: '"Both" means it must hold in each year, so check FY and FY+2 separately.' };
   } },
-  { s: 'fc', w: 'TF', g: (c, w) => {
+  { s: 'fc', w: 'TF', k: 'trend', g: (c, w) => {
     const r = pick(c.ranges), vals = c.periods.map(p => c.fc[r][p]);
     const truth = vals[0] < vals[1] && vals[1] < vals[2];
     if (truth !== (w === 'T')) return;
     return { text: `The market share of the "${r}" range is forecast to rise in each of the next two years.`,
-      exp: `Forecast, "${r}": ${c.periods.map(p => `${p} ${c.fc[r][p]}%`).join(' → ')}.` };
+      exp: `Forecast, "${r}": ${c.periods.map(p => `${p} ${c.fc[r][p]}%`).join(' → ')}.`,
+      kw: [r, 'forecast', 'each of the next two years'], hl: { ranges: [r] },
+      hint: 'Check FY → FY+1 and FY+1 → FY+2 separately. Both steps must go up.' };
   } },
-  { s: 'fc', w: 'C', g: c => { const [X, Y] = shuffle(c.ranges); return pick([
-    { text: `In FY+3, the "${X}" range is forecast to overtake the "${Y}" range.`, exp: `The forecast only runs to FY+2.` },
-    { text: `The "${X}" range had a higher market share last year (FY−1) than in the current year.`, exp: `No data is given for FY−1.` }]); } },
+  { s: 'fc', w: 'C', k: 'cs', g: c => { const [X, Y] = shuffle(c.ranges); return pick([
+    { text: `In FY+3, the "${X}" range is forecast to overtake the "${Y}" range.`, exp: `The forecast only runs to FY+2.`,
+      kw: ['FY+3', X, Y, 'forecast'], hl: { ranges: [X, Y] }, hint: 'Find both ranges and check which periods the forecast covers.' },
+    { text: `The "${X}" range had a higher market share last year (FY−1) than in the current year.`, exp: `No data is given for FY−1.`,
+      kw: [X, 'last year', 'FY−1'], hl: { ranges: [X] }, hint: 'Find this range and check which periods the Forecast chart shows.' }]); } },
 ];
 
 const SHEETS = [
   { id: 'rev', label: 'Revenues' }, { id: 'cost', label: 'Costs' }, { id: 'mkt', label: 'Market shares' },
   { id: 'emp', label: 'Employees' }, { id: 'eq', label: 'Equity return' }, { id: 'fc', label: 'Forecast' }];
+const SHEET_LABEL = id => SHEETS.find(s => s.id === id).label;
 
 function genNumerical(n = 18) {
   const c = genCompany();
@@ -390,8 +520,8 @@ function genNumerical(n = 18) {
     for (const w of [wants[i], ...shuffle(['T', 'F', 'C'])]) {
       const cands = TPL.filter(t => t.s === s && t.w.includes(w));
       for (let k = 0; k < 300 && !st; k++) {
-        const r = pick(cands).g(c, w);
-        if (r && !seen.has(r.text)) st = { ...r, ans: w, sheet: s };
+        const t = pick(cands), r = t.g(c, w);
+        if (r && !seen.has(r.text)) st = { ...r, ans: w, sheet: s, sk: t.k };
       }
       if (st) break;
     }
@@ -400,94 +530,116 @@ function genNumerical(n = 18) {
   return { company: c, items: shuffle(items) };
 }
 
-/* ================= NUMERICAL: chart rendering ================= */
+/* ================= NUMERICAL: chart rendering (with optional hint highlight) ================= */
 const PAL = ['#0b2a5b', '#8ec5ea', '#2f78b7', '#f08a3c', '#cfd3d8'];
+const HL = '#f5b400';
+const hasHl = hl => hl && Object.keys(hl).length > 0;
 
-function renderSheet(id, c) {
-  if (id === 'rev') return dataTable('Revenues', c.revYears, c.products, c.rev, 'Total revenues', 'All data in million Euro');
-  if (id === 'cost') return dataTable('Costs', c.costYears, c.costRows, c.cost, 'Total costs', 'All data in million Euro');
-  if (id === 'mkt') return donut(c);
-  if (id === 'emp') return stacked(c);
-  if (id === 'eq') return lines(c);
-  if (id === 'fc') return hbars(c);
+function renderSheet(id, c, hl) {
+  hl = hasHl(hl) ? hl : null;
+  if (id === 'rev') return dataTable('Revenues', c.revYears, c.products, c.rev, 'Total revenues', 'All data in million Euro', hl);
+  if (id === 'cost') return dataTable('Costs', c.costYears, c.costRows, c.cost, 'Total costs', 'All data in million Euro', hl);
+  if (id === 'mkt') return donut(c, hl);
+  if (id === 'emp') return stacked(c, hl);
+  if (id === 'eq') return lines(c, hl);
+  if (id === 'fc') return hbars(c, hl);
 }
-function dataTable(title, years, rows, data, totLabel, note) {
+function dataTable(title, years, rows, data, totLabel, note, hl) {
   const tot = y => sum(rows.map(r => data[r][y]));
-  return `<h4>${title}</h4><table class="data"><tr><th>Fiscal year</th>${years.map(y => `<th class="n">Year ${y}</th>`).join('')}</tr>
-    ${rows.map(r => `<tr><td>${esc(r)}</td>${years.map(y => `<td class="n">${fmt(data[r][y])}</td>`).join('')}</tr>`).join('')}
-    <tr class="tot"><td>${totLabel}</td>${years.map(y => `<td class="n">${fmt(tot(y))}</td>`).join('')}</tr></table>
+  const rowHit = r => !!(hl && hl.rows && hl.rows.includes(r));
+  const colHit = y => !!(hl && hl.cols && hl.cols.includes(y));
+  const cellCls = (r, y) => {
+    if (!hl) return 'n';
+    const rh = rowHit(r), ch = colHit(y);
+    if ((rh && (ch || !hl.cols)) || (ch && !hl.rows)) return 'n hl';
+    return rh || ch ? 'n hl-soft' : 'n';
+  };
+  return `<h4>${title}</h4><table class="data"><tr><th>Fiscal year</th>${years.map(y => `<th class="n ${colHit(y) ? 'hlh' : ''}">Year ${y}</th>`).join('')}</tr>
+    ${rows.map(r => `<tr><td class="${rowHit(r) ? 'hl-soft' : ''}">${esc(r)}</td>${years.map(y => `<td class="${cellCls(r, y)}">${fmt(data[r][y])}</td>`).join('')}</tr>`).join('')}
+    <tr class="tot"><td class="${rowHit('__total') ? 'hl-soft' : ''}">${totLabel}</td>${years.map(y => `<td class="${cellCls('__total', y)}">${fmt(tot(y))}</td>`).join('')}</tr></table>
     <div class="small muted" style="margin-top:6px">${note}</div>`;
 }
 function legend(items) {
   return `<div class="row small" style="justify-content:center;margin-top:6px">${items.map(([lab, col]) => `<span style="display:inline-flex;align-items:center;gap:5px;margin-right:10px"><span style="width:11px;height:11px;border-radius:50%;border:3px solid ${col}"></span>${esc(lab)}</span>`).join('')}</div>`;
 }
-function stacked(c) {
+function stacked(c, hl) {
   const W = 460, H = 270, L = 50, B = 236, T = 16, max = 100, bw = 34;
   const y = v => B - (v / max) * (B - T);
   const xs = c.years5.map((_, i) => L + 30 + i * 78);
+  const segOp = (yr, r) => {
+    if (!hl) return 1;
+    const yh = !hl.years || hl.years.includes(yr), rh = !hl.regions || hl.regions.includes(r);
+    return yh && rh ? 1 : (yh && hl.whole ? .5 : .15);
+  };
   let g = '';
   for (let v = 0; v <= max; v += 20) g += `<line x1="${L}" x2="${W - 10}" y1="${y(v)}" y2="${y(v)}" stroke="#eee"/><text x="${L - 8}" y="${y(v) + 4}" font-size="11" text-anchor="end" fill="#555">${v}</text>`;
   c.years5.forEach((yr, i) => {
     let acc = 0, lastLabel = 1e9;
     c.regions.forEach((r, ri) => {
-      const v = c.emp[r][yr], y0 = y(acc), y1 = y(acc + v);
-      g += `<rect x="${xs[i]}" y="${y1}" width="${bw}" height="${y0 - y1}" fill="${PAL[ri]}" stroke="#fff" stroke-width=".5"/>`;
+      const v = c.emp[r][yr], y0 = y(acc), y1 = y(acc + v), op = segOp(yr, r), hi = hl && op === 1;
+      g += `<rect x="${xs[i]}" y="${y1}" width="${bw}" height="${y0 - y1}" fill="${PAL[ri]}" opacity="${op}" stroke="${hi ? HL : '#fff'}" stroke-width="${hi ? 2.5 : .5}"/>`;
       const ly = Math.min((y0 + y1) / 2 + 4, lastLabel - 11); lastLabel = ly;
-      g += `<text x="${xs[i] + bw + 4}" y="${ly}" font-size="11" font-weight="600" fill="#333">${v}</text>`;
+      g += `<text x="${xs[i] + bw + 4}" y="${ly}" font-size="11" font-weight="${hi ? 800 : 600}" fill="#333" opacity="${Math.max(op, .3)}">${v}</text>`;
       acc += v;
     });
-    g += `<text x="${xs[i] + bw / 2}" y="${B + 16}" font-size="12" text-anchor="middle">${yr}</text>`;
+    const yh = hl && hl.years && hl.years.includes(yr);
+    g += `<text x="${xs[i] + bw / 2}" y="${B + 16}" font-size="12" text-anchor="middle" font-weight="${yh ? 800 : 400}">${yr}</text>`;
   });
   g += `<text x="14" y="${(B + T) / 2}" font-size="11" transform="rotate(-90 14 ${(B + T) / 2})" text-anchor="middle">employees (thousands)</text>`;
   g += `<text x="${(W + L) / 2}" y="${H - 2}" font-size="12" text-anchor="middle" font-weight="600">Fiscal year</text>`;
   return `<h4>Employees</h4><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${g}</svg>${legend(c.regions.map((r, i) => [r, PAL[i]]))}`;
 }
-function lines(c) {
+function lines(c, hl) {
   const W = 460, H = 260, L = 46, B = 222, T = 14, max = 30;
   const y = v => B - (v / max) * (B - T), x = i => L + 30 + i * 85;
   const cols = [PAL[3], PAL[0], PAL[1]];
   let g = '';
   for (let v = 0; v <= max; v += 5) g += `<line x1="${L}" x2="${W - 10}" y1="${y(v)}" y2="${y(v)}" stroke="#eee"/><text x="${L - 8}" y="${y(v) + 4}" font-size="11" text-anchor="end" fill="#555">${v}</text>`;
-  c.years5.forEach((yr, i) => g += `<text x="${x(i)}" y="${B + 16}" font-size="12" text-anchor="middle">${yr}</text>`);
+  c.years5.forEach((yr, i) => g += `<text x="${x(i)}" y="${B + 16}" font-size="12" text-anchor="middle" font-weight="${hl && hl.years && hl.years.includes(yr) ? 800 : 400}">${yr}</text>`);
   c.eqCos.forEach((co, k) => {
+    const sHit = !hl || !hl.cos || hl.cos.includes(co), op = sHit ? 1 : .15;
     const pts = c.years5.map((yr, i) => [x(i), y(c.eq[co][yr])]);
-    g += `<polyline fill="none" stroke="${cols[k]}" stroke-width="2.2" points="${pts.map(p => p.join(',')).join(' ')}"/>`;
+    g += `<polyline fill="none" stroke="${cols[k]}" stroke-width="${hl && sHit ? 3 : 2.2}" opacity="${op}" points="${pts.map(p => p.join(',')).join(' ')}"/>`;
     pts.forEach(([px, py], i) => {
       const yr = c.years5[i], v = c.eq[co][yr];
-      const rank = c.eqCos.map(k2 => c.eq[k2][yr]).sort((a, b) => b - a).indexOf(v); // 0 = highest
+      const rank = c.eqCos.map(k2 => c.eq[k2][yr]).sort((a, b) => b - a).indexOf(v);
       const [dx, dy, anc] = rank === 0 ? [0, -9, 'middle'] : rank === 2 ? [0, 17, 'middle'] : [8, 4, 'start'];
-      g += `<circle cx="${px}" cy="${py}" r="4" fill="${cols[k]}"/>`;
-      g += `<text x="${px + dx}" y="${py + dy}" font-size="11" text-anchor="${anc}" font-weight="600" fill="#222" paint-order="stroke" stroke="#fff" stroke-width="3">${v}</text>`;
+      const ring = hl && sHit && hl.years && hl.years.includes(yr);
+      if (ring) g += `<circle cx="${px}" cy="${py}" r="9" fill="none" stroke="${HL}" stroke-width="3"/>`;
+      g += `<circle cx="${px}" cy="${py}" r="4" fill="${cols[k]}" opacity="${op}"/>`;
+      g += `<text x="${px + dx}" y="${py + dy}" font-size="11" text-anchor="${anc}" font-weight="${ring ? 800 : 600}" fill="#222" opacity="${Math.max(op, .3)}" paint-order="stroke" stroke="#fff" stroke-width="3">${v}</text>`;
     });
   });
   g += `<text x="14" y="${(B + T) / 2}" font-size="11" transform="rotate(-90 14 ${(B + T) / 2})" text-anchor="middle">Equity return in %</text>`;
   g += `<text x="${(W + L) / 2}" y="${H - 4}" font-size="12" text-anchor="middle" font-weight="600">Fiscal year</text>`;
   return `<h4>Equity return</h4><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${g}</svg>${legend(c.eqCos.map((co, k) => [co, cols[k]]))}`;
 }
-function donut(c) {
+function donut(c, hl) {
   const W = 360, H = 250, cx = 180, cy = 120, r = 78, C = 2 * Math.PI * r;
   let g = '', acc = 0;
   c.mktCos.forEach((co, i) => {
-    const p = c.mkt[co], len = p / 100 * C;
-    g += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${PAL[i]}" stroke-width="24" stroke-dasharray="${len} ${C - len}" stroke-dashoffset="${-acc / 100 * C}" transform="rotate(-90 ${cx} ${cy})"/>`;
+    const p = c.mkt[co], len = p / 100 * C, hit = !hl || !hl.cos || hl.cos.includes(co), op = hit ? 1 : .2;
+    g += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${PAL[i]}" stroke-width="${hl && hit ? 30 : 24}" opacity="${op}" stroke-dasharray="${len} ${C - len}" stroke-dashoffset="${-acc / 100 * C}" transform="rotate(-90 ${cx} ${cy})"/>`;
     const mid = ((acc + p / 2) / 100) * 2 * Math.PI - Math.PI / 2;
-    g += `<text x="${cx + Math.cos(mid) * (r + 30)}" y="${cy + Math.sin(mid) * (r + 30) + 4}" font-size="13" text-anchor="middle" font-weight="600">${p}%</text>`;
+    g += `<text x="${cx + Math.cos(mid) * (r + 32)}" y="${cy + Math.sin(mid) * (r + 32) + 4}" font-size="13" text-anchor="middle" font-weight="${hl && hit ? 800 : 600}" opacity="${Math.max(op, .35)}">${p}%</text>`;
     acc += p;
   });
-  return `<h4>Market shares – segment "${esc(c.segment)}"</h4><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${g}</svg>
-    <div style="font-weight:600">Market volume: ${fmt(c.vol)} million Euro</div>${legend(c.mktCos.map((co, i) => [co, PAL[i]]))}`;
+  const volHit = hl && !hl.cos;
+  return `<h4>Market shares: segment "${esc(c.segment)}"</h4><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${g}</svg>
+    <div style="font-weight:600" class="${volHit ? 'hlinline' : ''}">Market volume: ${fmt(c.vol)} million Euro</div>${legend(c.mktCos.map((co, i) => [co, PAL[i]]))}`;
 }
-function hbars(c) {
+function hbars(c, hl) {
   const W = 460, H = 230, L = 70, max = 30, sc = v => (v / max) * (W - L - 50);
   const cols = [PAL[1], PAL[2]];
   let g = '';
   for (let v = 0; v <= max; v += 5) g += `<line x1="${L + sc(v)}" x2="${L + sc(v)}" y1="10" y2="190" stroke="#eee"/><text x="${L + sc(v)}" y="206" font-size="11" text-anchor="middle" fill="#555">${v}</text>`;
   c.periods.forEach((p, i) => {
     const y0 = 18 + i * 60;
-    g += `<text x="${L - 10}" y="${y0 + 18}" font-size="12" text-anchor="end" font-weight="600">${p}</text>`;
+    g += `<text x="${L - 10}" y="${y0 + 18}" font-size="12" text-anchor="end" font-weight="${hl && hl.periods && hl.periods.includes(p) ? 800 : 600}">${p}</text>`;
     c.ranges.forEach((r, k) => {
       const v = c.fc[r][p], yy = y0 + k * 18;
-      g += `<rect x="${L}" y="${yy}" width="${sc(v)}" height="13" rx="6" fill="${cols[k]}"/><text x="${L + sc(v) + 5}" y="${yy + 11}" font-size="11">${v}</text>`;
+      const hit = !hl || ((!hl.ranges || hl.ranges.includes(r)) && (!hl.periods || hl.periods.includes(p))), op = hit ? 1 : .18;
+      g += `<rect x="${L}" y="${yy}" width="${sc(v)}" height="13" rx="6" fill="${cols[k]}" opacity="${op}" stroke="${hl && hit ? HL : 'none'}" stroke-width="2.5"/><text x="${L + sc(v) + 5}" y="${yy + 11}" font-size="11" font-weight="${hl && hit ? 800 : 400}" opacity="${Math.max(op, .35)}">${v}</text>`;
     });
   });
   g += `<text x="${L + (W - L - 50) / 2}" y="224" font-size="12" text-anchor="middle" font-weight="600">Forecast market share in %</text>`;
@@ -537,9 +689,9 @@ const RULES = [
   { id: 'tri1', d: 'Every figure contains exactly one triangle.', t: f => cnt(f, x => x.s === 'triangle') === 1 },
   { id: 'diag', d: 'There is always a shape on the top-left → bottom-right diagonal (at least one of the three cells).', t: f => !!(f[0] || f[4] || f[8]) },
 ];
-function genInductive() {
+function genInductive(forceId) {
   for (let attempt = 0; attempt < 2000; attempt++) {
-    const rule = pick(RULES), odd = rint(0, 4), figs = [];
+    const rule = forceId ? RULES.find(r => r.id === forceId) : pick(RULES), odd = rint(0, 4), figs = [];
     let ok = true;
     for (let i = 0; i < 5 && ok; i++) {
       const want = i !== odd; let f = null;
@@ -627,7 +779,10 @@ const VERBAL = [
 ];
 function genVerbal(nPassages = 4) {
   const items = [];
-  sample(VERBAL, nPassages).forEach(p => p.s.forEach(([text, ans, exp]) => items.push({ passage: p, text, ans, exp })));
+  sample(range(0, VERBAL.length - 1), nPassages).forEach(pi => VERBAL[pi].s.forEach(([text, ans, exp], si) => {
+    const [kw, ev, sk] = VMETA[pi][si];
+    items.push({ passage: VERBAL[pi], text, ans, exp, kw, ev, sk });
+  }));
   return items;
 }
 
@@ -690,20 +845,207 @@ const SJT = [
     o: [`Invite them for lunch or a coffee and offer to answer any questions.`, `Leave it, as they'll settle in eventually.`, `Mention to others that the new joiner seems unfriendly.`],
     why: `Inclusion and collaboration: help people integrate. Labelling them negatively harms the team culture.` },
 ];
-function genSJT() {
-  return shuffle(SJT).map(q => {
-    const order = shuffle([0, 1, 2]); // order[k] = original index shown at position k
-    return { scenario: q.s, opts: order.map(i => q.o[i]), most: order.indexOf(0), least: order.indexOf(2), why: q.why };
-  });
-}
 
-/* ================= generic test runner ================= */
+/* ================= metadata: skills, hints, advice, firms ================= */
 const isTF = k => k === 'num' || k === 'verb';
 const isAnswered = a => a !== null && a !== undefined && (typeof a !== 'object' || (a.most != null && a.least != null));
 const correctOf = (kind, it) => isTF(kind) ? it.ans : kind === 'ind' ? it.odd : null;
 const ptsFor = (kind, it, a) => kind === 'sjt' ? (a ? (a.most === it.most ? 1 : 0) + (a.least === it.least ? 1 : 0) : 0) : (a === correctOf(kind, it) ? 1 : 0);
 const maxPts = kind => kind === 'sjt' ? 2 : 1;
 const ABC = 'ABCDE';
+const TARGET = { num: 20, ind: 30, verb: 30, sjt: 65 };
+const NAMES = { num: 'Numerical Reasoning', ind: 'Inductive Reasoning', verb: 'Verbal Reasoning', sjt: 'Culture Match' };
+
+/* Inductive rule categories */
+const CAT_LABEL = { colour: 'colours', count: 'counts', position: 'positions', symmetry: 'symmetry', link: 'shape–colour links' };
+const RULE_META = {
+  b2: { cat: 'colour', hint: 'Count the black shapes in each figure and write the counts in a row.' },
+  b3: { cat: 'colour', hint: 'Count the black shapes in each figure and write the counts in a row.' },
+  w2: { cat: 'colour', hint: 'Count the white shapes in each figure and write the counts in a row.' },
+  bw: { cat: 'colour', hint: 'Count black AND white shapes in each figure, then compare the two numbers within each figure.' },
+  even: { cat: 'count', hint: 'Count the total number of shapes in each figure. Odd or even?' },
+  cgts: { cat: 'count', hint: 'Count each shape type separately (circles, squares, triangles) and compare.' },
+  tri1: { cat: 'count', hint: 'Count each shape type separately, especially triangles.' },
+  tl: { cat: 'position', hint: 'Ignore what the shapes are and look at where they are, starting with the corners.' },
+  ctr: { cat: 'position', hint: 'Ignore what the shapes are and look at where they are, especially the centre cell.' },
+  notri: { cat: 'position', hint: 'Look at positions: which shapes appear in which row?' },
+  diag: { cat: 'position', hint: 'Look at positions, especially the cells on the diagonals.' },
+  sym: { cat: 'symmetry', hint: 'Imagine folding each figure down the middle. Do the left and right columns match?' },
+  bcirc: { cat: 'link', hint: 'Look at which shapes are black. Does a colour always go with one particular shape?' },
+};
+
+/* Verbal statement metadata, parallel to VERBAL: [statement keywords, passage evidence to highlight, skill] */
+const VMETA = [
+  [[['single global definition'], 'there is no single global definition of "sustainable"', 'fact'],
+   [['limited to younger clients'], 'younger clients are the most likely to ask for sustainable options, although interest is growing across all age groups', 'contra'],
+   [['eliminated greenwashing'], 'Supporters of the rules believe they will reduce "greenwashing"', 'claim'],
+   [['Greenwashing'], 'the practice of marketing a product as more environmentally friendly than it really is', 'fact']],
+  [[['every employee', 'at least three days'], 'staff are expected to spend at least three days a week in the office, although teams may agree different arrangements with their manager', 'quant'],
+   [['Most employees', 'work–life balance'], '72% of employees felt hybrid working had improved their work–life balance', 'fact'],
+   [['Anchor days', 'train new joiners'], 'Early feedback on anchor days has been positive', 'missing'],
+   [['review', 'after a year'], 'it will review the policy after twelve months', 'fact']],
+  [[['net interest margin'], 'The gap between the two rates, known as the net interest margin', 'fact'],
+   [['raise savings rates faster'], 'increase the interest they charge on loans more quickly than the interest they pay on savings accounts', 'contra'],
+   [['been fined'], 'regulators have warned that firms which fail to offer fair value could face enforcement action', 'claim'],
+   [['competition for deposits'], 'Banks argue that savings rates also depend on factors such as competition for deposits', 'fact']],
+  [[['always', 'attachment'], 'asks the recipient to click a link or open an attachment', 'quant'],
+   [['delete', 'without reporting'], 'report suspicious messages to the security team rather than simply deleting them', 'contra'],
+   [['Reporting', 'other employees'], 'Reporting allows the team to block similar emails before they reach other employees', 'fact'],
+   [['reduced', 'successful attacks'], 'Many firms also run simulated phishing exercises', 'missing']],
+  [[['tuition fees', 'student loan'], 'so apprentices do not take on student loans for their fees', 'contra'],
+   [['no more than 20%'], 'Apprentices spend at least 20% of their working hours on off-the-job training', 'quant'],
+   [['Every', 'exactly three years'], 'Programmes typically last between three and six years', 'quant'],
+   [['more than fifty applications'], 'some schemes receiving more than fifty applications per vacancy', 'fact']],
+  [[['already launched'], 'a small number have already launched them', 'fact'],
+   [['fluctuate', 'Bitcoin'], 'a CBDC would always be worth the same as the equivalent amount of cash', 'contra'],
+   [['payments cheaper'], 'Supporters claim a CBDC could make payments faster and cheaper', 'claim'],
+   [['Privacy'], 'Critics raise concerns about privacy', 'fact']],
+  [[['responsible for assessing'], "a mentor is usually not responsible for assessing the mentee's performance", 'contra'],
+   [['proved'], 'it could not prove mentoring caused the higher satisfaction', 'contra'],
+   [['reverse mentoring', 'junior staff advise senior leaders'], 'Reverse mentoring, in which junior staff advise senior leaders', 'fact'],
+   [['Most large companies'], 'has also become more common', 'missing']],
+  [[['before the 2021 change', '£45'], 'was raised from £45 to £100 in 2021', 'fact'],
+   [['Phone wallet', 'same £100 limit'], 'Payments made using a mobile phone wallet are generally not subject to the same limit', 'contra'],
+   [['PIN', 'small contactless purchases'], 'banks may occasionally ask customers to insert their card and enter their PIN, even for small purchases', 'fact'],
+   [['Cash use', 'increased'], 'cash remains important for some groups', 'missing']],
+];
+const VHINT = {
+  fact: 'Does the highlighted sentence say the same thing as the statement, even if in different words?',
+  contra: 'Compare word by word: does the passage say the same thing, the opposite, or give an exception?',
+  claim: 'Is this stated as a fact, or is it someone\'s belief, claim or prediction?',
+  quant: 'Compare the quantity words exactly (every / always / at least / no more than / typically).',
+  missing: 'Does the passage actually settle this exact point, or only talk about something nearby?',
+};
+
+/* Culture Match behaviour tags, parallel to SJT */
+const SJT_B = ['integrity', 'collaboration', 'integrity', 'innovation', 'integrity', 'integrity', 'collaboration', 'innovation', 'collaboration',
+  'innovation', 'integrity', 'innovation', 'integrity', 'collaboration', 'integrity', 'integrity', 'collaboration', 'collaboration'];
+const BEHAV = {
+  integrity: { l: 'Accountability with integrity', tag: '"Take ownership"' },
+  collaboration: { l: 'Collaboration', tag: '"Work as one UBS"' },
+  innovation: { l: 'Innovation', tag: '"Improve every day"' },
+};
+
+const SKILLS = {
+  num: {
+    diff: { l: 'Differences & totals', a: 'Round to the nearest thousand (or hundred) before adding and subtracting. False "around" claims are usually off by a lot.' },
+    share: { l: 'Share of a total (%)', a: 'Work out 10% of the total and scale from there, rather than dividing exactly.' },
+    compare: { l: 'Direct comparisons', a: 'No maths needed, so these are free marks if you read the right row, column and year. Slow down slightly on the reading.' },
+    ratio: { l: 'Ratios & multiples', a: 'Multiply the smaller number by the factor (×2, ×3) instead of dividing. It\'s faster and avoids decimals.' },
+    pct: { l: 'Percentage change', a: 'Always divide by the EARLIER (old) value. To check "more than X%", work out X% of the old value and compare it with the change.' },
+    trend: { l: 'Trends ("every year", "both")', a: 'Absolute words mean every step must hold. Check each year-to-year move, not just the start and end.' },
+    cs: { l: 'Spotting missing data (Cannot say)', a: 'Before calculating, check the sheet actually has that year range, that measure (return ≠ price) and that category (trainees, regions).' },
+    pp: { l: 'Percentage points', a: 'Percentage points are a straight subtraction of two percentages. Don\'t calculate a % change.' },
+    value: { l: 'Values from percentages', a: 'Add the percentages first, then apply them to the total once. Round aggressively (49% ≈ half).' },
+  },
+  ind: {
+    colour: { l: 'Black/white counting', a: 'Start every task by counting black and white shapes per figure. It\'s the most common rule type.' },
+    count: { l: 'Shape counting', a: 'Count the total (odd or even?) and each shape type. Write counts in a row, e.g. 4,4,5,4,4, so the odd one jumps out.' },
+    position: { l: 'Positions (corners, centre, rows)', a: 'Ignore what the shapes are and look only at WHERE they are: corners, centre, middle row, diagonals.' },
+    symmetry: { l: 'Symmetry', a: 'Imagine folding each figure down the middle and compare the left and right columns cell by cell.' },
+    link: { l: 'Shape–colour links', a: 'Check whether a colour always goes with one shape (e.g. every black shape is a circle).' },
+  },
+  verb: {
+    fact: { l: 'Directly stated facts', a: 'Find the matching sentence and check it means the same thing (a paraphrase), not just that it uses similar words.' },
+    contra: { l: 'Spotting contradictions (False)', a: 'If the passage says the opposite or gives an exception, it\'s False, not Cannot say.' },
+    claim: { l: 'Claims vs facts', a: '"Supporters claim", "believe", "could", "early feedback" are opinions or predictions. A statement that treats them as fact is Cannot say.' },
+    quant: { l: 'Quantity words', a: 'Circle the quantity word ("every", "always", "no more than") and check the passage uses exactly the same strength.' },
+    missing: { l: 'Info not in the passage', a: 'If you can\'t point to a sentence that settles it, it\'s Cannot say, even if it sounds likely in real life.' },
+  },
+  sjt: {
+    integrity: { l: 'Accountability & integrity', a: 'Pick options that own the problem and are transparent. Concealing, ignoring rules, or deferring to seniority over compliance are least effective.' },
+    collaboration: { l: 'Collaboration', a: 'Most effective options involve the right people early and help the team. Least effective ones blame, gossip or leave others to fail.' },
+    innovation: { l: 'Innovation & challenge', a: 'Speak up constructively and propose improvements through the right channels. Avoid silent acceptance and unilateral changes.' },
+  },
+};
+
+const ADVICE = {
+  num: [
+    { h: '1 · Read the statement first', items: ['Pick out three things: the <b>measure</b> (employees, revenue, costs…), the <b>year(s)</b>, and the <b>who</b> (region, product, company).', 'Never browse the charts first. The statement tells you exactly where to look.'] },
+    { h: '2 · Match keywords → tab', table: [['<b>Employees</b>', 'employees, staff, people, any region (Germany, Asia/Pacific…)'], ['<b>Revenues</b>', 'revenue, product-range names (Wound care, Adhesives…)'], ['<b>Costs</b>', 'costs, expenditure, personnel, R&D, marketing'], ['<b>Market shares</b>', 'market share, segment, market volume, "worth … million"'], ['<b>Equity return</b>', 'equity return, a company\'s "share", competitor names'], ['<b>Forecast</b>', 'forecast, expected, predicted, FY+1, FY+2']] },
+    { h: '3 · Check the data exists', items: ['Does that sheet cover that exact <b>year</b>? (Costs = FY5–7, Revenues = FY4–6.)', 'Does it show that exact <b>measure</b>? (Equity <i>return</i> ≠ share <i>price</i>; headcount ≠ trainees.)', 'If not, the answer is <b>Cannot say</b>. Don\'t calculate.'] },
+    { h: '4 · Estimate, then decide', items: ['Round to 2 significant figures: 13,526 → 13,500.', '"Twice / 3 times": multiply the smaller value instead of dividing.', '% change: divide by the <b>earlier</b> value. Percentage points: just subtract.', 'False claims are usually wrong by a lot. Close usually means True.'] },
+    { h: 'Avoid', items: ['Exact long division', 'Re-checking answers you\'re already sure of', 'Leaving blanks: guess at the end'] },
+    { h: 'Timing', items: ['<b>20s per statement</b> (18 in 6 min).', 'At 30s with no answer, pick the most likely option and move on. You can come back later.'] },
+  ],
+  ind: [
+    { h: 'How to look for patterns', ol: ['<b>Colours</b>: count black and white shapes in each figure.', '<b>Counts</b>: total shapes (odd/even?) and how many of each shape.', '<b>Positions</b>: corners, centre, middle row, diagonals. Ignore what the shapes are.', '<b>Symmetry</b>: fold each figure down the middle.', '<b>Links</b>: does a colour always go with one shape?'] },
+    { h: 'Look out for', items: ['Write quick counts in a row (2, 2, 3, 2, 2). The odd one jumps out.', 'The odd one is usually <i>subtly</i> different. A figure that just "looks" busier is often a decoy.', 'Compare the two most similar-looking figures. Their difference often points to the rule.'] },
+    { h: 'Avoid', items: ['Inventing complicated rules. Real rules are simple, one property.', 'Staring at one figure. Always compare across all five.', 'Going by overall "feel". Test one specific property at a time.'] },
+    { h: 'Timing', items: ['<b>30s per task</b>: ~5s to scan, ~20s working through the checklist, ~5s to decide.', 'No rule by 45s? Guess and move on. Every task is worth the same.'] },
+  ],
+  verb: [
+    { h: 'Grab the essentials fast', ol: ['Skim the passage once (~20s) just to know what\'s where.', 'Read the <b>statement</b> and pick 1–2 <b>keywords</b> (names, numbers, nouns) plus the <b>claim word</b> (the verb or quantity: "always", "proved", "no more than").', 'Scan the passage for the keyword or a synonym, and read <b>only that sentence</b> plus the next (watch for "however", "although").', 'Compare the claim word with what the passage says.'] },
+    { h: 'Match the question to the passage', table: [['Statement says "every / all / always / only"', 'Look for exceptions: "although", "or", "may", "typically"'], ['"proved / has reduced / will"', 'Look for certainty: "claim", "believe", "could", "early feedback" mean not proven'], ['"no more than / at least / most"', 'Look for the exact quantity the passage uses'], ['A name or number (£45, 72%)', 'Look for the same figure, which is the fastest thing to scan for']] },
+    { h: 'Decide', items: ['<b>True</b>: the passage says it, or it follows directly.', '<b>False</b>: the passage says the opposite, or gives an exception.', '<b>Cannot say</b>: not covered, or only claimed or predicted.'] },
+    { h: 'Avoid', items: ['Using outside knowledge, even if you know the real answer', 'Re-reading the whole passage for every statement', 'Treating "sounds likely" as True'] },
+    { h: 'Timing', items: ['About <b>30s per statement</b>. The first statement on a passage is slower (you skim it), and the rest are quicker.'] },
+  ],
+  sjt: [
+    { h: 'Tailor to the firm', ol: ['Read the firm\'s values page and note its 3–5 behaviour keywords (UBS\'s are below).', 'For each scenario, ask: <b>which value is this testing?</b>', '<b>Most effective</b> = the option that most clearly <i>shows</i> that value. <b>Least effective</b> = the one that most clearly <i>breaks</i> it.'] },
+    { h: 'Prioritise, in this order', ol: ['Ethics, compliance and honesty', 'The client\'s outcome', 'The team', 'Your own convenience'] },
+    { h: 'What "most effective" looks like', items: ['Acts now, within your role', 'Communicates early and transparently', 'Brings in the right person (manager, compliance, the other team)'] },
+    { h: 'Avoid picking', items: ['Concealing or "quietly fixing" mistakes', 'Breaking a rule because someone senior asked', 'Blaming, gossiping, or doing nothing', '"Heroic" solo fixes (working all night alone) and "wait and see" options. These are rarely the best.'] },
+    { h: 'Timing', items: ['Untimed, but aim for <b>about a minute</b> per scenario. Overthinking leads to "clever" picks over sound ones.'] },
+  ],
+};
+
+const FIRMS = {
+  ubs: {
+    name: 'UBS', url: 'https://www.ubs.com/global/en/our-firm/our-culture.html', careers: 'https://www.ubs.com/global/en/careers.html',
+    summary: 'UBS describes its culture through three behaviours and says it assesses employees on behaviour as well as results. As a global wealth manager and bank, it puts heavy weight on risk awareness, compliance and protecting its reputation. Answers that cut corners, even to help a client or a senior colleague, score badly.',
+    behaviours: [
+      ['Accountability with integrity', 'Take ownership', 'Own your work and your mistakes, step up and act when something isn\'t right, and protect clients and the firm\'s reputation.'],
+      ['Collaboration', 'Work as one UBS', 'Work across teams and divisions. The client sees one firm. Share knowledge and support colleagues.'],
+      ['Innovation', 'Improve every day', 'Challenge perspectives constructively, look for better ways of working, and learn from every success and failure.'],
+    ],
+    keywords: ['take ownership', 'step up', 'integrity', 'accountable', 'work as one UBS', 'collaboration', 'client focus', 'challenge perspectives', 'improve every day', 'learn from failure', 'risk awareness', 'reputation'],
+  },
+};
+function firmHTML(id) {
+  const f = FIRMS[id];
+  return `<div class="firm">
+    <div class="row"><h3 style="margin:0">${f.name}: culture cheat-sheet</h3><span style="flex:1"></span><a class="btn tiny" href="${f.url}" target="_blank" rel="noopener">Culture page ↗</a><a class="btn tiny" href="${f.careers}" target="_blank" rel="noopener">Careers ↗</a></div>
+    <p class="small">${f.summary}</p>
+    <div class="behav">${f.behaviours.map(([n, t, d]) => `<div class="bcard"><b>${n}</b><div class="tagline">"${t}"</div><div class="small">${d}</div></div>`).join('')}</div>
+    <div class="small" style="margin-top:10px"><b>Keywords to align with</b> (in Culture Match picks, and in your application and interview):</div>
+    <div class="chips">${f.keywords.map(k => `<span>${k}</span>`).join('')}</div>
+  </div>`;
+}
+function adviceHTML(key) {
+  return `<div class="advice">${ADVICE[key].map(b => `<div class="abox"><h4>${b.h}</h4>${b.ol ? `<ol>${b.ol.map(x => `<li>${x}</li>`).join('')}</ol>` : ''}${b.items ? `<ul>${b.items.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}${b.table ? `<table class="kwt">${b.table.map(([a, c]) => `<tr><td>${a}</td><td>${c}</td></tr>`).join('')}</table>` : ''}</div>`).join('')}</div>${key === 'sjt' ? firmHTML('ubs') : ''}`;
+}
+
+/* ================= small helpers ================= */
+function markText(raw, terms, cls = 'kw') {
+  const low = raw.toLowerCase(), ranges = [];
+  (terms || []).forEach(t => { if (!t) return; const tl = String(t).toLowerCase(); let i = low.indexOf(tl); while (i >= 0) { ranges.push([i, i + tl.length]); i = low.indexOf(tl, i + tl.length); } });
+  if (!ranges.length) return esc(raw);
+  ranges.sort((a, b) => a[0] - b[0]);
+  const merged = []; ranges.forEach(r => { const l = merged[merged.length - 1]; if (l && r[0] <= l[1]) l[1] = Math.max(l[1], r[1]); else merged.push([...r]); });
+  let out = '', p = 0; merged.forEach(([s, e]) => { out += esc(raw.slice(p, s)) + `<mark class="${cls}">` + esc(raw.slice(s, e)) + '</mark>'; p = e; });
+  return out + esc(raw.slice(p));
+}
+let actx = null;
+function ping() {
+  if (!settings.sound) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    [0, 0.18].forEach(off => {
+      const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + off;
+      o.type = 'sine'; o.frequency.value = 880;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.22, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.15);
+      o.connect(g).connect(actx.destination); o.start(t); o.stop(t + 0.16);
+    });
+  } catch { }
+}
+function toast(msg) {
+  let t = $('#toast'); if (!t) { t = document.createElement('div'); t.id = 'toast'; document.body.appendChild(t); }
+  t.textContent = msg; t.className = 'show'; clearTimeout(t._h); t._h = setTimeout(() => t.className = '', 2800);
+}
+const deltaHTML = (t, T) => { const d = Math.round(T - t); return d >= 0 ? `<span class="dplus">+${d}s</span>` : `<span class="dminus">−${-d}s</span>`; };
+
+/* ================= generic test runner ================= */
 const NUM_CHOICES = [{ v: 'T', label: '✔ true', key: '1' }, { v: 'F', label: '✖ false', key: '2' }, { v: 'C', label: '☐ cannot say', key: '3' }];
 const IND_CHOICES = ['A', 'B', 'C', 'D', 'E'].map((l, i) => ({ v: i, label: l, key: String(i + 1) }));
 const ANS_NAME = { T: 'True', F: 'False', C: 'Cannot say' };
@@ -711,47 +1053,67 @@ const choicesFor = kind => isTF(kind) ? NUM_CHOICES : kind === 'ind' ? IND_CHOIC
 
 function runTest(cfg) {
   stopTimer();
-  const n = cfg.items.length, kind = cfg.kind;
-  const st = { i: 0, ans: Array(n).fill(null), locked: Array(n).fill(false), t0: Date.now(), sheet: 'rev', showGrid: false };
+  const n = cfg.items.length, kind = cfg.kind, T = TARGET[kind];
+  const st = { i: 0, ans: Array(n).fill(null), locked: Array(n).fill(false), hint: Array(n).fill(false), spent: Array(n).fill(0), pinged: Array(n).fill(false),
+    enter: Date.now(), t0: Date.now(), sheet: 'rev', showGrid: false, ts: 0 };
   const practice = cfg.mode === 'practice';
   const limit = practice ? null : cfg.seconds;
+  const tour = cfg.tour || null;
+  const pace = tour ? true : !!cfg.pace;
+  const hintsOK = cfg.hints !== false;
+
+  const bank = () => { const now = Date.now(); st.spent[st.i] += (now - st.enter) / 1000; st.enter = now; };
+  const curSpent = () => st.spent[st.i] + (Date.now() - st.enter) / 1000;
+  const step = () => tour ? tour.steps[st.ts] : null;
 
   function finish() {
-    stopTimer();
-    cfg.onDone({ cfg, answers: st.ans, secs: (Date.now() - st.t0) / 1000 });
+    bank(); stopTimer();
+    cfg.onDone({ cfg, answers: st.ans, secs: (Date.now() - st.t0) / 1000, spent: st.spent.map(x => Math.round(x)), hints: st.hint });
   }
   function tick() {
     const el = $('#timer'); if (!el) return;
     const used = (Date.now() - st.t0) / 1000;
-    if (limit) { const left = limit - used; el.textContent = mmss(left); el.classList.toggle('low', left <= 60); if (left <= 0) finish(); }
+    if (limit) { const left = limit - used; el.textContent = mmss(left); el.classList.toggle('low', left <= 60); if (left <= 0) { finish(); return; } }
     else el.textContent = mmss(used);
+    const p = $('#pacepill');
+    if (p && tour) { p.textContent = `⏱ ${T}s per question`; return; }
+    if (p) {
+      const left = T - curSpent();
+      p.textContent = left >= 0 ? `⏱ ${Math.ceil(left)}s` : `⏱ +${Math.floor(-left)}s · move on`;
+      p.classList.toggle('over', left < 0);
+      if (left < 0 && !st.pinged[st.i] && !tour && !(practice && st.locked[st.i])) {
+        st.pinged[st.i] = true; ping();
+        toast(`Over ${T}s on this question. Make your best guess and move on.`);
+      }
+    }
   }
   function choose(v) {
     if (st.locked[st.i]) return;
     if (kind === 'sjt') {
       const a = { ...(st.ans[st.i] || { most: null, least: null }) };
       const other = v.role === 'most' ? 'least' : 'most';
-      a[v.role] = v.k;
-      if (a[other] === v.k) a[other] = null;
+      a[v.role] = v.k; if (a[other] === v.k) a[other] = null;
       st.ans[st.i] = a;
     } else st.ans[st.i] = v;
     if (practice && isAnswered(st.ans[st.i])) st.locked[st.i] = true;
     draw();
   }
-  function go(i) { st.i = Math.max(0, Math.min(n - 1, i)); draw(); }
+  function go(i) { bank(); st.i = Math.max(0, Math.min(n - 1, i)); st.enter = Date.now(); draw(); }
 
-  function bodyHTML(it, a, lockedNow) {
-    if (kind === 'num') return `<div class="tabs">${SHEETS.map(s => `<button data-sheet="${s.id}" class="${st.sheet === s.id ? 'on' : ''}">${s.label}</button>`).join('')}</div>
-        <div class="sheet">${renderSheet(st.sheet, cfg.company)}</div>
-        <div class="statement">${esc(it.text)}</div>`;
-    if (kind === 'verb') return `<div class="passage"><h4>${esc(it.passage.title)}</h4><p>${esc(it.passage.text)}</p></div>
-        <div class="statement">${esc(it.text)}</div>`;
+  function bodyHTML(it, a, lockedNow, showKw, showHl) {
+    if (kind === 'num') {
+      const hl = showHl && st.sheet === it.sheet ? it.hl : null;
+      return `<div class="tabs">${SHEETS.map(s => `<button data-sheet="${s.id}" class="${st.sheet === s.id ? 'on' : ''} ${showHl && s.id === it.sheet && st.sheet !== it.sheet ? 'nudge' : ''}">${s.label}</button>`).join('')}</div>
+        <div class="sheet">${renderSheet(st.sheet, cfg.company, hl)}</div>
+        <div class="statement">${showKw ? markText(it.text, it.kw) : esc(it.text)}</div>`;
+    }
+    if (kind === 'verb') return `<div class="passage"><h4>${esc(it.passage.title)}</h4><p>${showHl ? markText(it.passage.text, [it.ev], 'ev') : esc(it.passage.text)}</p></div>
+        <div class="statement">${showKw ? markText(it.text, it.kw) : esc(it.text)}</div>`;
     if (kind === 'ind') return `<div class="statement" style="text-align:center;min-height:0">Four of these figures follow the same rule. <b>Which figure does not?</b></div>
         <div class="figs">${it.figs.map((f, k) => {
           let cls = a === k ? 'sel' : '';
           if (lockedNow) cls = k === it.odd ? 'right' : (a === k ? 'wrong' : '');
           return `<div class="fig ${cls}" data-fig="${k}">${figSVG(f)}<b>${ABC[k]}</b></div>`; }).join('')}</div>`;
-    // sjt
     const cell = (role, k) => {
       const picked = a && a[role] === k, key = role === 'most' ? it.most : it.least;
       let cls = picked ? 'sel' : '';
@@ -762,19 +1124,43 @@ function runTest(cfg) {
       <p class="small muted" style="margin:4px 0 10px">Choose the <b>most effective</b> and the <b>least effective</b> response.</p>
       <table class="sjt">${it.opts.map((o, k) => `<tr><td class="lt">${ABC[k]}</td><td>${esc(o)}</td><td class="pk">${cell('most', k)}</td><td class="pk">${cell('least', k)}</td></tr>`).join('')}</table>`;
   }
+  function hintHTML(it) {
+    const chips = kws => kws.map(k => `<span class="kwchip">${esc(k)}</span>`).join(' ');
+    let h;
+    if (kind === 'num') h = `<b>Keywords:</b> ${chips(it.kw)} → open the <b>${SHEET_LABEL(it.sheet)}</b> tab${st.sheet !== it.sheet ? ` <button class="btn tiny" data-open="${it.sheet}">Open ${SHEET_LABEL(it.sheet)}</button>` : ''}. The data you need is highlighted.<br><b>Method:</b> ${esc(it.hint)}<br><span class="muted">Always check first: does the sheet cover this exact year, measure and category?</span>`;
+    else if (kind === 'verb') h = `<b>Keywords:</b> ${chips(it.kw)}. The matching part of the passage is highlighted.<br><b>Ask:</b> ${VHINT[it.sk]}<br><span class="muted">Same meaning → True · opposite or an exception → False · not covered or only claimed → Cannot say.</span>`;
+    else if (kind === 'ind') { const m = RULE_META[it.rule.id]; h = `<b>Check ${CAT_LABEL[m.cat]}:</b> ${m.hint}`; }
+    else { const b = BEHAV[it.sk]; h = `This scenario tests <b>${b.l}</b> (UBS: ${b.tag}). <b>Most effective:</b> the option that most clearly shows it. <b>Least effective:</b> the one that most clearly breaks it.`; }
+    return `<div class="hintbox">💡 ${h}</div>`;
+  }
   function feedbackHTML(it, a) {
     const p = ptsFor(kind, it, a), good = p === maxPts(kind);
     let exp;
-    if (kind === 'num') exp = `<b>${ANS_NAME[it.ans]}.</b> ${esc(it.exp)} <span class="muted">(Sheet: ${SHEETS.find(s => s.id === it.sheet).label})</span>`;
+    if (kind === 'num') exp = `<b>${ANS_NAME[it.ans]}.</b> ${esc(it.exp)} <span class="muted">(Sheet: ${SHEET_LABEL(it.sheet)})</span>`;
     else if (kind === 'verb') exp = `<b>${ANS_NAME[it.ans]}.</b> ${esc(it.exp)}`;
     else if (kind === 'ind') exp = `<b>Figure ${ABC[it.odd]}.</b> Rule: ${esc(it.rule.d)}`;
     else exp = `Most effective: <b>${ABC[it.most]}</b> · Least effective: <b>${ABC[it.least]}</b>. ${esc(it.why)}`;
     const head = good ? '✅ Correct. ' : (kind === 'sjt' && p === 1 ? '🟡 Half right. ' : '❌ Not quite. ');
     return `<div class="feedback ${good ? 'ok' : p ? 'half' : 'bad'}">${head}${exp}</div>`;
   }
+  function tourHTML(s) {
+    const N = tour.steps.length, last = st.ts === N - 1, blocked = s.wait && !s.wait(st);
+    return `<div class="tour">
+      <div class="row"><span class="pill red">Worked example · step ${st.ts + 1} of ${N}</span><b>${s.t}</b></div>
+      <p>${s.x}</p>
+      <div class="row">
+        <label class="small check"><input type="checkbox" id="tourOff" ${settings.tourOff[tour.key] ? 'checked' : ''}> Don't show this walkthrough again</label>
+        <span style="flex:1"></span>
+        <button class="btn" id="tskip">Skip walkthrough</button>
+        <button class="btn" id="tback" ${st.ts === 0 ? 'disabled' : ''}>Back</button>
+        <button class="btn primary" id="tnext" ${blocked ? 'disabled title="Do the action above first"' : ''}>${last ? 'Start the test →' : blocked ? 'Do this to continue' : 'Next →'}</button>
+      </div></div>`;
+  }
 
   function draw() {
     const it = cfg.items[st.i], a = st.ans[st.i], lockedNow = practice && st.locked[st.i];
+    const s = step();
+    const showKw = st.hint[st.i] || !!(s && s.kw), showHl = st.hint[st.i] || !!(s && s.hl);
     const choices = choicesFor(kind);
     const btns = choices.map(ch => {
       let cls = a === ch.v ? 'sel' : '';
@@ -783,30 +1169,35 @@ function runTest(cfg) {
     }).join('');
     const answered = st.ans.filter(isAnswered).length;
     const keyHelp = kind === 'sjt' ? '<kbd>←</kbd>/<kbd>→</kbd> move' : `<kbd>1</kbd>–<kbd>${choices.length}</kbd> answer · <kbd>←</kbd>/<kbd>→</kbd> move${kind === 'num' ? ' · <kbd>Q</kbd>–<kbd>Y</kbd> switch data sheet' : ''}`;
-    app.innerHTML = `
+    app.innerHTML = `${tour ? tourHTML(s) : ''}
       <div class="tbar">
         <span class="title">${esc(cfg.title)}</span>
         ${kind === 'num' ? `<span class="calc">🧮 <input id="calc" placeholder="e.g. (87-77)/77*100" autocomplete="off"><output id="calcout"></output></span>` : ''}
+        <span class="tspacer"></span>
+        ${pace ? `<span class="pace" id="pacepill" title="Pace coach: target ${T}s per question"></span>` : ''}
         <span class="timer" id="timer" title="${limit ? 'Time left' : 'Time elapsed'}">--:--</span>
         <span class="count">${st.i + 1} / ${n}</span>
       </div>
       <div class="stage">
-        ${bodyHTML(it, a, lockedNow)}
+        ${bodyHTML(it, a, lockedNow, showKw, showHl)}
+        ${st.hint[st.i] ? hintHTML(it) : ''}
         ${btns ? `<div class="choices">${btns}</div>` : ''}
         ${lockedNow ? feedbackHTML(it, a) : ''}
         <div class="navrow">
           <button class="btn" id="prev" ${st.i === 0 ? 'disabled' : ''}>← Back</button>
           <button class="btn" id="next" ${st.i === n - 1 ? 'disabled' : ''}>Next →</button>
           <button class="btn" id="grid">☰ ${answered}/${n} answered</button>
+          ${hintsOK ? `<button class="btn hintbtn ${st.hint[st.i] ? 'on' : ''}" id="hintbtn" title="Show a hint for this question">💡 Hint</button>` : ''}
           <span class="spacer"></span>
           <button class="btn" id="quit">Quit</button>
-          <button class="btn primary" id="submit">Submit</button>
+          ${tour ? '' : '<button class="btn primary" id="submit">Submit</button>'}
         </div>
         ${st.showGrid ? `<div class="qgrid">${cfg.items.map((_, k) => `<button data-q="${k}" class="${isAnswered(st.ans[k]) ? 'ans' : ''} ${k === st.i ? 'cur' : ''}">${k + 1}</button>`).join('')}</div>` : ''}
-        <p class="small muted" style="margin-top:12px">Keys: ${keyHelp}</p>
+        <p class="small muted" style="margin-top:12px">Keys: ${keyHelp}${hintsOK ? ' · <kbd>H</kbd> hint' : ''}</p>
       </div>`;
     tick();
     app.querySelectorAll('[data-sheet]').forEach(b => b.onclick = () => { st.sheet = b.dataset.sheet; draw(); });
+    app.querySelectorAll('[data-open]').forEach(b => b.onclick = () => { st.sheet = b.dataset.open; draw(); });
     app.querySelectorAll('[data-v]').forEach(b => b.onclick = () => choose(isTF(kind) ? b.dataset.v : +b.dataset.v));
     app.querySelectorAll('[data-fig]').forEach(b => b.onclick = () => choose(+b.dataset.fig));
     app.querySelectorAll('[data-role]').forEach(b => b.onclick = () => choose({ role: b.dataset.role, k: +b.dataset.k }));
@@ -814,12 +1205,22 @@ function runTest(cfg) {
     $('#prev').onclick = () => go(st.i - 1);
     $('#next').onclick = () => go(st.i + 1);
     $('#grid').onclick = () => { st.showGrid = !st.showGrid; draw(); };
-    $('#quit').onclick = () => { if (confirm('Quit this test? Progress will be lost.')) { stopTimer(); showHome(); } };
-    $('#submit').onclick = () => {
+    const hb = $('#hintbtn'); if (hb) hb.onclick = () => { st.hint[st.i] = true; draw(); };
+    $('#quit').onclick = () => { if (confirm('Quit? Progress on this test will be lost.')) { stopTimer(); showHome(); } };
+    const sb = $('#submit');
+    if (sb) sb.onclick = () => {
       const left = n - st.ans.filter(isAnswered).length;
       if (left && !confirm(`${left} unanswered. Submit anyway?`)) return;
       finish();
     };
+    if (tour) {
+      $('#tourOff').onchange = e => { settings.tourOff[tour.key] = e.target.checked; saveSettings(); };
+      $('#tskip').onclick = () => { stopTimer(); tour.onExit(); };
+      $('#tback').onclick = () => { st.ts = Math.max(0, st.ts - 1); draw(); };
+      $('#tnext').onclick = () => { if (st.ts === tour.steps.length - 1) { stopTimer(); tour.onExit(); } else { st.ts++; draw(); } };
+      const el = s && s.sel ? app.querySelector(s.sel) : null;
+      if (el) { el.classList.add('tour-focus'); if (st.ts > 0) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+    }
     const calc = $('#calc');
     if (calc) {
       calc.value = st.calc || '';
@@ -837,18 +1238,19 @@ function runTest(cfg) {
   }
 
   document.onkeydown = e => {
-    if (e.target && e.target.id === 'calc') return;
+    if (e.target && (e.target.id === 'calc' || e.target.tagName === 'INPUT')) return;
     const ch = choicesFor(kind).find(c => c.key === e.key);
     if (ch) { choose(ch.v); return; }
     if (e.key === 'ArrowRight') go(st.i + 1);
     if (e.key === 'ArrowLeft') go(st.i - 1);
+    if ((e.key === 'h' || e.key === 'H') && hintsOK) { st.hint[st.i] = true; draw(); return; }
     if (kind === 'num') { const k = 'qwerty'.indexOf(e.key.toLowerCase()); if (k >= 0) { st.sheet = SHEETS[k].id; draw(); } }
   };
   activeTimer = setInterval(tick, 250);
   draw();
 }
 
-/* ================= results ================= */
+/* ================= results & attempts ================= */
 function scoreRun(run) {
   const { cfg, answers } = run, k = cfg.kind;
   return {
@@ -858,30 +1260,74 @@ function scoreRun(run) {
     n: cfg.items.length,
   };
 }
-function reviewItemHTML(kind, it, a, i) {
-  const p = ptsFor(kind, it, a), full = p === maxPts(kind);
+function buildAttempt(run) {
+  const { cfg, answers, secs, spent, hints } = run, k = cfg.kind, s = scoreRun(run);
+  const items = cfg.items.map((it, i) => {
+    const a = answers[i];
+    const r = { sk: it.sk, p: ptsFor(k, it, a), m: maxPts(k), t: spent[i], h: !!hints[i], a: isAnswered(a) };
+    if (k === 'sjt') { r.mo = !!(a && a.most === it.most); r.lo = !!(a && a.least === it.least); }
+    return r;
+  });
+  return { key: cfg.key, mode: cfg.mock ? 'mock' : cfg.mode, date: new Date().toISOString(), secs: Math.round(secs), right: s.right, total: s.total, n: s.n, attempted: s.attempted, items };
+}
+function skillRows(key, items) {
+  const g = {};
+  items.forEach(x => { if (!x.sk) return; const o = g[x.sk] = g[x.sk] || { p: 0, m: 0, n: 0 }; o.p += x.p; o.m += x.m; o.n++; });
+  return Object.entries(g).map(([sk, o]) => {
+    const meta = (SKILLS[key] || {})[sk] || { l: sk, a: '' };
+    return { sk, label: meta.l, advice: meta.a, acc: o.m ? o.p / o.m : 0, p: o.p, m: o.m, n: o.n };
+  }).sort((a, b) => a.acc - b.acc);
+}
+function barsHTML(rows) {
+  return rows.map(r => `<div class="skrow"><div class="sklab">${esc(r.label)}</div><div class="skbar"><span style="width:${Math.max(2, Math.round(r.acc * 100))}%" class="${r.acc >= .8 ? 'g' : r.acc >= .6 ? 'a' : 'r'}"></span></div><div class="skval">${Math.round(r.acc * 100)}% <span class="muted">(${r.p}/${r.m})</span></div></div>`).join('');
+}
+function paceStats(key, items) {
+  const T = TARGET[key], xs = items.filter(x => x.a && x.t > 0);
+  if (!xs.length) return null;
+  return { T, avg: sum(xs.map(x => x.t)) / xs.length, over: xs.filter(x => x.t > T).length, n: xs.length };
+}
+function timingChart(kind, spent, oks) {
+  const T = TARGET[kind], n = spent.length, W = Math.max(420, n * 32 + 50), H = 170, L = 34, B = 136;
+  const max = Math.max(T * 1.8, ...spent, 1), y = v => B - v / max * (B - 14), bw = (W - L - 10) / n;
+  let g = '';
+  [0, T, Math.round(max)].forEach(v => g += `<text x="${L - 6}" y="${y(v) + 4}" font-size="10" text-anchor="end" fill="#888">${v}s</text>`);
+  spent.forEach((t, i) => {
+    const over = t > T, x = L + i * bw;
+    g += `<rect x="${x + 3}" y="${y(t)}" width="${Math.max(4, bw - 6)}" height="${Math.max(1, B - y(t))}" rx="3" fill="${over ? '#e5867d' : '#7cc49c'}"><title>Q${i + 1}: ${t}s</title></rect>`;
+    g += `<text x="${x + bw / 2}" y="${B + 14}" font-size="10" text-anchor="middle" fill="#666">${i + 1}</text>`;
+    g += `<text x="${x + bw / 2}" y="${B + 27}" font-size="10" text-anchor="middle" fill="${oks[i] === true ? '#1f7a4d' : oks[i] === false ? '#b42318' : '#aaa'}">${oks[i] === true ? '✓' : oks[i] === false ? '✗' : '–'}</text>`;
+  });
+  g += `<line x1="${L}" x2="${W - 6}" y1="${y(T)}" y2="${y(T)}" stroke="#333" stroke-dasharray="5 4"/><text x="${W - 6}" y="${y(T) - 5}" font-size="10" text-anchor="end" fill="#333">target ${T}s</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px">${g}</svg>`;
+}
+function reviewItemHTML(kind, it, a, i, t) {
+  const p = ptsFor(kind, it, a), full = p === maxPts(kind), T = TARGET[kind];
   const tag = !isAnswered(a) ? '<span class="tag skip">skipped</span>' : full ? '<span class="tag ok">correct</span>' : p ? '<span class="tag half">half</span>' : '<span class="tag bad">wrong</span>';
+  const tm = `<span class="small tm">⏱ ${t}s ${deltaHTML(t, T)}</span>`;
   if (isTF(kind)) {
-    const src = kind === 'num' ? `Sheet: ${SHEETS.find(x => x.id === it.sheet).label}` : `Passage: ${esc(it.passage.title)}`;
-    return `<div class="rev"><div class="row">${tag}<b>Q${i + 1}</b><span class="muted small">${src}</span></div>
+    const src = kind === 'num' ? `Sheet: ${SHEET_LABEL(it.sheet)}` : `Passage: ${esc(it.passage.title)}`;
+    const skl = (SKILLS[kind][it.sk] || {}).l;
+    return `<div class="rev"><div class="row">${tag}<b>Q${i + 1}</b><span class="muted small">${src} · ${skl}</span><span style="flex:1"></span>${tm}</div>
       <div style="margin:6px 0">${esc(it.text)}</div>
       <div class="small">Your answer: <b>${a ? ANS_NAME[a] : '—'}</b> · Correct: <b>${ANS_NAME[it.ans]}</b></div>
       <div class="small muted">${esc(it.exp)}</div></div>`;
   }
-  if (kind === 'ind') return `<div class="rev"><div class="row">${tag}<b>Q${i + 1}</b><span class="small">Your answer: <b>${a === null ? '—' : 'Figure ' + ABC[a]}</b> · Correct: <b>Figure ${ABC[it.odd]}</b></span></div>
+  if (kind === 'ind') return `<div class="rev"><div class="row">${tag}<b>Q${i + 1}</b><span class="small">Your answer: <b>${a === null ? '—' : 'Figure ' + ABC[a]}</b> · Correct: <b>Figure ${ABC[it.odd]}</b></span><span style="flex:1"></span>${tm}</div>
       <div class="figs" style="justify-content:flex-start">${it.figs.map((f, k) => `<div class="fig ${k === it.odd ? 'right' : (a === k ? 'wrong' : '')}">${figSVG(f, 72)}<b>${ABC[k]}</b></div>`).join('')}</div>
-      <div class="small muted">Rule: ${esc(it.rule.d)}</div></div>`;
+      <div class="small muted">Rule (${CAT_LABEL[RULE_META[it.rule.id].cat]}): ${esc(it.rule.d)}</div></div>`;
   const mark = k => [k === it.most ? '<span class="tag ok">most</span>' : '', k === it.least ? '<span class="tag bad">least</span>' : '',
     a && a.most === k ? '<span class="tag you">you: most</span>' : '', a && a.least === k ? '<span class="tag you">you: least</span>' : ''].join(' ');
-  return `<div class="rev"><div class="row">${tag}<b>Q${i + 1}</b><span class="small muted">${p}/2 points</span></div>
+  return `<div class="rev"><div class="row">${tag}<b>Q${i + 1}</b><span class="small muted">${p}/2 points · ${BEHAV[it.sk].l}</span><span style="flex:1"></span>${tm}</div>
     <div style="margin:6px 0">${esc(it.scenario)}</div>
     <ol type="A" class="small" style="margin:4px 0 6px;padding-left:22px">${it.opts.map((o, k) => `<li style="margin:3px 0">${esc(o)} ${mark(k)}</li>`).join('')}</ol>
     <div class="small muted">${esc(it.why)}</div></div>`;
 }
 function resultsHTML(run) {
-  const { cfg, answers, secs } = run, kind = cfg.kind;
-  const s = scoreRun(run);
+  const { cfg, answers, secs, spent, hints } = run, kind = cfg.kind, T = TARGET[kind];
+  const s = scoreRun(run), att = buildAttempt(run);
   const pct = Math.round(s.right / s.total * 100);
+  const ps = paceStats(kind, att.items);
+  const nHints = hints.filter(Boolean).length;
   let breakdown = '';
   if (isTF(kind)) {
     breakdown = ['T', 'F', 'C'].map(k => {
@@ -889,61 +1335,56 @@ function resultsHTML(run) {
       return `<div class="stat"><div class="k">${ANS_NAME[k]} statements</div><div class="v">${idx.filter(i => answers[i] === k).length}/${idx.length}</div></div>`;
     }).join('');
   } else if (kind === 'sjt') {
-    const m = cfg.items.filter((it, i) => answers[i] && answers[i].most === it.most).length;
-    const l = cfg.items.filter((it, i) => answers[i] && answers[i].least === it.least).length;
-    breakdown = `<div class="stat"><div class="k">"Most effective" picks</div><div class="v">${m}/${s.n}</div></div><div class="stat"><div class="k">"Least effective" picks</div><div class="v">${l}/${s.n}</div></div>`;
+    breakdown = `<div class="stat"><div class="k">"Most effective" picks</div><div class="v">${att.items.filter(x => x.mo).length}/${s.n}</div></div><div class="stat"><div class="k">"Least effective" picks</div><div class="v">${att.items.filter(x => x.lo).length}/${s.n}</div></div>`;
   }
+  const rows = skillRows(kind, att.items);
+  const oks = att.items.map(x => !x.a ? null : x.p === x.m);
   return `
     <div class="card">
-      <div class="row" style="align-items:flex-end;gap:18px"><div class="score">${s.right}/${s.total}</div><div class="muted">${pct}% · ${esc(cfg.title)}${cfg.mode === 'practice' ? ' (practice mode)' : ''}${kind === 'sjt' ? ' · points: 1 per correct most/least pick' : ''}</div></div>
+      <div class="row" style="align-items:flex-end;gap:18px"><div class="score">${s.right}/${s.total}</div><div class="muted">${pct}% · ${esc(cfg.title)}${cfg.mode === 'practice' ? ' (practice mode)' : ''}${kind === 'sjt' ? ' · 1 point per correct most/least pick' : ''}</div></div>
       <div class="stats">
         <div class="stat"><div class="k">Attempted</div><div class="v">${s.attempted}/${s.n}</div></div>
         <div class="stat"><div class="k">Accuracy on attempted</div><div class="v">${s.attempted ? Math.round(s.right / (s.attempted * maxPts(kind)) * 100) : 0}%</div></div>
         <div class="stat"><div class="k">Time used</div><div class="v">${mmss(secs)}</div></div>
-        <div class="stat"><div class="k">Avg per question</div><div class="v">${s.attempted ? Math.round(secs / s.attempted) : 0}s</div></div>
+        <div class="stat"><div class="k">Avg per question</div><div class="v">${ps ? Math.round(ps.avg) : 0}s <span class="small muted">/ ${T}s</span></div></div>
+        <div class="stat"><div class="k">Over target time</div><div class="v">${ps ? ps.over : 0}<span class="small muted"> questions</span></div></div>
+        <div class="stat"><div class="k">Hints used</div><div class="v">${nHints}</div></div>
         ${breakdown}
       </div>
-      ${tipFor(run, s)}
-      ${kind === 'num' ? `<details><summary>Show this test's data sheets</summary><div class="tabs" style="margin-top:10px">${SHEETS.map(x => `<button data-rs="${x.id}">${x.label}</button>`).join('')}</div><div class="sheet revsheet"></div></details>` : ''}
+      ${tipFor(run, s, ps, rows)}
+      <h3>Skills this attempt</h3>${barsHTML(rows)}
+      <h3>Timing report</h3>
+      <p class="small muted">Time spent on each question against the ${T}s target. <span class="dplus">+Ns</span> = seconds to spare · <span class="dminus">−Ns</span> = seconds over target. ✓/✗ under each bar shows whether you got it right, and wrong answers are shaded red below.</p>
+      ${timingChart(kind, spent, oks)}
+      <div class="tgrid">${spent.map((t, i) => `<div class="tcell ${oks[i] === false ? 'w' : ''}"><b>Q${i + 1}</b> ${t}s ${deltaHTML(t, T)}</div>`).join('')}</div>
+      ${kind === 'num' ? `<details style="margin-top:12px"><summary>Show this test's data sheets</summary><div class="tabs" style="margin-top:10px">${SHEETS.map(x => `<button data-rs="${x.id}">${x.label}</button>`).join('')}</div><div class="sheet revsheet"></div></details>` : ''}
     </div>
-    <h2>Review · ${esc(cfg.title)}</h2><div class="card">${cfg.items.map((it, i) => reviewItemHTML(kind, it, answers[i], i)).join('')}</div>`;
+    <h2>Review · ${esc(cfg.title)}</h2><div class="card">${cfg.items.map((it, i) => reviewItemHTML(kind, it, answers[i], i, spent[i])).join('')}</div>`;
 }
-function tipFor(run, s) {
-  const { cfg, answers, secs } = run, kind = cfg.kind, tips = [];
-  const timed = cfg.mode !== 'practice' && cfg.seconds;
-  if (s.attempted < s.n && cfg.mode !== 'practice') tips.push(`You left ${s.n - s.attempted} unanswered. There's no sign of negative marking in these tests, so make an educated guess rather than leaving blanks.`);
+function tipFor(run, s, ps, rows) {
+  const { cfg, answers, hints } = run, kind = cfg.kind, tips = [];
+  if (s.attempted < s.n && cfg.mode !== 'practice') tips.push(`You left ${s.n - s.attempted} unanswered. There's no sign of negative marking in these tests, so always make an educated guess.`);
+  if (ps && ps.avg > ps.T * 1.15 && cfg.mode !== 'practice') tips.push(`Pace: you averaged ${Math.round(ps.avg)}s against a ${ps.T}s target, and ${ps.over} questions went over. Turn on the <b>Pace coach</b> and practise guessing when it pings.`);
+  const weak = rows.filter(r => r.acc < .7 && r.m >= 2).slice(0, 2);
+  weak.forEach(r => tips.push(`<b>${esc(r.label)}</b> (${Math.round(r.acc * 100)}%): ${r.advice}`));
   if (isTF(kind)) {
-    const cMiss = cfg.items.filter((it, i) => it.ans === 'C' && answers[i] && answers[i] !== 'C').length;
-    if (cMiss) tips.push(kind === 'num'
-      ? `You missed ${cMiss} "Cannot say" statement(s). Before calculating, check that the year, the measure (e.g. share price vs return) and the category actually appear on a sheet.`
-      : `You missed ${cMiss} "Cannot say" statement(s). Watch for claims, beliefs, "could" and "may". They don't make something true. Ask yourself: "Does the passage actually <i>state</i> this?"`);
     const falseC = cfg.items.filter((it, i) => answers[i] === 'C' && it.ans !== 'C').length;
     if (falseC) tips.push(`You chose "Cannot say" ${falseC} time(s) when the ${kind === 'num' ? 'data' : 'passage'} did answer it. Only use it when the information is genuinely missing.`);
-    if (kind === 'verb') {
-      const tf = cfg.items.filter((it, i) => it.ans === 'F' && answers[i] === 'C').length;
-      if (tf) tips.push(`${tf} False statement(s) answered Cannot say. If the passage <i>contradicts</i> the statement (e.g. "always" vs "link or attachment"), it's False, not Cannot say.`);
-    }
-    const pace = kind === 'num' ? 20 : 30;
-    if (timed && s.attempted && secs / s.attempted > pace + 5) tips.push(`You averaged ${Math.round(secs / s.attempted)}s per answer against a target pace of about ${pace}s.${kind === 'num' ? ' Estimate and round instead of calculating exactly.' : ' Read the statement first, then scan the passage for its key words.'}`);
   }
-  if (kind === 'sjt') {
-    const l = cfg.items.filter((it, i) => answers[i] && answers[i].least !== it.least).length;
-    if (l > 3) tips.push(`Several "least effective" picks were off. The least effective answer is usually the one that hides a problem, breaks a rule, blames others or ignores the issue, even if it looks "safe".`);
-    tips.push(`Real Culture Match scoring isn't published. These answers are keyed to UBS's stated behaviours (accountability with integrity, collaboration, innovation), so use them to learn the reasoning rather than as an exact score.`);
-  }
+  const nH = hints.filter(Boolean).length;
+  if (nH > s.n / 2) tips.push(`You used hints on ${nH} of ${s.n} questions. That's great while learning, but try your next attempt with hints only as a last resort.`);
+  if (kind === 'sjt') tips.push(`Real Culture Match scoring isn't published. These answers are keyed to UBS's stated behaviours, so use them to learn the reasoning, not as an exact score.`);
   return tips.length ? `<div class="notice"><b>Coaching notes</b><ul style="margin:6px 0 0;padding-left:18px">${tips.map(t => `<li>${t}</li>`).join('')}</ul></div>` : '';
 }
 function showResults(runs, label, again) {
   stopTimer();
-  runs.forEach(run => {
-    const s = scoreRun(run);
-    saveHist({ test: run.cfg.title + (run.cfg.mode === 'practice' ? ' (practice)' : ''), right: s.right, total: s.total, attempted: s.attempted, n: s.n, secs: Math.round(run.secs), date: new Date().toISOString() });
-  });
+  runs.forEach(run => saveAtt(buildAttempt(run)));
   app.innerHTML = `<div class="row" style="margin-bottom:12px"><h1 style="margin:0">${esc(label || 'Results')}</h1><span class="spacer" style="flex:1"></span>
-    <button class="btn" id="home">Back to practice</button><button class="btn primary" id="again">Try again</button></div>
+    <button class="btn" id="prog">📈 Progress</button><button class="btn" id="home">Back to practice</button><button class="btn primary" id="again">Try again</button></div>
     ${runs.length > 1 ? `<div class="stats">${runs.map(r => { const s = scoreRun(r); return `<div class="stat"><div class="k">${esc(r.cfg.title)}</div><div class="v">${Math.round(s.right / s.total * 100)}%</div></div>`; }).join('')}</div>` : ''}
     ${runs.map(r => `<div class="runblock">${resultsHTML(r)}</div>`).join('<div style="height:24px"></div>')}`;
   $('#home').onclick = showHome;
+  $('#prog').onclick = showProgress;
   $('#again').onclick = again;
   app.querySelectorAll('.runblock').forEach((blk, idx) => {
     const run = runs[idx]; if (run.cfg.kind !== 'num') return;
@@ -955,113 +1396,252 @@ function showResults(runs, label, again) {
   window.scrollTo(0, 0);
 }
 
-/* ================= test definitions & launchers ================= */
+/* ================= test definitions, walkthroughs & launchers ================= */
+function makeSJT(qi) {
+  const q = SJT[qi], order = shuffle([0, 1, 2]);
+  return { scenario: q.s, opts: order.map(i => q.o[i]), most: order.indexOf(0), least: order.indexOf(2), why: q.why, sk: SJT_B[qi] };
+}
 const TESTS = {
   num: {
-    make: mode => { const { company, items } = genNumerical(18); return { kind: 'num', title: 'Numerical Reasoning', mode, seconds: 6 * 60, company, items, blurb: '18 statements in 6 minutes' }; },
+    make: mode => { const { company, items } = genNumerical(18); return { key: 'num', kind: 'num', title: 'Numerical Reasoning', mode, seconds: 6 * 60, company, items, blurb: '18 statements in 6 minutes' }; },
     intro: (cfg, mode) => [
       `<b>${cfg.items.length} statements</b>${mode === 'practice' ? ', untimed, with instant feedback after each answer' : ` in <b>6 minutes</b> (≈20s each). The timer starts when you press Start`}.`,
-      `All figures relate to the company <b>${esc(cfg.company.name)}</b>. Each statement relates to <b>one</b> of the 6 data sheets, and you have to find which one.`,
+      `All figures relate to <b>${esc(cfg.company.name)}</b>. Each statement relates to <b>one</b> of the 6 data sheets, and you have to find which one.`,
       `Answer <b>True</b> (the data confirms it), <b>False</b> (the data contradicts it) or <b>Cannot say</b> (the data needed isn't given).`,
-      `You can move back and change answers, as in the real test. A calculator box is in the top bar.`,
-      `Watch the year ranges: Revenues cover FY4–6, Costs cover FY5–7, Employees and Equity return cover FY2–6.`] },
+      `You can move back and change answers, as in the real test. A calculator box is in the top bar.`] },
   ind: {
-    make: mode => ({ kind: 'ind', title: 'Inductive Reasoning', mode, seconds: 6 * 60, items: Array.from({ length: 12 }, genInductive), blurb: '12 tasks in 6 minutes' }),
+    make: mode => ({ key: 'ind', kind: 'ind', title: 'Inductive Reasoning', mode, seconds: 6 * 60, items: Array.from({ length: 12 }, () => { const it = genInductive(); it.sk = RULE_META[it.rule.id].cat; return it; }), blurb: '12 tasks in 6 minutes' }),
     intro: (cfg, mode) => [
       `<b>${cfg.items.length} tasks</b>${mode === 'practice' ? ', untimed, with instant feedback' : ' in <b>6 minutes</b> (≈30s each)'}.`,
       `Each task shows five 3×3 figures. Four follow a hidden rule, and you pick the <b>one that breaks it</b>.`,
-      `Rules involve: counts of shapes or colours, positions (corners, centre, rows), symmetry, and links between shape and colour.`,
-      `This mirrors the Aon "Inductive Reasoning (clx)" task UBS listed before Numerical, but UBS's exact item count and timing aren't confirmed, so treat the timing as a guide.`] },
+      `This mirrors the Aon "Inductive Reasoning (clx)" task UBS listed before Numerical. The exact UBS count and timing aren't confirmed, so treat the timing as a guide.`] },
   verb: {
-    make: mode => ({ kind: 'verb', title: 'Verbal Reasoning', mode, seconds: 8 * 60, items: genVerbal(4), blurb: '16 statements on 4 passages in 8 minutes' }),
+    make: mode => ({ key: 'verb', kind: 'verb', title: 'Verbal Reasoning', mode, seconds: 8 * 60, items: genVerbal(4), blurb: '16 statements on 4 passages in 8 minutes' }),
     intro: (cfg, mode) => [
       `<b>${cfg.items.length} statements</b> on 4 short passages${mode === 'practice' ? ', untimed, with instant feedback' : ' in <b>8 minutes</b> (≈30s each)'}.`,
-      `<b>True</b>: the passage states it or it follows directly. <b>False</b>: the passage contradicts it. <b>Cannot say</b>: the passage doesn't give enough information.`,
-      `Use <b>only</b> the passage, not your own knowledge, even if you know the real-world answer.`,
-      `This uses the Aon "scales verbal" format. It's reported for some UBS roles but wasn't in the 2024 recording, so the timing is an estimate.`] },
+      `<b>True</b>: the passage states it or it follows directly. <b>False</b>: the passage contradicts it. <b>Cannot say</b>: not enough information.`,
+      `Use <b>only</b> the passage, never your own knowledge. This is the Aon "scales verbal" format, reported for some UBS roles. Timing is an estimate.`] },
   sjt: {
-    make: mode => ({ kind: 'sjt', title: 'Culture Match', mode, seconds: null, items: genSJT(), blurb: '18 workplace scenarios, untimed' }),
+    make: mode => ({ key: 'sjt', kind: 'sjt', title: 'Culture Match', mode, seconds: null, items: shuffle(range(0, SJT.length - 1)).map(makeSJT), blurb: '18 workplace scenarios, untimed' }),
     intro: (cfg, mode) => [
       `<b>${cfg.items.length} workplace scenarios</b>, <b>untimed</b> (expect about 20 minutes)${mode === 'practice' ? ', with feedback after each one' : ''}.`,
-      `For each scenario, pick the <b>most effective</b> and the <b>least effective</b> of three responses. You get 1 point for each correct pick.`,
-      `Prep sites report this format for UBS's Culture Match (provider reported as Korn Ferry). UBS doesn't publish the scoring.`,
-      `Answers here are keyed to UBS's published behaviours: <b>accountability with integrity</b> (take ownership), <b>collaboration</b> (work as one UBS) and <b>innovation</b> (improve every day).`] },
+      `For each, pick the <b>most effective</b> and the <b>least effective</b> of three responses. 1 point per correct pick.`,
+      `Prep sites report this format for UBS's Culture Match (provider reported as Korn Ferry). UBS doesn't publish the scoring, so answers here are keyed to UBS's published behaviours.`] },
 };
-function intro(title, bullets, onStart) {
-  stopTimer();
-  app.innerHTML = `<div class="card" style="max-width:720px;margin:0 auto">
+const TOURS = {
+  num: () => {
+    const c = genCompany(), want = pick(['T', 'F']); let r; do { r = TPL[0].g(c, want); } while (!r);
+    const it = { ...r, ans: want, sheet: 'emp', sk: 'diff' }, x = r.ex;
+    return { cfg: { key: 'num', kind: 'num', title: 'Numerical Reasoning', company: c, items: [it], seconds: null }, steps: [
+      { sel: '.tbar', t: 'This is what the test looks like', x: `A practice statement with no scoring. Top right: the <b>timer</b> (6:00 counting down in the real test), the <b>pace timer</b> and your <b>position</b> (1 of 18). Click <b>Next →</b> to step through.` },
+      { sel: '.statement', kw: true, t: 'Step 1: read the statement first', x: `Don't start with the charts. Pick out the <b>keywords</b> (highlighted): what's measured (<mark class="kw">employees</mark>), the <b>years</b> (FY${x.a} and FY${x.b}) and who (<mark class="kw">all regions</mark>).` },
+      { sel: '.tabs', kw: true, t: 'Step 2: match the keyword to a tab', x: `"Employees" → the <b>Employees</b> tab. <b>Click it now</b> (or press <kbd>R</kbd>). The same idea works for every tab: revenue → Revenues, costs → Costs, market share → Market shares.`, wait: st => st.sheet === 'emp' },
+      { sel: '.sheet', kw: true, hl: true, t: 'Step 3: find only the numbers you need', x: `We need every region in FY${x.a} and FY${x.b} (highlighted). FY${x.a}: ${x.la} = <b>${x.ta}k</b>. FY${x.b}: ${x.lb} = <b>${x.tb}k</b>. The data exists on this sheet, so it isn't Cannot say.` },
+      { sel: '.statement', kw: true, hl: true, t: 'Step 4: estimate and decide', x: `Difference: ${x.tb}k vs ${x.ta}k = <b>${Math.abs(x.tb - x.ta)}k</b>, so FY${x.a} had ${fmt(x.actual)} ${x.word} employees. The statement claims about ${fmt(x.claim)}, which makes it <b>${want === 'T' ? 'True' : 'False'}</b>. False "around" claims are usually off by thousands, not by a handful.` },
+      { sel: '.choices', kw: true, hl: true, t: 'Step 5: answer it', x: `Click <b>${want === 'T' ? 'true' : 'false'}</b> (or press <kbd>${want === 'T' ? 1 : 2}</kbd>). You can change answers any time before submitting.`, wait: st => isAnswered(st.ans[0]) },
+      { sel: '#hintbtn', t: 'Stuck? Use a hint', x: `<b>💡 Hint</b> (or <kbd>H</kbd>) shows which tab to open, highlights the exact data and gives a method tip. Hint use is tracked on your Progress page, so lean on hints while learning, then wean off them.` },
+      { sel: '.navrow', t: 'Moving around', x: `<b>← Back / Next →</b> (or arrow keys) move between statements, <b>☰</b> jumps to any statement, and <b>Submit</b> ends the test. Statements jump between sheets, so always check you're on the right tab.` },
+      { sel: '#pacepill', t: 'Pace: 20 seconds per statement', x: `18 statements in 6 minutes = <b>20s each</b>. Switch on the <b>Pace coach</b> on the start screen and this timer pings you when you pass 20s, as a cue to guess and move on.` },
+    ] };
+  },
+  ind: () => {
+    const it = genInductive(pick(['b2', 'b3'])); it.sk = RULE_META[it.rule.id].cat;
+    const counts = it.figs.map(f => cnt(f, q => q.f === 'b'));
+    return { cfg: { key: 'ind', kind: 'ind', title: 'Inductive Reasoning', items: [it], seconds: null }, steps: [
+      { sel: '.tbar', t: 'What the test looks like', x: 'A practice task with no scoring. The real test has about 12 of these, with the timer top right.' },
+      { sel: '.figs', t: 'The task', x: 'Five figures. <b>Four follow one hidden rule</b> and one breaks it. Your job is to find the one that breaks it.' },
+      { sel: '.figs', t: 'Step 1: use a fixed checklist', x: 'Don\'t go on gut feel. Check one property at a time, in this order: <b>colours → counts → positions → symmetry → shape–colour links</b>. Stop as soon as one figure stands out.' },
+      { sel: '.figs', t: 'Step 2: count the black shapes', x: `Black shapes per figure: ${counts.map((v, k) => `<b>${ABC[k]}</b> ${v}`).join(' · ')}. Written in a row like that, the odd one jumps out: <b>${ABC[it.odd]}</b>. (If the colour counts had all matched, you'd move on to the next check: total counts.)` },
+      { sel: '.choices', t: 'Step 3: answer', x: `Click figure <b>${ABC[it.odd]}</b>, its letter button, or press <kbd>${it.odd + 1}</kbd>.`, wait: st => isAnswered(st.ans[0]) },
+      { sel: '#hintbtn', t: 'Hints', x: '<b>💡 Hint</b> tells you which property to check (e.g. "count black and white"). Use it when stuck, then try to spot the rule yourself.' },
+      { sel: '.navrow', t: 'Moving around', x: 'Back / Next / ☰ to move, and you can change answers. Submit when you\'re done.' },
+      { sel: '#pacepill', t: 'Pace: about 30 seconds per task', x: '~5s to scan, ~20s on the checklist, ~5s to decide. No rule by 45s? Guess and move on. The Pace coach pings you at 30s.' },
+    ] };
+  },
+  verb: () => {
+    const p = VERBAL[4], [text, ans, exp] = p.s[1], [kw, ev, sk] = VMETA[4][1];
+    const it = { passage: p, text, ans, exp, kw, ev, sk };
+    return { cfg: { key: 'verb', kind: 'verb', title: 'Verbal Reasoning', items: [it], seconds: null }, steps: [
+      { sel: '.tbar', t: 'What the test looks like', x: 'A practice statement with no scoring. In the test, each passage has about 4 statements.' },
+      { sel: '.statement', kw: true, t: 'Step 1: read the statement first', x: 'Pick out the <b>keyword</b> and the <b>claim word</b>. The keyword here is the number <b>20%</b>, and the claim is "<mark class="kw">no more than</mark>". Quantity words like this are where most traps are.' },
+      { sel: '.passage', kw: true, hl: true, t: 'Step 2: scan for the keyword', x: 'Numbers and names are the fastest things to scan for. "20%" appears once, in the highlighted sentence. Read <b>only that sentence</b>.' },
+      { sel: '.passage', kw: true, hl: true, t: 'Step 3: compare the claim words', x: 'The passage says "<b>at least</b> 20%", a minimum (20% or more). The statement says "<b>no more than</b> 20%", a maximum. It could be exactly 20% (true) or more (false), and the passage doesn\'t say which, so the answer is <b>Cannot say</b>.' },
+      { sel: '.choices', kw: true, hl: true, t: 'Step 4: answer', x: 'Click <b>cannot say</b> (or press <kbd>3</kbd>).', wait: st => isAnswered(st.ans[0]) },
+      { sel: '#hintbtn', t: 'Hints', x: '<b>💡 Hint</b> (or <kbd>H</kbd>) highlights the matching sentence and the statement\'s keywords, and asks you the right question to compare them.' },
+      { sel: '.navrow', t: 'Moving around', x: 'Back / Next / ☰ to move between statements. The passage changes every few statements, so check the title.' },
+      { sel: '#pacepill', t: 'Pace: about 30 seconds per statement', x: 'Skim each new passage once (~20s), then about 25s per statement. The Pace coach pings you when you pass 30s.' },
+    ] };
+  },
+  sjt: () => {
+    const it = makeSJT(0);
+    return { cfg: { key: 'sjt', kind: 'sjt', title: 'Culture Match', items: [it], seconds: null }, steps: [
+      { sel: '.scenario', t: 'Step 1: what value is being tested?', x: 'Read the scenario and name the value being tested. A mistake nobody has noticed tests <b>accountability with integrity</b> (UBS: "take ownership").' },
+      { sel: 'table.sjt', t: 'Step 2: the format', x: 'Mark one response <b>Most</b> effective and a different one <b>Least</b> effective. Each correct pick scores a point.' },
+      { sel: 'table.sjt', t: 'Step 3: find the best and the worst', x: `Most effective: the option that clearly <b>owns</b> the problem and is transparent → <b>${ABC[it.most]}</b>. Least effective: the clearest breach of the value. Quietly replacing the file is <b>concealment</b> → <b>${ABC[it.least]}</b>. "Wait and see" is passive but not dishonest, so it sits in the middle.` },
+      { sel: 'table.sjt', t: 'Step 4: make both picks', x: `Click <b>Most</b> on ${ABC[it.most]} and <b>Least</b> on ${ABC[it.least]}.`, wait: st => isAnswered(st.ans[0]) },
+      { sel: '#hintbtn', t: 'Hints', x: '<b>💡 Hint</b> tells you which value each scenario is testing, so you can judge the options against it.' },
+      { sel: '.navrow', t: 'Moving around', x: 'Back / Next / ☰ to move. You can change picks any time before submitting.' },
+      { sel: '#pacepill', t: 'Pace: untimed, but aim for about a minute', x: 'Culture Match is untimed, but overthinking leads to "clever" answers over sound ones. The Pace coach pings at 65s.' },
+    ] };
+  },
+};
+function runTour(key, then) {
+  setNav('home');
+  const t = TOURS[key]();
+  runTest({ ...t.cfg, title: t.cfg.title + ' · worked example', mode: 'practice', tour: { key, steps: t.steps, onExit: then }, onDone: then });
+}
+function paceToggleHTML(T) {
+  return `<div class="opts">
+    <label class="check"><input type="checkbox" id="optPace" ${settings.pace ? 'checked' : ''}> <span><b>Pace coach</b>: a per-question timer that pings when you pass ${T ? `<b>${T}s</b>` : 'the target time'} on a question</span></label>
+    <label class="check"><input type="checkbox" id="optSound" ${settings.sound ? 'checked' : ''}> <span>Sound ping</span></label>
+  </div>`;
+}
+function bindPaceToggles() {
+  const p = $('#optPace'), s = $('#optSound');
+  if (p) p.onchange = () => { settings.pace = p.checked; saveSettings(); };
+  if (s) s.onchange = () => { settings.sound = s.checked; saveSettings(); if (s.checked) ping(); };
+}
+function intro(title, bullets, onStart, opts = {}) {
+  stopTimer(); setNav('home');
+  app.innerHTML = `<div class="card introcard">
     <h1>${esc(title)}</h1><ul>${bullets.map(b => `<li>${b}</li>`).join('')}</ul>
-    <div class="row" style="margin-top:14px"><button class="btn" id="back">← Back</button><span style="flex:1"></span><button class="btn primary" id="go">Start</button></div></div>`;
+    ${opts.key ? `<h2>Before you start</h2>${adviceHTML(opts.key)}` : ''}
+    ${opts.pace !== false ? paceToggleHTML(opts.key ? TARGET[opts.key] : null) : ''}
+    <div class="row" style="margin-top:16px"><button class="btn" id="back">← Back</button><span style="flex:1"></span>
+      ${opts.tour ? '<button class="btn" id="tourbtn">▶ Worked example</button>' : ''}
+      <button class="btn primary" id="go">${opts.startLabel || 'Start'}</button></div></div>`;
   $('#back').onclick = showHome; $('#go').onclick = onStart;
+  if (opts.tour) $('#tourbtn').onclick = opts.tour;
+  bindPaceToggles();
+  window.scrollTo(0, 0);
 }
 function startTest(key, mode = 'timed') {
   const T = TESTS[key], cfg = T.make(mode);
+  const runReal = () => runTest({ ...cfg, pace: settings.pace, onDone: r => showResults([r], cfg.title + ' results', () => startTest(key, mode)) });
+  const tourFirst = !settings.tourOff[key];
   intro(cfg.title + (mode === 'practice' ? ' · practice mode' : ''), T.intro(cfg, mode),
-    () => runTest({ ...cfg, onDone: r => showResults([r], cfg.title + ' results', () => startTest(key, mode)) }));
+    () => tourFirst ? runTour(key, runReal) : runReal(),
+    { key, tour: tourFirst ? null : () => runTour(key, runReal), startLabel: tourFirst ? 'Start (worked example first)' : 'Start' });
 }
 function startMock(full = false) {
   const keys = full ? ['ind', 'num', 'verb', 'sjt'] : ['ind', 'num'];
-  const cfgs = keys.map(k => TESTS[k].make('timed')), runs = [], N = cfgs.length;
+  const cfgs = keys.map(k => ({ ...TESTS[k].make('timed'), mock: true, hints: false })), runs = [], N = cfgs.length;
   const label = full ? 'All four tests' : 'Full UBS-style mock';
-  const step = i => {
+  const stepTo = i => {
     if (i === N) return showResults(runs, label + ': results', () => startMock(full));
     const c = cfgs[i];
     const bullets = i === 0
-      ? [full ? `All four modules back to back: ${cfgs.map(x => `<b>${x.title}</b> (${x.blurb})`).join(' → ')}. Allow about 45 minutes.`
-              : `Same order as the real UBS portal: ${cfgs.map(x => `<b>${x.title}</b> (${x.blurb})`).join(' → ')}.`,
-         `No feedback until the end. Find somewhere quiet first.`]
+      ? [`${full ? 'All four modules back to back' : 'Same order as the real UBS portal'}: ${cfgs.map(x => `<b>${x.title}</b> (${x.blurb})`).join(' → ')}.${full ? ' Allow about 45 minutes.' : ''}`,
+         'Exam conditions: <b>no hints</b> and no feedback until the end. Find somewhere quiet.']
       : [`Section ${i} done. Next: <b>${c.title}</b> (${c.blurb}).`, 'Press Start when ready.'];
     intro(i === 0 ? label : `Section ${i + 1} of ${N}: ${c.title}`, bullets,
-      () => runTest({ ...c, title: `${i + 1}/${N} · ${c.title}`, onDone: r => { runs.push(r); step(i + 1); } }));
+      () => runTest({ ...c, pace: settings.pace, title: `${i + 1}/${N} · ${c.title}`, onDone: r => { runs.push(r); stepTo(i + 1); } }),
+      { pace: i === 0 });
   };
-  step(0);
+  stepTo(0);
 }
 
 /* ================= home ================= */
+function attName(a) { return NAMES[a.key] + (a.mode === 'practice' ? ' (practice)' : a.mode === 'mock' ? ' (mock)' : ''); }
 function showHome() {
   stopTimer(); setNav('home');
-  const h = loadHist();
-  const best = t => { const r = h.filter(x => x.test === t || x.test.endsWith('· ' + t)); return r.length ? Math.max(...r.map(x => Math.round(x.right / x.total * 100))) + '%' : '—'; };
-  const NAMES = { num: 'Numerical Reasoning', ind: 'Inductive Reasoning', verb: 'Verbal Reasoning', sjt: 'Culture Match' };
-  const card = (key, pills, desc) => `<div class="card">${pills}<span class="pill">Best: ${best(NAMES[key])}</span>
+  const A = loadAtt();
+  const best = key => { const r = A.filter(a => a.key === key && a.mode !== 'practice'); return r.length ? Math.max(...r.map(a => Math.round(a.right / a.total * 100))) + '%' : '—'; };
+  const card = (key, pills, desc) => `<div class="card">${pills}<span class="pill">Best: ${best(key)}</span>
       <h3>${NAMES[key]}${key === 'sjt' ? ' (situational judgement)' : ''}</h3>
       <p class="small muted">${desc}</p>
       <div class="row"><button class="btn primary" data-start="${key}">${key === 'sjt' ? 'Start (untimed)' : 'Timed test'}</button><button class="btn" data-start="${key}-p">Practice + feedback</button></div></div>`;
   const seen = '<span class="pill red">Seen in the real test</span>', rep = '<span class="pill amber">Reported for some roles</span>';
   app.innerHTML = `
     <h1>UBS online assessment practice</h1>
-    <p class="muted">Built around what the real UBS portal (run by Aon) showed in a 2024 recording, plus prep-site research. Unofficial: not affiliated with UBS or Aon. Numerical and inductive tests are freshly generated each time.</p>
+    <p class="muted">Built around what the real UBS portal (run by Aon) showed in a 2024 recording, plus prep-site research. Unofficial: not affiliated with UBS or Aon. Every test starts with an optional worked example, and every question has a 💡 hint.</p>
     <div class="grid" style="margin-top:18px">
       ${card('num', seen, '18 statements · 6 minutes · True / False / Cannot say · 6 data sheets (tables, stacked bars, line, donut, forecast)')}
       ${card('ind', seen, '12 tasks · 6 minutes · spot the figure that breaks the rule')}
-      ${card('verb', rep, '16 statements on 4 passages · 8 minutes · True / False / Cannot say · bank of 8 passages, so they rotate')}
+      ${card('verb', rep, '16 statements on 4 passages · 8 minutes · True / False / Cannot say · 8 passages that rotate')}
       ${card('sjt', rep, '18 workplace scenarios · untimed · pick the most and least effective response')}
       <div class="card">
         <span class="pill">Mock exams</span>
         <h3>Full mock</h3>
-        <p class="small muted"><b>UBS-style</b>: Inductive → Numerical (≈15 min), the order seen on the real portal.<br><b>All four</b>: Inductive → Numerical → Verbal → Culture Match (≈45 min).</p>
+        <p class="small muted"><b>UBS-style</b>: Inductive → Numerical (≈15 min), the order seen on the real portal.<br><b>All four</b>: Inductive → Numerical → Verbal → Culture Match (≈45 min). No hints.</p>
         <div class="row"><button class="btn primary" data-start="mock">UBS-style mock</button><button class="btn" data-start="mock-all">All four tests</button></div>
       </div>
-      <div class="card soon">
-        <span class="pill">Coming next</span>
-        <h3>Video interview</h3>
-        <p class="small muted">Recorded (HireVue-style) questions with a timer and self-review checklist. This can be added later.</p>
+      <div class="card">
+        <span class="pill">Track yourself</span>
+        <h3>📈 Progress</h3>
+        <p class="small muted">See your strengths, weak skills (e.g. percentage change, Cannot-say spotting, symmetry), pacing and score trends across all attempts.</p>
+        <div class="row"><button class="btn" id="goprog">Open Progress</button></div>
       </div>
     </div>
     <h2>Your recent results</h2>
-    ${h.length ? `<div class="card"><table class="hist"><tr><th>Date</th><th>Test</th><th>Score</th><th>Attempted</th><th>Time</th></tr>
-      ${h.slice(0, 12).map(r => `<tr><td>${new Date(r.date).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</td><td>${esc(r.test)}</td><td><b>${r.right}/${r.total}</b> (${Math.round(r.right / r.total * 100)}%)</td><td>${r.attempted}/${r.n || r.total}</td><td>${mmss(r.secs)}</td></tr>`).join('')}
-      </table><div class="row" style="margin-top:10px"><button class="btn small" id="clear">Clear history</button></div></div>`
+    ${A.length ? `<div class="card"><table class="hist"><tr><th>Date</th><th>Test</th><th>Score</th><th>Attempted</th><th>Time</th></tr>
+      ${A.slice(0, 12).map(r => `<tr><td>${new Date(r.date).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</td><td>${esc(attName(r))}</td><td><b>${r.right}/${r.total}</b> (${Math.round(r.right / r.total * 100)}%)</td><td>${r.attempted}/${r.n}</td><td>${mmss(r.secs)}</td></tr>`).join('')}
+      </table><div class="row" style="margin-top:10px"><button class="btn tiny" id="clear">Clear history</button><button class="btn tiny" id="resettours">Show worked examples again</button></div></div>`
       : `<p class="muted">No attempts yet. Start with <b>Practice + feedback</b> to learn each format, then switch to timed tests.</p>`}
   `;
-  app.querySelectorAll('[data-start]').forEach(b => b.onclick = () => {
-    const v = b.dataset.start;
-    if (v === 'mock') return startMock(false);
-    if (v === 'mock-all') return startMock(true);
-    const [key, p] = v.split('-');
-    startTest(key, p ? 'practice' : 'timed');
+  app.querySelectorAll('[data-start]').forEach(b => b.onclick = () => launch(b.dataset.start));
+  $('#goprog').onclick = showProgress;
+  const cl = $('#clear'); if (cl) cl.onclick = () => { if (confirm('Clear all saved results and progress?')) { clearAtt(); showHome(); } };
+  const rt = $('#resettours'); if (rt) rt.onclick = () => { settings.tourOff = {}; saveSettings(); toast('Worked examples will show again before each test.'); };
+}
+function launch(v) {
+  if (v === 'mock') return startMock(false);
+  if (v === 'mock-all') return startMock(true);
+  const [key, p] = v.split('-');
+  startTest(key, p ? 'practice' : 'timed');
+}
+
+/* ================= progress ================= */
+function sparkline(vals) {
+  if (vals.length < 2) return `<div class="small muted">${vals.length ? 'One attempt so far: ' + vals[0] + '%' : ''}</div>`;
+  const W = 280, H = 60, x = i => 8 + i * (W - 16) / (vals.length - 1), y = v => H - 8 - v / 100 * (H - 16);
+  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><line x1="0" x2="${W}" y1="${y(80)}" y2="${y(80)}" stroke="#e3e1dc" stroke-dasharray="3 3"/><text x="${W}" y="${y(80) - 3}" font-size="9" text-anchor="end" fill="#aaa">80%</text>
+    <polyline fill="none" stroke="#c8102e" stroke-width="2" points="${vals.map((v, i) => x(i) + ',' + y(v)).join(' ')}"/>${vals.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="3" fill="#c8102e"><title>${v}%</title></circle>`).join('')}</svg>`;
+}
+function showProgress() {
+  stopTimer(); setNav('progress');
+  const A = loadAtt();
+  if (!A.length) {
+    app.innerHTML = `<h1>Your progress</h1><p class="muted">No attempts yet. Do any test (practice or timed) and your strengths, weak spots and pacing will show up here.</p><button class="btn primary" id="gohome">Go to practice</button>`;
+    $('#gohome').onclick = showHome; return;
+  }
+  const focus = [];
+  const cards = ['num', 'ind', 'verb', 'sjt'].map(key => {
+    const atts = A.filter(a => a.key === key);
+    if (!atts.length) return `<div class="card soon"><h3>${NAMES[key]}</h3><p class="small muted">Not attempted yet.</p><button class="btn tiny" data-start="${key}-p">Try it in practice mode</button></div>`;
+    const recent = atts.slice(0, 10), items = recent.flatMap(a => a.items);
+    const pcts = recent.map(a => Math.round(a.right / a.total * 100)).reverse();
+    const timed = atts.filter(a => a.mode !== 'practice');
+    const bestT = timed.length ? Math.max(...timed.map(a => Math.round(a.right / a.total * 100))) + '%' : '—';
+    const rows = skillRows(key, items), ps = paceStats(key, items);
+    const hintRate = items.length ? items.filter(x => x.h).length / items.length : 0;
+    const strengths = rows.filter(r => r.acc >= .8 && r.m >= 3).reverse().slice(0, 3);
+    const weak = rows.filter(r => r.acc < .75 && r.m >= 2).slice(0, 3);
+    weak.forEach(r => focus.push({ key, ...r }));
+    const slow = ps && ps.avg > ps.T * 1.15;
+    if (slow) focus.push({ key, label: 'Pace', acc: 0.5, advice: `You average ${Math.round(ps.avg)}s per question against a ${ps.T}s target. Turn on the Pace coach and practise guessing at the ping.` });
+    const sjtExtra = key === 'sjt' && items.length ? `<div class="small" style="margin-top:6px">"Most effective" picks right: <b>${Math.round(items.filter(x => x.mo).length / items.length * 100)}%</b> · "Least effective" picks right: <b>${Math.round(items.filter(x => x.lo).length / items.length * 100)}%</b></div>` : '';
+    return `<div class="card">
+      <div class="row"><h3 style="margin:0">${NAMES[key]}</h3><span style="flex:1"></span><button class="btn tiny" data-start="${key}">Timed</button><button class="btn tiny" data-start="${key}-p">Practice</button></div>
+      <div class="stats mini">
+        <div class="stat"><div class="k">Attempts</div><div class="v">${atts.length}</div></div>
+        <div class="stat"><div class="k">Best (timed)</div><div class="v">${bestT}</div></div>
+        <div class="stat"><div class="k">Latest</div><div class="v">${pcts[pcts.length - 1]}%</div></div>
+        <div class="stat"><div class="k">Avg time / question</div><div class="v ${slow ? 'bad' : ''}">${ps ? Math.round(ps.avg) : 0}s <span class="small muted">/ ${TARGET[key]}s</span></div></div>
+        <div class="stat"><div class="k">Hints used</div><div class="v">${Math.round(hintRate * 100)}%</div></div>
+      </div>
+      <div class="small muted">Score trend (last ${pcts.length} attempts)</div>${sparkline(pcts)}
+      <h4 style="margin:12px 0 4px">Skills (last ${recent.length} attempts)</h4>${barsHTML(rows)}${sjtExtra}
+      ${strengths.length ? `<p class="small" style="margin-top:10px"><b style="color:var(--ok)">Strong:</b> ${strengths.map(r => esc(r.label)).join(' · ')}</p>` : ''}
+      ${weak.length || slow ? `<div class="notice small" style="margin-top:8px"><b>Work on:</b><ul style="margin:4px 0 0;padding-left:18px">${weak.map(r => `<li><b>${esc(r.label)}</b> (${Math.round(r.acc * 100)}%): ${r.advice}</li>`).join('')}${slow ? `<li><b>Pace</b>: averaging ${Math.round(ps.avg)}s vs ${ps.T}s target (${ps.over} of ${ps.n} answers over). Turn on the Pace coach and guess when it pings.</li>` : ''}</ul></div>` : ''}
+    </div>`;
   });
-  const cl = $('#clear'); if (cl) cl.onclick = () => { if (confirm('Clear all saved results?')) { clearHist(); showHome(); } };
+  focus.sort((a, b) => a.acc - b.acc);
+  app.innerHTML = `<h1>Your progress</h1>
+    <p class="muted">Built from your last 10 attempts per test (practice, timed and mock). Saved in this browser only.</p>
+    ${focus.length ? `<div class="card focus"><h3 style="margin-top:0">🎯 Focus next</h3><ol>${focus.slice(0, 3).map(f => `<li><b>${NAMES[f.key]}: ${esc(f.label)}</b>. ${f.advice}</li>`).join('')}</ol></div>` : `<div class="card focus"><h3 style="margin-top:0">🎯 Looking strong</h3><p class="small">No weak areas yet with enough data. Keep doing timed tests and mocks to confirm.</p></div>`}
+    <div class="grid" style="margin-top:16px;grid-template-columns:repeat(auto-fit,minmax(440px,1fr))">${cards.join('')}</div>`;
+  app.querySelectorAll('[data-start]').forEach(b => b.onclick = () => launch(b.dataset.start));
 }
 
 /* ================= guide ================= */
@@ -1069,21 +1649,22 @@ function showGuide() {
   stopTimer(); setNav('guide');
   app.innerHTML = `<div class="guide">
   <h1>Online assessments: the guide</h1>
-  <p class="muted">Condensed from a recording of the real UBS test, prep-site guides, university careers services and student forums. Full notes with sources are in <code>RESEARCH.md</code>.</p>
+  <p class="muted">Condensed from a recording of the real UBS test, prep-site guides, university careers services and student forums. Full notes with sources are in <a href="https://github.com/Rvyxzn/ubs-oa-practice/blob/main/RESEARCH.md" target="_blank" rel="noopener">RESEARCH.md</a>.</p>
+  <nav class="toc small"><a href="#g1">The UBS test</a> · <a href="#g2">What OAs are</a> · <a href="#g3">How to practise</a> · <a href="#g-num">Numerical</a> · <a href="#g-ind">Inductive</a> · <a href="#g-verb">Verbal</a> · <a href="#g-sjt">Culture Match</a> · <a href="#g-day">On the day</a></nav>
 
-  <h2>1. What the UBS test actually looks like</h2>
+  <h2 id="g1">1. What the UBS test actually looks like</h2>
   <p>From a 2024 screen recording of the UBS Graduate Talent Program portal (maptq.com, © Aon):</p>
   <table>
     <tr><th>Section</th><th>Format</th><th>Confidence</th></tr>
     <tr><td><b>Inductive Reasoning (clx)</b></td><td>Listed first on the task list and already completed in the video. Content not shown. Aon's version: spot the figure that breaks a rule.</td><td>Seen (content inferred)</td></tr>
-    <tr><td><b>Numerical Reasoning</b></td><td><b>18 statements, 6 minutes</b>. True / False / Cannot say. 6 data-sheet tabs for one fictional company (Revenues, Costs, Market shares, Employees, Equity return, Forecast). You find the right sheet yourself. You can go back and change answers, and the test auto-ends at 6:00. Portal estimate about 9 minutes including instructions; whole assessment about 18 minutes.</td><td>Seen directly</td></tr>
-    <tr><td>Verbal reasoning</td><td>Aon "scales verbal": passages with True / False / Cannot say statements.</td><td>Reported by prep sites, for some roles</td></tr>
-    <tr><td>Culture Match (SJT)</td><td>About 18 work scenarios. Pick the most and least effective response. Reported as untimed, about 20 minutes.</td><td>Reported by prep sites</td></tr>
+    <tr><td><b>Numerical Reasoning</b></td><td><b>18 statements, 6 minutes</b>. True / False / Cannot say. 6 data-sheet tabs for one fictional company. You find the right sheet yourself. You can go back and change answers, and the test auto-ends at 6:00. Whole assessment about 18 minutes.</td><td>Seen directly</td></tr>
+    <tr><td>Verbal reasoning</td><td>Aon "scales verbal": passages with True / False / Cannot say statements.</td><td>Reported for some roles</td></tr>
+    <tr><td>Culture Match (SJT)</td><td>About 18 work scenarios. Pick the most and least effective response. Reported as untimed, about 20 minutes.</td><td>Reported for some roles</td></tr>
     <tr><td>Video interview</td><td>Recorded (HireVue-style) interview after passing the tests.</td><td>Reported</td></tr>
   </table>
   <p><b>Rules reported for apprenticeships:</b> complete within <b>7 days</b> of the invite, <b>one attempt</b>, no retakes. Tests vary by business area, so check your invitation email.</p>
 
-  <h2>2. What online assessments are</h2>
+  <h2 id="g2">2. What online assessments are</h2>
   <p>Online assessments (OAs) are timed tests employers use to filter large applicant pools before interviews. They measure how fast and accurately you reason, not what you've memorised. For degree apprenticeships, they usually come straight after the application form.</p>
   <table>
     <tr><th>Type</th><th>What it tests</th><th>Main providers</th></tr>
@@ -1096,47 +1677,23 @@ function showGuide() {
     <tr><td>Video interview</td><td>Recorded answers to set questions</td><td>HireVue, Sonru</td></tr>
   </table>
 
-  <h2>3. How to practise</h2>
+  <h2 id="g3">3. How to practise</h2>
   <ol>
-    <li><b>Learn the format untimed first</b> (Practice + feedback mode), then switch to timed tests.</li>
-    <li><b>Review every mistake.</b> Careers advisers stress that repetition alone doesn't raise scores, but understanding errors does. Keep a log: misread year? wrong base for %? should have been Cannot say?</li>
-    <li><b>Do Aon's own free practice tests</b> (UBS reportedly links to them). Then use free sets on AssessmentDay, Graduates First and JobTestPrep's free samples.</li>
-    <li><b>Simulate the real conditions:</b> quiet room, laptop, a calculator you're fast with, pen and paper, no phone.</li>
-    <li><b>Spread practice across days</b> (e.g. 20 minutes a day for 1–2 weeks) rather than cramming the night before.</li>
+    <li><b>Learn each format untimed first</b> (Practice + feedback, with hints), then switch to timed tests with the Pace coach on.</li>
+    <li><b>Review every mistake.</b> Repetition alone doesn't raise scores, but understanding errors does. Your <b>Progress</b> page shows which skills are weakest.</li>
+    <li><b>Do Aon's own free practice tests</b> (UBS reportedly links to them), then free sets on AssessmentDay, Graduates First and JobTestPrep's samples.</li>
+    <li><b>Simulate the real conditions:</b> quiet room, laptop, a calculator you're fast with, pen and paper, no phone. Do mocks without hints.</li>
+    <li><b>Spread practice across days</b> (e.g. 20 minutes a day for 1–2 weeks) rather than cramming.</li>
   </ol>
 
-  <h2>4. How to excel: tactics for each test</h2>
-  <h3>Numerical (True / False / Cannot say)</h3>
-  <ul>
-    <li><b>Pace: 20 seconds per statement.</b> Don't calculate exactly what you can estimate. For "about 20,000 fewer" with 87k vs 77k, the gap is 10k, so it's False in 3 seconds.</li>
-    <li><b>Cannot say is a real answer.</b> Check that the year range exists (e.g. Costs FY5–7 vs Revenues FY4–6), that the measure exists (equity <i>return</i> ≠ share <i>price</i>), and that the category exists (trainees, salaries, regions).</li>
-    <li><b>Read the statement first</b>, then jump straight to the right tab. Key words map to sheets ("employees" → Employees, "market share worth" → Market shares).</li>
-    <li><b>Percentage traps:</b> % change uses the <i>earlier</i> year as the base. "Percentage points" means a simple difference between two %s.</li>
-    <li><b>Absolute statements</b> ("every year", "in both years") are false if a single case fails.</li>
-    <li><b>Never leave blanks.</b> If time is running out, guess the rest.</li>
-  </ul>
-  <h3>Verbal (True / False / Cannot say)</h3>
-  <ul>
-    <li><b>Only the passage counts.</b> Real-world knowledge is irrelevant, even if you know the answer.</li>
-    <li><b>False means contradicted.</b> If the passage says the opposite ("a link <i>or</i> an attachment" vs "always an attachment"), it's False.</li>
-    <li><b>Cannot say means not established.</b> Claims, beliefs, hopes and "could/may" ("supporters claim…", "early feedback is positive") don't make the result true.</li>
-    <li><b>Watch absolutes and quantities</b>: all, every, always, never, most, only, "at least" vs "no more than".</li>
-    <li>Read the statement first, then scan the passage for its key words. Don't reread the whole text each time.</li>
-  </ul>
-  <h3>Inductive</h3>
-  <ul>
-    <li>Check in a fixed order: <b>count</b> (shapes, black/white) → <b>position</b> (corners, centre, rows, diagonals) → <b>symmetry</b> → <b>shape–colour links</b>.</li>
-    <li>Compare two figures that look most alike; the difference usually points to the rule.</li>
-    <li>Don't spend more than about 45 seconds on one. Guess and move on.</li>
-  </ul>
-  <h3>Culture Match / SJT</h3>
-  <ul>
-    <li>Know UBS's three behaviours: <b>accountability with integrity</b> ("take ownership", "step up when something isn't right"), <b>collaboration</b> ("work as one UBS") and <b>innovation</b> ("improve every day", challenge perspectives).</li>
-    <li><b>Most effective</b> is usually proactive, honest and transparent, sorts out the problem yourself where you can, and involves the right people.</li>
-    <li><b>Least effective</b> is usually concealing a mistake, breaking a rule because someone senior asked, blaming others, gossiping, or doing nothing.</li>
-    <li>Answer as the best version of yourself at work, not what you think you'd do on a bad day, but don't pick options that are unrealistically heroic.</li>
-  </ul>
-  <h3>On the day</h3>
+  <h2 id="g-num">4. Numerical reasoning: how to answer</h2>${adviceHTML('num')}
+  <h2 id="g-ind">5. Inductive reasoning: finding patterns</h2>${adviceHTML('ind')}
+  <h2 id="g-verb">6. Verbal reasoning: pulling out the key data</h2>${adviceHTML('verb')}
+  <h2 id="g-sjt">7. Culture Match: tailoring to the firm</h2>
+  <p>Situational judgement tests score you against what <i>that firm</i> considers effective behaviour. The trick is to learn the firm's stated values and judge every option against them. More firms will be added. For now, here's UBS.</p>
+  ${adviceHTML('sjt')}
+
+  <h2 id="g-day">8. On the day</h2>
   <ul>
     <li>Use a laptop with a stable connection, never your phone. Close other tabs. Have a calculator, paper and pen ready.</li>
     <li>Read the instructions and do the example questions; the timer only starts with the first real statement.</li>
@@ -1144,12 +1701,13 @@ function showGuide() {
     <li>Need adjustments (extra time, screen reader)? Contact UBS <i>before</i> starting.</li>
   </ul>
   </div>`;
+  app.querySelectorAll('.toc a').forEach(a => a.onclick = e => { e.preventDefault(); const t = document.getElementById(a.getAttribute('href').slice(1)); if (t) t.scrollIntoView({ behavior: 'smooth' }); });
 }
 
 function setNav(v) { document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.go === v)); }
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
   if (activeTimer && !confirm('Leave the current test? Progress will be lost.')) return;
-  b.dataset.go === 'guide' ? showGuide() : showHome();
+  ({ home: showHome, progress: showProgress, guide: showGuide })[b.dataset.go]();
 });
 showHome();
 </script>
