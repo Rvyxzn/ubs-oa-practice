@@ -61,6 +61,39 @@ _Answers for items 1–16 are worked out from the visible data, not from the tes
 
 ---
 
+## 1b. UBS Culture Match: what a second video shows
+
+**Source:** YouTube, "UBS Culture Match Assessment 2024 | Graduate Trainee | Assessments" (Doubt Town, 20:59, screen recording without narration).
+
+- **Invite:** email from UBS ("Are we a potential match?") asking the candidate to complete the **UBS Culture Match within 5 days** (Graduate Trainee, Technology).
+- **Platform:** **Korn Ferry** (kfassessment.eu → assessments-eu.kfproducts.com). Confirmed.
+- **Instructions:** "You will be presented with **18 realistic work scenarios** along with a choice of actions… designed to measure how well you will fit into our role and corporate environment." Complete it without help from others.
+- **Answering:** select the **most effective response first**, then, when prompted, the **least effective**. "Reset selections" changes them, and **Next** submits and moves on.
+- **Timing:** "The assessment should take around **20 minutes**. However, there is **no time limit**."
+- **Practice section:** 1 practice question before the real test.
+- **Layout:** progress "x / 18", a photo and the scenario text on the left, three response cards on the right.
+- **Key finding:** the scenarios form **one continuous storyline** (a graduate's day-to-day at UBS). Each one follows on from the previous scenario's outcome.
+- **Themes seen:** asking for support from a remote manager; pushing back respectfully on a senior colleague's timing; investigating wrong P&L numbers before escalating; accidentally deleting a client form; client feedback that conflicts with a framework; a missing IPO document; a data anomaly affecting other teams; a team disagreeing before a client meeting; speaking up as a new joiner; checking branding rules with compliance; when to raise an idea in a meeting; applying theory to new calculations; template word limits; ESG fund rating and greenwashing; writing a document while your buddy is busy; market volatility before a trade; an unresponsive template owner; an IT outage delaying a client deliverable; an idea to automate monthly reporting.
+- The video shows one candidate's choices, **not** the correct answers. The platform's Culture Match uses **original** scenarios on these themes, in the same storyline format, rather than copying the real items.
+
+## 1c. UBS HireVue video interview: candidate account
+
+**Source:** YouTube, "UBS Video Interview | HireVue | 2025 Graduate Talent Program | Global Banking" (Career Dolphin, 3:25; transcript from captions).
+
+- Invited after passing **inductive reasoning, numerical reasoning and Culture Match**.
+- **7 questions** (more than JP Morgan's 3). **2 minutes to prepare** and **2 minutes to record** each. **One take only.**
+- Questions reported:
+  1. Why have you chosen to apply for UBS in particular? What differentiates UBS as a company?
+  2. What qualities are important to be successful in Global Banking? (programme-specific)
+  3. Describe a project or idea implemented primarily because of your efforts. What was your role and the result?
+  4. Tell us about a time you had to adjust quickly to a new situation or new priorities. How did you manage?
+  5. Name two companies that should consider merging, and why. (Global Banking only)
+  6. What are the different types of valuation methodologies? (Global Banking only)
+  7. You now have 2 minutes to add any further comments.
+- Advice: prepare answers beforehand and practise them, because it's one take. Use the job description and the company website for "Why UBS" and "qualities". Keep technical answers concise and descriptive.
+
+**Other reports (secondary):** 4–7 questions; some apprentice reports of ~1 min prep / 2 min answer; prompts like "a time you organised something", "a time something did not go to plan", "Why private banking?" (PWMA apprenticeship), and a current-affairs question ([GraduatesFirst](https://www.graduatesfirst.com/ubs-interviews), [level6.uk](https://www.level6.uk/employers/ubs), [Glassdoor apprenticeship](https://www.glassdoor.com/Interview/UBS-Apprenticeship-Interview-Questions-EI_IE3419.0,3_KO4,18.htm), [WallStreetOasis](https://www.wallstreetoasis.com/forum/investment-banking/ubs-sonru-first-round-video-interview)). Banking HireVues are mostly behavioural ([IGotAnOffer](https://igotanoffer.com/en/advice/investment-banking-hirevue-interviews), [eFinancialCareers](https://www.efinancialcareers.com/news/2023/11/hirevue-questions-barclays-deutsche-bank-ubs)). Delivery advice (look at the lens, eye-level camera, front lighting, record and watch back, check the retake rules) comes from [HireVue support](https://hirevuesupport.zendesk.com/hc/en-us/articles/360028139732-Preparing-for-your-Interview), [HireVue's STAR guide](https://hirevue.com/blog/candidates/star-method-for-video-interviews), [Colorado HR](https://www.colorado.edu/hr/sites/default/files/attached-files/tips_for_video_interviewing_and_hirevue_3-25-21_with_logo.pdf) and [Sheffield Hallam](https://blogs.shu.ac.uk/shuprogressblog/files/2022/10/Video-and-phone-interview-tips.pdf). Searches of Reddit, TikTok and LinkedIn didn't surface usable first-hand UBS threads.
+
 ## 2. UBS: other reported details (secondary sources)
 
 - Up to **four** test types depending on business area: **numerical, verbal, inductive/logical reasoning**, and a **Culture Match** situational-judgement questionnaire.
