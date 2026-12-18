@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Online Assessment Practice – UBS-style</title>
+<title>OA Practice: degree apprenticeship online assessments</title>
 <style>
   :root{
     --bg:#f6f5f3; --card:#fff; --ink:#1d1d1f; --muted:#6b6b70; --line:#e3e1dc;
@@ -190,6 +190,39 @@
   .setpick{display:flex;flex-direction:column;gap:6px;background:var(--bg);border-radius:10px;padding:10px 12px;margin-top:4px}
   @media (max-width:760px){ .kf{grid-template-columns:1fr} .kfpic{height:100px} }
 
+  /* multi-company: landing, hubs, logos */
+  .brand{cursor:pointer;user-select:none}
+  .brand:hover{opacity:.8}
+  .cochip{border:1px solid var(--line);background:var(--accent-soft);color:var(--accent);font:inherit;font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;cursor:pointer}
+  .hero{padding:12px 0 6px;max-width:780px}
+  .hero h1{font-size:30px;line-height:1.2}
+  .cogrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin:18px 0 8px}
+  .cocard{background:#fff;border:1px solid var(--line);border-top:5px solid var(--co,#999);border-radius:14px;padding:18px;cursor:pointer;transition:box-shadow .15s,transform .15s}
+  .cocard:hover{box-shadow:0 8px 28px rgba(0,0,0,.08);transform:translateY(-2px)}
+  .cocard.soon{cursor:default;border-top-color:var(--line);opacity:.75}
+  .cocard.soon:hover{box-shadow:none;transform:none}
+  .cocard .btn.primary{background:var(--co);border-color:var(--co)}
+  .cobadge{margin-bottom:8px}
+  .cotag{font-size:14px;color:var(--muted);margin:4px 0 10px}
+  .costages{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .costages span{font-size:12px;background:var(--bg);border-radius:8px;padding:3px 8px;color:#444}
+  .logo{font-weight:800;letter-spacing:.3px;line-height:1;white-space:nowrap}
+  .logo-ubs{font-family:Georgia,"Times New Roman",serif;color:#c8102e;font-size:26px;letter-spacing:1px}
+  .logo-bofa{font-family:Georgia,"Times New Roman",serif;color:#012169;font-size:22px;font-weight:700;border-bottom:3px solid #e31837;padding-bottom:2px}
+  .cobadge.big .logo{font-size:30px}
+  .hubhead{display:flex;gap:18px;align-items:center;margin:6px 0 8px}
+  .backlink{color:var(--muted);text-decoration:none}
+  .backlink:hover{color:var(--accent)}
+  /* bofa question types */
+  .choices.mc{flex-direction:column;align-items:stretch;max-width:420px;margin:16px auto 4px}
+  .choices.mc .choice{text-align:left;min-width:0}
+  .seqrow{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:12px 0}
+  .seqf{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;color:var(--muted)}
+  .seqarr{color:#bbb;font-size:22px}
+  .seqf .qbox{width:78px;height:78px;border:2px dashed var(--accent);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:30px;color:var(--accent);font-weight:700}
+  .seqrow.small{justify-content:flex-start}
+  .seqopts{border-top:1px solid var(--line);padding-top:12px}
+
   /* video interview */
   .vtabs{justify-content:flex-start;margin:14px 0 16px}
   .vset{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:12px 0}
@@ -242,7 +275,8 @@
 </head>
 <body>
 <header><div class="hwrap">
-  <div class="brand">OA<span>·</span>Practice <span class="muted small" style="font-weight:400">UBS-style</span></div>
+  <div class="brand" id="brand" title="Back to all companies">OA<span>·</span>Practice</div>
+  <button class="cochip" id="cochip" title="Switch company" style="display:none"></button>
   <nav>
     <button data-go="home" class="on">Practice</button>
     <button data-go="interview">Interview</button>
@@ -904,15 +938,226 @@ const SJT = [
     why: `Inclusion and collaboration: help people integrate. Labelling them negatively harms the team culture.` },
 ];
 
+/* ================= BANK OF AMERICA: numerical (multiple choice, one chart/table per question) ================= */
+const fP = v => f1(v) + '%', fM = v => '€' + fmt(v) + 'm', fN = v => fmt(v), fX = v => v.toFixed(1) + '×', fPP = v => f1(v) + ' pp';
+function mcOptions(correct, distractors, fmtFn) {
+  const out = [correct], seen = new Set([fmtFn(correct)]);
+  const add = v => { if (!Number.isFinite(v) || v <= 0) return; const f = fmtFn(v); if (!seen.has(f)) { seen.add(f); out.push(v); } };
+  distractors.forEach(add);
+  for (let k = 0; out.length < 5 && k < 80; k++) add(correct * (1 + pick([-1, 1]) * (0.07 + Math.random() * 0.3)));
+  const opts = out.slice(0, 5).sort((a, b) => a - b);
+  return { opts: opts.map(fmtFn), ans: opts.indexOf(correct) };
+}
+const MCT = [
+  { s: 'rev', k: 'pct', g: c => {
+    const p = pick(c.products), a = c.rev[p][4], b = c.rev[p][6], pct = (b - a) / a * 100; if (Math.abs(pct) < 3) return;
+    const cor = Math.abs(pct);
+    return { text: `By approximately what percentage did revenue from ${p} ${pct > 0 ? 'increase' : 'decrease'} between Year 4 and Year 6?`,
+      ...mcOptions(cor, [Math.abs(b - a) / b * 100, cor * 1.5, cor / 2, Math.abs(b - a) / 100], fP),
+      exp: `(${fmt(b)} − ${fmt(a)}) ÷ ${fmt(a)} × 100 = ${pct > 0 ? '+' : ''}${f1(pct)}%. Divide by the earlier year (Year 4), not Year 6.`,
+      kw: [p, 'Year 4', 'Year 6', 'percentage'], hl: { rows: [p], cols: [4, 6] }, hint: '% change = (new − old) ÷ old × 100. Use Year 4 as the base.' };
+  } },
+  { s: 'cost', k: 'sum', g: c => {
+    const y = pick(c.costYears), rows = sample(c.costRows.slice(1), 3), cor = sum(rows.map(r => c.cost[r][y]));
+    const oy = c.costYears.find(z => z !== y);
+    return { text: `What were the combined ${rows.map(lc).join(', ').replace(/, ([^,]*)$/, ' and $1')} in Year ${y}, in € million?`,
+      ...mcOptions(cor, [cor - c.cost[rows[2]][y], sum(rows.map(r => c.cost[r][oy])), cor + c.cost[rows[0]][y], cor * 0.9], fM),
+      exp: `${rows.map(r => fmt(c.cost[r][y])).join(' + ')} = ${fmt(cor)}.`,
+      kw: [...rows.map(lc), `Year ${y}`, 'combined'], hl: { rows, cols: [y] }, hint: 'Add only the three rows named, in the right year column. Round to the nearest hundred to check your answer.' };
+  } },
+  { s: 'rev', k: 'share', g: c => {
+    const y = pick(c.revYears), p = pick(c.products), t = sum(c.products.map(q => c.rev[q][y])), cor = c.rev[p][y] / t * 100;
+    const oy = c.revYears.find(z => z !== y), ot = sum(c.products.map(q => c.rev[q][oy]));
+    return { text: `What percentage of total revenues in Year ${y} came from ${p}?`,
+      ...mcOptions(cor, [c.rev[p][oy] / ot * 100, c.rev[p][y] / (t - c.rev[p][y]) * 100, cor * 1.3, cor * 0.75], fP),
+      exp: `${fmt(c.rev[p][y])} ÷ ${fmt(t)} × 100 = ${f1(cor)}%.`,
+      kw: [p, 'total revenues', `Year ${y}`, 'percentage'], hl: { rows: [p, '__total'], cols: [y] }, hint: 'Share = part ÷ total × 100. Use the Total revenues row for the same year.' };
+  } },
+  { s: 'emp', k: 'diff', g: c => {
+    const [a, b] = sample(c.years5, 2).sort((x, y) => x - y), ta = sum(c.regions.map(r => c.emp[r][a])), tb = sum(c.regions.map(r => c.emp[r][b]));
+    if (ta === tb) return; const cor = Math.abs(tb - ta) * 1000, r0 = pick(c.regions);
+    return { text: `How many ${tb > ta ? 'more' : 'fewer'} people did the company employ in total in Year ${b} than in Year ${a}?`,
+      ...mcOptions(cor, [Math.abs(c.emp[r0][b] - c.emp[r0][a]) * 1000, cor + 2000, Math.abs(tb - ta), (ta + tb) * 100], fN),
+      exp: `Year ${a}: ${ta}k, Year ${b}: ${tb}k. Difference = ${Math.abs(tb - ta)}k = ${fmt(cor)} people (the chart is in thousands).`,
+      kw: ['employ', 'in total', `Year ${a}`, `Year ${b}`], hl: { years: [a, b] }, hint: 'Add all segments of each bar, subtract, then remember the chart is in thousands.' };
+  } },
+  { s: 'eq', k: 'avg', g: c => {
+    const co = pick(c.eqCos), vals = c.years5.map(y => c.eq[co][y]), cor = sum(vals) / 5;
+    return { text: `What was the average equity return of ${co} across Years 2 to 6?`,
+      ...mcOptions(cor, [sum(vals.slice(1)) / 4, (Math.max(...vals) + Math.min(...vals)) / 2, sum(vals) / 4, cor * 1.15], fP),
+      exp: `(${vals.join(' + ')}) ÷ 5 = ${f1(cor)}%.`,
+      kw: [co, 'average', 'equity return'], hl: { cos: [co] }, hint: 'Add the five yearly values for that company and divide by 5.' };
+  } },
+  { s: 'mkt', k: 'value', g: c => {
+    const co = pick(c.mktCos), cor = c.mkt[co] / 100 * c.vol, other = pick(c.mktCos.filter(x => x !== co));
+    return { text: `What is the value of ${co}'s share of the "${c.segment}" market, in € million?`,
+      ...mcOptions(cor, [c.mkt[other] / 100 * c.vol, cor * 10, cor / 10, (c.mkt[co] + c.mkt[other]) / 100 * c.vol], fM),
+      exp: `${c.mkt[co]}% × ${fmt(c.vol)} = ${fmt(cor)} million Euro.`,
+      kw: [co, 'value', 'market'], hl: { cos: [co] }, hint: 'Value = market share % × market volume. Check the units carefully.' };
+  } },
+  { s: 'cost', k: 'ratio', g: c => {
+    const y = pick(c.costYears); const [A, B] = sample(c.costRows, 2); const r = c.cost[A][y] / c.cost[B][y]; if (r < 1.5) return;
+    return { text: `In Year ${y}, approximately how many times greater were ${lc(A)} than ${lc(B)}?`,
+      ...mcOptions(+r.toFixed(1), [r + 1, r - 0.7, r * 1.35, r / 1.4], fX),
+      exp: `${fmt(c.cost[A][y])} ÷ ${fmt(c.cost[B][y])} = ${r.toFixed(2)}×.`,
+      kw: [lc(A), lc(B), `Year ${y}`, 'times'], hl: { rows: [A, B], cols: [y] }, hint: 'Divide the first figure by the second. Estimate first by rounding both.' };
+  } },
+  { s: 'fc', k: 'pp', g: c => {
+    const r = pick(c.ranges), a = c.fc[r].FY, b = c.fc[r]['FY+2'], d = b - a; if (Math.abs(d) < 1) return;
+    const cor = Math.abs(d);
+    return { text: `By how many percentage points is the market share of the "${r}" range forecast to ${d > 0 ? 'rise' : 'fall'} between FY and FY+2?`,
+      ...mcOptions(cor, [Math.abs(d) / a * 100, Math.abs(c.fc[r]['FY+1'] - a), cor + 1, cor * 2], fPP),
+      exp: `${b}% − ${a}% = ${d > 0 ? '+' : ''}${d} percentage points (a simple subtraction, not a % change).`,
+      kw: [r, 'percentage points', 'FY', 'FY+2'], hl: { ranges: [r], periods: ['FY', 'FY+2'] }, hint: 'Percentage points = subtract the two percentages. Don\'t work out a % change.' };
+  } },
+  { s: 'rev', k: 'growth', g: c => {
+    const p = pick(c.products), v = c.rev[p][6], g = pick([5, 8, 10, 12, 15, 20]), cor = v * (1 + g / 100);
+    return { text: `If revenue from ${p} grows by ${g}% from Year 6 to Year 7, what will it be in Year 7, in € million?`,
+      ...mcOptions(cor, [v * g / 100, v * (1 - g / 100), v + g * 10, c.rev[p][5] * (1 + g / 100)], fM),
+      exp: `${fmt(v)} × ${(1 + g / 100).toFixed(2)} = ${fmt(cor)}.`,
+      kw: [p, `${g}%`, 'Year 6', 'Year 7'], hl: { rows: [p], cols: [6] }, hint: `New value = Year 6 × (1 + ${g}/100). Use the Year 6 column.` };
+  } },
+  { s: 'emp', k: 'share', g: c => {
+    const y = pick(c.years5), r = pick(c.regions.slice(0, 4)), t = sum(c.regions.map(q => c.emp[q][y])), cor = c.emp[r][y] / t * 100;
+    return { text: `In Year ${y}, what percentage of all employees worked in ${r}?`,
+      ...mcOptions(cor, [c.emp[r][y] / (t - c.emp[r][y]) * 100, cor * 1.4, cor * 0.7, c.emp[r][y]], fP),
+      exp: `${c.emp[r][y]}k ÷ ${t}k × 100 = ${f1(cor)}%.`,
+      kw: [r, `Year ${y}`, 'percentage', 'employees'], hl: { years: [y], regions: [r], whole: true }, hint: 'Find this region\'s segment, add up the whole bar for the total, then divide.' };
+  } },
+];
+function genNumMC(n = 20) {
+  const c = genCompany(), items = [], seen = new Set();
+  let order = [];
+  for (let k = 0; items.length < n && k < 400; k++) {
+    if (!order.length) order = shuffle(MCT);
+    const t = order.pop(), r = t.g(c);
+    if (r && !seen.has(r.text) && r.ans >= 0) { seen.add(r.text); items.push({ ...r, sheet: t.s, sk: t.k }); }
+  }
+  return { company: c, items };
+}
+
+/* ================= BANK OF AMERICA: logical reasoning (what comes next in the sequence?) ================= */
+const PERIM = [0, 1, 2, 5, 8, 7, 6, 3]; // clockwise around the 3×3 grid
+const flipC = c => c === 'b' ? 'w' : 'b';
+const SEQ_PARTS = {
+  mover: (s, col, start, step) => ({ type: 'mover', s, col, start, step, at: t => PERIM[((start + step * t) % 8 + 8) % 8] }),
+  alt: (s, col) => ({ type: 'alt', s, col, at: () => 4 }),
+  counter: (s, col, base) => ({ type: 'counter', s, col, base }),
+};
+function seqFrame(parts, t) {
+  const f = Array(9).fill(null);
+  for (const p of parts) {
+    if (p.type === 'mover') f[p.at(t)] = { s: p.s, f: p.col };
+    else if (p.type === 'alt') f[4] = { s: p.s, f: t % 2 ? flipC(p.col) : p.col };
+    else if (p.type === 'counter') for (let i = 0; i < p.base + t; i++) f[PERIM[i]] = { s: p.s, f: p.col };
+  }
+  return f;
+}
+const dirTxt = st => `${Math.abs(st)} cell${Math.abs(st) > 1 ? 's' : ''} ${st > 0 ? 'clockwise' : 'anticlockwise'}`;
+const colTxt = c => c === 'b' ? 'black' : 'white';
+function genSeq() {
+  for (let attempt = 0; attempt < 500; attempt++) {
+    const type = pick(['move', 'move', 'alt', 'multi', 'count']);
+    const [s1, s2] = sample(SHAPES, 2);
+    let parts, desc, sk = type;
+    if (type === 'move') { const st = pick([1, -1, 2, -2, 3]); parts = [SEQ_PARTS.mover(s1, pick(['b', 'w']), rint(0, 7), st)]; desc = `The ${colTxt(parts[0].col)} ${s1} moves ${dirTxt(st)} each step.`; }
+    if (type === 'alt') { const st = pick([1, -1, 2]); const m = SEQ_PARTS.mover(s1, pick(['b', 'w']), rint(0, 7), st), a = SEQ_PARTS.alt(s2, pick(['b', 'w'])); parts = [m, a]; desc = `The ${colTxt(m.col)} ${s1} moves ${dirTxt(st)} each step, and the centre ${s2} alternates between black and white.`; }
+    if (type === 'multi') {
+      const st1 = pick([1, 2]), st2 = -pick([1, 2, 3]);
+      const m1 = SEQ_PARTS.mover(s1, 'b', rint(0, 7), st1), m2 = SEQ_PARTS.mover(s2, 'w', rint(0, 7), st2);
+      if (range(0, 5).some(t => m1.at(t) === m2.at(t))) continue;
+      parts = [m1, m2]; desc = `Two rules at once: the black ${s1} moves ${dirTxt(st1)}, and the white ${s2} moves ${dirTxt(st2)}.`;
+    }
+    if (type === 'count') { const base = rint(1, 3); const ct = SEQ_PARTS.counter(s1, pick(['b', 'w']), base), a = SEQ_PARTS.alt(s2, pick(['b', 'w'])); parts = [ct, a]; desc = `One more ${s1} is added around the edge (clockwise from the top-left) each step, and the centre ${s2} alternates colour.`; }
+    const frames = range(0, 4).map(t => seqFrame(parts, t)), correct = seqFrame(parts, 5);
+    // distractors: break one rule at a time
+    const variants = [];
+    const tweak = (fn) => { const ps = parts.map(p => ({ ...p })); fn(ps); return ps; };
+    parts.forEach((p, i) => {
+      if (p.type === 'mover') {
+        variants.push(seqFrame(tweak(ps => { ps[i] = SEQ_PARTS.mover(p.s, p.col, p.start, p.step); ps[i].at = t => PERIM[((p.start + p.step * 4) % 8 + 8) % 8]; }), 5)); // didn't move
+        variants.push(seqFrame(tweak(ps => { ps[i] = SEQ_PARTS.mover(p.s, p.col, p.start + Math.sign(p.step), p.step); }), 5)); // one cell too far
+        variants.push(seqFrame(tweak(ps => { ps[i] = SEQ_PARTS.mover(p.s, p.col, p.start, -p.step); }), 5)); // wrong direction
+        variants.push(seqFrame(tweak(ps => { ps[i] = SEQ_PARTS.mover(p.s, flipC(p.col), p.start, p.step); }), 5)); // wrong colour
+      }
+      if (p.type === 'alt') variants.push(seqFrame(tweak(ps => { ps[i] = SEQ_PARTS.alt(p.s, flipC(p.col)); }), 5));
+      if (p.type === 'counter') { variants.push(seqFrame(tweak(ps => { ps[i] = SEQ_PARTS.counter(p.s, p.col, p.base - 1); }), 5)); variants.push(seqFrame(tweak(ps => { ps[i] = SEQ_PARTS.counter(p.s, p.col, p.base + 1); }), 5)); }
+      // wrong shape (any element): a plausible near-miss
+      const other = pick(SHAPES.filter(x => x !== p.s && !parts.some(q => q.s === x)));
+      if (other) variants.push(seqFrame(tweak(ps => { ps[i] = { ...p, s: other }; }), 5));
+    });
+    const key = f => JSON.stringify(f), seen = new Set([key(correct)]), opts = [correct];
+    for (const v of shuffle(variants)) { if (opts.length >= 5) break; if (!seen.has(key(v))) { seen.add(key(v)); opts.push(v); } }
+    if (opts.length < 5) continue;
+    const order = shuffle(range(0, 4));
+    return { frames, opts: order.map(i => opts[i]), ans: order.indexOf(0), rule: desc, sk };
+  }
+}
+
+/* ================= BANK OF AMERICA: situational judgement (4 options, pick best & worst) =================
+   o = [best, middle, middle, worst]; b = Bank of America value. Original scenarios for practice. */
+const BSJT = [
+  { i: '📑', b: 'deliver', s: `Your team must send a client report by 5pm. A colleague responsible for one section is off sick, and their part is only half finished. Their notes are on the shared drive.`,
+    o: [`Tell your manager, offer to complete the section from your colleague's notes, and agree what can realistically go out by 5pm.`, `Finish your own section to a high standard and flag the gap to your manager at 4:30pm.`, `Message your colleague at home asking if they can finish their section.`, `Send the report without the missing section and say nothing.`],
+    why: `Deliver together: step in for the team and be transparent about what's achievable. Pressuring a sick colleague isn't fair, and silently sending an incomplete report lets the client down.` },
+  { i: '📞', b: 'responsible', s: `A caller asks you to update a client's address. They can't answer the security questions, but they sound genuine and are getting upset.`,
+    o: [`Politely explain you can't make changes without verification, and offer the secure ways they can confirm their identity.`, `Put them on hold and ask your manager what to do.`, `Take their details and promise someone will call back.`, `Make the change. They clearly know the client and are upset.`],
+    why: `Act responsibly: security checks protect clients from fraud. Making the change is the clearest breach, however genuine the caller sounds.` },
+  { i: '💡', b: 'people', s: `A quiet colleague in your team rarely speaks in meetings, but has shared some excellent ideas with you one-to-one.`,
+    o: [`Encourage them to share their ideas and, with their agreement, invite them to present one at the next meeting.`, `Share their idea in the meeting yourself, making clear it was theirs.`, `Tell your manager that they seem too quiet.`, `Present their idea as your own. It's good for the team either way.`],
+    why: `Realize the power of our people: help colleagues be heard and give credit. Taking credit for someone else's idea is the least effective response.` },
+  { i: '🔢', b: 'responsible', s: `You notice that a trade booked by a senior colleague seems to have an extra zero in the amount. The daily cut-off is in 10 minutes.`,
+    o: [`Flag it to the colleague straight away so they can check and correct it before the cut-off.`, `Raise it with your manager.`, `Make a note and mention it after the cut-off.`, `Correct the amount yourself in the system.`],
+    why: `Act responsibly: raise the risk quickly with the person who owns it. Editing someone else's booking without authority creates a bigger control problem.` },
+  { i: '⚖️', b: 'deliver', s: `Two teams each ask you to help with an urgent task today. You don't have time to do both properly.`,
+    o: [`Tell both teams about the clash and agree priorities with your manager, giving each team a realistic time.`, `Do the task for the more senior requester first.`, `Work late to finish both, even if quality slips.`, `Say yes to both without mentioning the clash.`],
+    why: `Deliver together: be open about capacity and agree priorities. Over-promising sets both teams up to fail.` },
+  { i: '🧭', b: 'people', s: `A new apprentice joins your team and is struggling with systems you now know well.`,
+    o: [`Offer to walk them through the systems and share your notes, checking with your manager that the time is fine.`, `Point them to the online training portal.`, `Help them only if they ask you directly.`, `Tell them everyone had to work it out for themselves.`],
+    why: `Realize the power of our people: invest in colleagues' development. Leaving them to struggle wastes their potential.` },
+  { i: '📧', b: 'responsible', s: `You receive an email that appears to be from a senior leader, urgently asking you to send a client list to an external email address.`,
+    o: [`Don't send anything, and report the email to the information security team through the official process.`, `Phone the leader's office on a known number to check before doing anything.`, `Reply to the email asking them to confirm the request.`, `Send it quickly. It's urgent and from a senior leader.`],
+    why: `Act responsibly: this is a classic phishing pattern. Reporting it protects everyone. Replying to the suspicious email can make things worse, and sending client data is the clearest breach.` },
+  { i: '🗺️', b: 'trust', s: `Your manager gives you a small project with little guidance, saying they trust you to run with it.`,
+    o: [`Agree the goal and a couple of checkpoints up front, then work independently and update them at each checkpoint.`, `Get started straight away and update them when you've finished.`, `Ask for detailed step-by-step instructions before starting.`, `Wait until your manager has time to explain everything fully.`],
+    why: `Trust the team: take ownership while keeping your manager informed. Waiting for full instructions doesn't repay the trust you've been given.` },
+  { i: '⚙️', b: 'deliver', s: `A manual step in your team's process often causes errors. You think a simple spreadsheet check could catch most of them.`,
+    o: [`Build a quick prototype, show it to your manager, and suggest trialling it with the team.`, `Suggest the idea at the next team meeting.`, `Start using the check yourself without telling anyone.`, `Keep following the current process. Changing it isn't your job.`],
+    why: `Deliver together: improve things in a way the whole team benefits from. Doing nothing leaves the errors in place.` },
+  { i: '🤝', b: 'people', s: `In a team chat, a colleague makes a comment that excludes another colleague because of their background.`,
+    o: [`Calmly say the comment isn't OK, and raise it through the appropriate channel if it continues.`, `Check privately that the affected colleague is alright.`, `Mention it to your manager in your next one-to-one.`, `Ignore it to avoid making things awkward.`],
+    why: `Realize the power of our people: an inclusive culture depends on people speaking up. Ignoring it signals that it's acceptable.` },
+  { i: '🧾', b: 'responsible', s: `You realise there's an error in a reconciliation you submitted yesterday. Nobody has noticed yet.`,
+    o: [`Tell your manager straight away, explain the impact, and fix it.`, `Fix it and mention it at your next one-to-one.`, `Ask a colleague whether you really need to mention it.`, `Quietly fix it and hope nobody notices.`],
+    why: `Act responsibly: own mistakes promptly so their impact can be assessed. Hiding them undermines trust and controls.` },
+  { i: '🖥️', b: 'trust', s: `A senior colleague asks for your honest opinion on their presentation before a client meeting. You spot a figure that looks wrong.`,
+    o: [`Thank them, point out the figure tactfully, and suggest how it could be checked.`, `Hint that some numbers might be worth double-checking.`, `Mention it to a teammate first to see if they agree.`, `Tell them it looks great. They're senior and know best.`],
+    why: `Trust the team: honest, respectful feedback helps everyone. Staying silent to please someone senior lets an error reach the client.` },
+  { i: '⏳', b: 'deliver', s: `A client deliverable needs input from another team that's known for slow replies. The deadline is in three days.`,
+    o: [`Explain the deadline clearly, agree a date with them, follow up politely, and involve your manager if it slips.`, `Copy their manager into your first email to make sure it's prioritised.`, `Wait, then remind them the day before the deadline.`, `Fill in the missing information with your own assumptions and don't mention it.`],
+    why: `Deliver together: be clear and collaborative, and escalate only if needed. Inventing data is the least effective and creates risk.` },
+  { i: '🔒', b: 'responsible', s: `At a family gathering, a relative asks about a big client deal they've heard your division is working on.`,
+    o: [`Say clearly that you can't discuss client matters.`, `Change the subject without saying anything.`, `Say you're not involved, even though you are.`, `Share a few details. They won't tell anyone.`],
+    why: `Act responsibly: confidentiality is non-negotiable. Even small details can be a serious breach.` },
+  { i: '📈', b: 'people', s: `In your mid-year review, your manager says you need to speak up more in meetings.`,
+    o: [`Ask for examples, agree a specific goal (e.g. one contribution per meeting) and ask for feedback in a month.`, `Accept the feedback and try to speak more.`, `Explain that you prefer to listen rather than talk.`, `Dismiss it. It's just your personality.`],
+    why: `Realize the power of our people: take ownership of your development with clear, measurable steps. Dismissing feedback stalls your growth.` },
+];
+const BSJT_PRACTICE = { i: '🔑', b: 'responsible', s: `On your first day, you find you've been given access to a client system that you don't think your role needs.`,
+  o: [`Tell your manager so the access can be checked and removed if it isn't needed.`, `Ask a colleague whether it matters.`, `Leave it and don't use the system.`, `Use it to explore client records so you understand the business better.`],
+  why: `Act responsibly: access should match your role. Flagging it protects clients and you. Browsing client data without a need is a breach.` };
+
 /* ================= metadata: skills, hints, advice, firms ================= */
 const isTF = k => k === 'num' || k === 'verb';
 const isAnswered = a => a !== null && a !== undefined && (typeof a !== 'object' || (a.most != null && a.least != null));
-const correctOf = (kind, it) => isTF(kind) ? it.ans : kind === 'ind' ? it.odd : null;
+const correctOf = (kind, it) => isTF(kind) || kind === 'nummc' || kind === 'seq' ? it.ans : kind === 'ind' ? it.odd : null;
 const ptsFor = (kind, it, a) => kind === 'sjt' ? (a ? (a.most === it.most ? 1 : 0) + (a.least === it.least ? 1 : 0) : 0) : (a === correctOf(kind, it) ? 1 : 0);
 const maxPts = kind => kind === 'sjt' ? 2 : 1;
 const ABC = 'ABCDE';
-const TARGET = { num: 20, ind: 30, verb: 30, sjt: 65 };
-const NAMES = { num: 'Numerical Reasoning', ind: 'Inductive Reasoning', verb: 'Verbal Reasoning', sjt: 'Culture Match' };
+const TARGET = { num: 20, ind: 30, verb: 30, sjt: 65, nummc: 60, seq: 30 }; // seconds per question, by question type
+const NAMES = { num: 'Numerical Reasoning', ind: 'Inductive Reasoning', verb: 'Verbal Reasoning', sjt: 'Culture Match',
+  bnum: 'Numerical Reasoning', bseq: 'Logical Reasoning', bverb: 'Verbal Reasoning', bsjt: 'Situational Judgement' };
+const KIND = { num: 'num', ind: 'ind', verb: 'verb', sjt: 'sjt', bnum: 'nummc', bseq: 'seq', bverb: 'verb', bsjt: 'sjt' }; // test key → question type
 
 /* Inductive rule categories */
 const CAT_LABEL = { colour: 'colours', count: 'counts', position: 'positions', symmetry: 'symmetry', link: 'shape–colour links' };
@@ -1042,6 +1287,10 @@ const SJT_PRACTICE = { i: '🤝', b: 'collaboration', s: `You're about to start 
   o: [`Suggest a short daily check-in with your manager for your first week, and save non-urgent questions for it.`, `Message your manager whenever a question comes up during the day.`, `Avoid contacting her unless something goes badly wrong, so you don't look like you need help.`],
   why: `Collaboration: set up a regular, efficient way to get support. Avoiding contact to look capable is the least effective. New starters are expected to ask.` };
 const BEHAV = {
+  deliver: { l: 'Deliver together', tag: 'Bank of America value' },
+  responsible: { l: 'Act responsibly', tag: 'Bank of America value' },
+  people: { l: 'Realize the power of our people', tag: 'Bank of America value' },
+  trust: { l: 'Trust the team', tag: 'Bank of America value' },
   integrity: { l: 'Accountability with integrity', tag: '"Take ownership"' },
   collaboration: { l: 'Collaboration', tag: '"Work as one UBS"' },
   innovation: { l: 'Innovation', tag: '"Improve every day"' },
@@ -1077,10 +1326,50 @@ const SKILLS = {
     integrity: { l: 'Accountability & integrity', a: 'Pick options that own the problem and are transparent. Concealing, ignoring rules, or deferring to seniority over compliance are least effective.' },
     collaboration: { l: 'Collaboration', a: 'Most effective options involve the right people early and help the team. Least effective ones blame, gossip or leave others to fail.' },
     innovation: { l: 'Innovation & challenge', a: 'Speak up constructively and propose improvements through the right channels. Avoid silent acceptance and unilateral changes.' },
+    deliver: { l: 'Deliver together', a: 'Pick options that are open about capacity, agree priorities and help the team hit the client deadline. Over-promising, or going quiet about a problem, is least effective.' },
+    responsible: { l: 'Act responsibly', a: 'Security checks, confidentiality and controls always win over speed or pleasing someone. Raise risks with the owner quickly, and never "fix" other people\'s records yourself.' },
+    people: { l: 'Realize the power of our people', a: 'Choose options that develop, include and credit others. Ignoring exclusion, or taking credit, are classic least-effective picks.' },
+    trust: { l: 'Trust the team', a: 'Be honest and respectful, even with senior people, and take ownership when you\'re trusted with something.' },
+  },
+  nummc: {
+    pct: { l: 'Percentage change', a: 'Always divide the change by the EARLIER value. The most common wrong option uses the later year as the base.' },
+    sum: { l: 'Adding up values', a: 'Add only the items named, in the right column. Round to the nearest hundred to sanity-check.' },
+    share: { l: 'Share of a total (%)', a: 'Part ÷ total × 100, with the total from the same year. A common trap divides by "total minus part".' },
+    diff: { l: 'Differences', a: 'Check the units (thousands, millions) before you subtract. Unit slips create the trap options.' },
+    avg: { l: 'Averages', a: 'Add every value in the range and divide by how many there are. Count the years carefully.' },
+    value: { l: 'Values from percentages', a: '% × total, then check the units. Options that are 10× too big or small are traps.' },
+    ratio: { l: 'Ratios ("how many times")', a: 'Divide the first figure by the second, rounding both first to estimate.' },
+    pp: { l: 'Percentage points', a: 'Percentage points = a simple subtraction. The trap option is the % change.' },
+    growth: { l: 'Projections (grow by X%)', a: 'New = old × (1 + X/100). The traps are just the increase, or a decrease.' },
+  },
+  seq: {
+    move: { l: 'Movement around the grid', a: 'Track one shape: count how many cells it moves each step and in which direction (clockwise or anticlockwise).' },
+    alt: { l: 'Alternating colours', a: 'Check each element separately: movement first, then whether any shape flips black/white each step.' },
+    multi: { l: 'Two rules at once', a: 'Cover up one shape and solve the other, then swap. Two shapes often move in opposite directions.' },
+    count: { l: 'Increasing counts', a: 'Count the shapes in each frame (1, 2, 3, …) and predict the next count before looking at the options.' },
   },
 };
 
 const ADVICE = {
+  bnum: [
+    { h: 'Format (reported)', items: ['About <b>20 questions in 20 minutes</b>, so roughly <b>1 minute each</b>.', 'Each question has its own table or chart, and <b>5 answer options</b> with one correct.', 'Provider reported as <b>Kenexa</b> or <b>Glider</b>, depending on the role.'] },
+    { h: '1 · Read the question first', items: ['Find exactly what\'s being asked (which item, which year, which unit) before looking at the data.', 'Highlight the keywords mentally: the row name, the year and the operation ("percentage", "combined", "how many times").'] },
+    { h: '2 · Pick the operation', table: [['"by what percentage… increase"', '(new − old) ÷ old × 100'], ['"what percentage of total"', 'part ÷ total × 100'], ['"how many times greater"', 'A ÷ B'], ['"percentage points"', 'subtract the two %s'], ['"grows by X%"', 'value × (1 + X/100)'], ['"average"', 'sum ÷ count']] },
+    { h: '3 · Estimate, then use the options', items: ['Round first, then check which option is closest. The options are spread out, so estimating is often enough.', 'Trap options come from common mistakes: the wrong base year, units out by ×1,000, or "total minus part".'] },
+    { h: 'Avoid', items: ['Calculating to 4 decimal places when the options are far apart', 'Ignoring units (thousands, € million)', 'Spending 3 minutes on one question. Guess and move on'] },
+  ],
+  bseq: [
+    { h: 'Format (reported)', items: ['Around <b>24 questions in about 12 minutes</b>, so about 30 seconds each.', 'A sequence of <b>five diagrams</b>. Pick the one that comes next from <b>5 options (A–E)</b>.'] },
+    { h: 'How to find the rule', ol: ['Pick <b>one shape</b> and track it across all five frames.', 'Ask: does it <b>move</b>? How many cells, and in which direction?', 'Does it <b>change colour</b>, or alternate?', 'Does the <b>number</b> of shapes go up or down?', 'If there are two shapes, solve each separately. Cover one with your finger.'] },
+    { h: 'Use the options', items: ['Predict the next frame <i>before</i> looking at the options.', 'Eliminate: each wrong option usually breaks exactly one rule (wrong position, wrong colour, wrong count).'] },
+    { h: 'Avoid', items: ['Looking for complicated rules. Most are simple movement plus colour', 'Losing track of direction. Clockwise means top row moving right'] },
+  ],
+  bsjt: [
+    { h: 'Format (reported)', items: ['Workplace scenarios with <b>four possible responses</b>. Choose the <b>best</b> and the <b>worst</b>.', 'About <b>20–30 minutes</b>, with no strict per-question limit.', 'Reportedly <b>no going back</b> once you press Next.', 'Answers are judged against Bank of America\'s values.'] },
+    { h: 'Bank of America\'s lens', ol: ['<b>Act responsibly</b>: security checks, confidentiality and risk come first', '<b>Deliver together</b>: be open about capacity and help the team hit client deadlines', '<b>Realize the power of our people</b>: include, develop and credit others', '<b>Trust the team</b>: honest feedback and ownership'] },
+    { h: 'A method for unclear scenarios', ol: ['Spot the <b>risk</b> (to the client, data or the firm)', '<b>Protect the client</b> or the business', 'Follow the right <b>policy or process</b>', 'Involve the <b>right people</b> early', 'Leave a <b>clear record</b> or update'] },
+    { h: 'Worst options usually…', items: ['Skip a control "because they sound genuine" or "because it\'s urgent"', 'Hide or quietly fix a mistake', 'Take credit, exclude someone, or ignore poor behaviour', 'Change someone else\'s work or records without authority'] },
+  ],
   num: [
     { h: '1 · Read the statement first', items: ['Pick out three things: the <b>measure</b> (employees, revenue, costs…), the <b>year(s)</b>, and the <b>who</b> (region, product, company).', 'Never browse the charts first. The statement tells you exactly where to look.'] },
     { h: '2 · Match keywords → tab', table: [['<b>Employees</b>', 'employees, staff, people, any region (Germany, Asia/Pacific…)'], ['<b>Revenues</b>', 'revenue, product-range names (Wound care, Adhesives…)'], ['<b>Costs</b>', 'costs, expenditure, personnel, R&D, marketing'], ['<b>Market shares</b>', 'market share, segment, market volume, "worth … million"'], ['<b>Equity return</b>', 'equity return, a company\'s "share", competitor names'], ['<b>Forecast</b>', 'forecast, expected, predicted, FY+1, FY+2']] },
@@ -1114,6 +1403,17 @@ const ADVICE = {
 };
 
 const FIRMS = {
+  bofa: {
+    name: 'Bank of America', url: 'https://about.bankofamerica.com/en/our-company/responsible-growth', careers: 'https://careers.bankofamerica.com/en-us/students',
+    summary: 'Bank of America lists four values (in its 2026 proxy statement and on its careers pages) and a strategy it calls "Responsible Growth": grow with a client focus, within its risk framework, and sustainably. In scenarios, that means risk and controls are never traded for speed, clients come first, and teamwork and inclusion matter.',
+    behaviours: [
+      ['Deliver together', 'Teamwork for clients', 'Work across teams to deliver for clients. Be open about capacity and help colleagues hit deadlines.'],
+      ['Act responsibly', 'Manage risk, do the right thing', 'Follow controls and security checks, protect client data, and own your mistakes.'],
+      ['Realize the power of our people', 'Inclusion & development', 'Include, develop and credit others, and speak up about exclusion.'],
+      ['Trust the team', 'Honesty & ownership', 'Give honest, respectful feedback, and take ownership when you\'re trusted with something.'],
+    ],
+    keywords: ['Responsible Growth', 'client focus', 'risk discipline', 'deliver together', 'act responsibly', 'teammates', 'inclusion', 'trust', 'operational excellence', 'share success with communities'],
+  },
   ubs: {
     name: 'UBS', url: 'https://www.ubs.com/global/en/our-firm/our-culture.html', careers: 'https://www.ubs.com/global/en/careers.html',
     summary: 'UBS describes its culture through three behaviours and says it assesses employees on behaviour as well as results. As a global wealth manager and bank, it puts heavy weight on risk awareness, compliance and protecting its reputation. Answers that cut corners, even to help a client or a senior colleague, score badly.',
@@ -1136,7 +1436,8 @@ function firmHTML(id) {
   </div>`;
 }
 function adviceHTML(key) {
-  return `<div class="advice">${ADVICE[key].map(b => `<div class="abox"><h4>${b.h}</h4>${b.ol ? `<ol>${b.ol.map(x => `<li>${x}</li>`).join('')}</ol>` : ''}${b.items ? `<ul>${b.items.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}${b.table ? `<table class="kwt">${b.table.map(([a, c]) => `<tr><td>${a}</td><td>${c}</td></tr>`).join('')}</table>` : ''}</div>`).join('')}</div>${key === 'sjt' ? firmHTML('ubs') : ''}`;
+  const A = ADVICE[key] || ADVICE[KIND[key]];
+  return `<div class="advice">${A.map(b => `<div class="abox"><h4>${b.h}</h4>${b.ol ? `<ol>${b.ol.map(x => `<li>${x}</li>`).join('')}</ol>` : ''}${b.items ? `<ul>${b.items.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}${b.table ? `<table class="kwt">${b.table.map(([a, c]) => `<tr><td>${a}</td><td>${c}</td></tr>`).join('')}</table>` : ''}</div>`).join('')}</div>${KIND[key] === 'sjt' ? firmHTML(CO.firm) : ''}`;
 }
 
 /* ================= small helpers ================= */
@@ -1172,7 +1473,8 @@ const deltaHTML = (t, T) => { const d = Math.round(T - t); return d >= 0 ? `<spa
 const NUM_CHOICES = [{ v: 'T', label: '✔ true', key: '1' }, { v: 'F', label: '✖ false', key: '2' }, { v: 'C', label: '☐ cannot say', key: '3' }];
 const IND_CHOICES = ['A', 'B', 'C', 'D', 'E'].map((l, i) => ({ v: i, label: l, key: String(i + 1) }));
 const ANS_NAME = { T: 'True', F: 'False', C: 'Cannot say' };
-const choicesFor = kind => isTF(kind) ? NUM_CHOICES : kind === 'ind' ? IND_CHOICES : [];
+const choicesFor = (kind, it) => isTF(kind) ? NUM_CHOICES : kind === 'ind' || kind === 'seq' ? IND_CHOICES
+  : kind === 'nummc' && it ? it.opts.map((o, k) => ({ v: k, label: `<b>${ABC[k]}</b>&nbsp;&nbsp;${esc(o)}`, key: String(k + 1) })) : [];
 
 function runTest(cfg) {
   stopTimer();
@@ -1243,6 +1545,14 @@ function runTest(cfg) {
     }
     if (kind === 'verb') return `<div class="passage"><h4>${esc(it.passage.title)}</h4><p>${showHl ? markText(it.passage.text, [it.ev], 'ev') : esc(it.passage.text)}</p></div>
         <div class="statement">${showKw ? markText(it.text, it.kw) : esc(it.text)}</div>`;
+    if (kind === 'nummc') return `<div class="sheet">${renderSheet(it.sheet, cfg.company, showHl ? it.hl : null)}</div>
+        <div class="statement">${showKw ? markText(it.text, it.kw) : esc(it.text)}</div>`;
+    if (kind === 'seq') {
+      const pick1 = k => { let cls = a === k ? 'sel' : ''; if (lockedNow) cls = k === it.ans ? 'right' : (a === k ? 'wrong' : ''); return cls; };
+      return `<div class="statement" style="text-align:center;min-height:0">Which figure comes <b>next</b> in the sequence?</div>
+        <div class="seqrow">${it.frames.map((f, k) => `<div class="seqf">${figSVG(f, 78)}<span>${k + 1}</span></div><span class="seqarr">›</span>`).join('')}<div class="seqf q"><div class="qbox">?</div><span>6</span></div></div>
+        <div class="figs seqopts">${it.opts.map((f, k) => `<div class="fig ${pick1(k)}" data-fig="${k}">${figSVG(f, 78)}<b>${ABC[k]}</b></div>`).join('')}</div>`;
+    }
     if (kind === 'ind') return `<div class="statement" style="text-align:center;min-height:0">Four of these figures follow the same rule. <b>Which figure does not?</b></div>
         <div class="figs">${it.figs.map((f, k) => {
           let cls = a === k ? 'sel' : '';
@@ -1250,15 +1560,16 @@ function runTest(cfg) {
           return `<div class="fig ${cls}" data-fig="${k}">${figSVG(f)}<b>${ABC[k]}</b></div>`; }).join('')}</div>`;
     // Layout modelled on the real UBS Culture Match: story + picture on the left, response cards on the right
     const am = a ? a.most : null, al = a ? a.least : null;
-    const prompt = am == null ? '<span class="kfp up">↑</span> Select the <b class="g">most effective</b> response:'
-      : al == null ? '<span class="kfp down">↓</span> Now select the <b class="r">least effective</b> response:' : '';
+    const L = cfg.sjtL || { most: 'most effective', least: 'least effective', Most: 'Most Effective', Least: 'Least Effective' };
+    const prompt = am == null ? `<span class="kfp up">↑</span> Select the <b class="g">${L.most}</b> response:`
+      : al == null ? `<span class="kfp down">↓</span> Now select the <b class="r">${L.least}</b> response:` : '';
     const card = (o, k) => {
       let cls = k === am ? 'most' : k === al ? 'least' : '';
-      let lab = k === am ? '(Most Effective)' : k === al ? '(Least Effective)' : '';
+      let lab = k === am ? `(${L.Most})` : k === al ? `(${L.Least})` : '';
       let extra = '';
       if (lockedNow) {
-        if (k === it.most) extra = `<div class="kfkey g">✓ Most effective answer</div>`;
-        if (k === it.least) extra = `<div class="kfkey r">✓ Least effective answer</div>`;
+        if (k === it.most) extra = `<div class="kfkey g">✓ ${L.Most} answer</div>`;
+        if (k === it.least) extra = `<div class="kfkey r">✓ ${L.Least} answer</div>`;
         if ((k === am && am !== it.most) || (k === al && al !== it.least)) cls += ' wrong';
       }
       const icon = k === am ? '<span class="kfdot up">↑</span>' : k === al ? '<span class="kfdot down">↓</span>' : '<span class="kfdot"></span>';
@@ -1272,7 +1583,7 @@ function runTest(cfg) {
         <div class="scenario">${esc(it.scenario)}</div>
       </div>
       <div class="kf-right">
-        <p class="kfq">Based on the scenario, select which statements would be most effective and least effective.</p>
+        <p class="kfq">Based on the scenario, select which response would be ${L.most} and which would be ${L.least}.</p>
         ${am != null && !lockedNow ? '<a href="#" class="kfreset" data-reset="1">Reset selections</a>' : ''}
         <p class="small" style="margin:4px 0 10px">${prompt}</p>
         ${it.opts.map(card).join('')}
@@ -1283,8 +1594,10 @@ function runTest(cfg) {
     let h;
     if (kind === 'num') h = `<b>Keywords:</b> ${chips(it.kw)} → open the <b>${SHEET_LABEL(it.sheet)}</b> tab${st.sheet !== it.sheet ? ` <button class="btn tiny" data-open="${it.sheet}">Open ${SHEET_LABEL(it.sheet)}</button>` : ''}. The data you need is highlighted.<br><b>Method:</b> ${esc(it.hint)}<br><span class="muted">Always check first: does the sheet cover this exact year, measure and category?</span>`;
     else if (kind === 'verb') h = `<b>Keywords:</b> ${chips(it.kw)}. The matching part of the passage is highlighted.<br><b>Ask:</b> ${VHINT[it.sk]}<br><span class="muted">Same meaning → True · opposite or an exception → False · not covered or only claimed → Cannot say.</span>`;
+    else if (kind === 'nummc') h = `<b>Keywords:</b> ${chips(it.kw)}. The data you need is highlighted.<br><b>Method:</b> ${esc(it.hint)}<br><span class="muted">Estimate first. The wrong options usually come from a common slip (wrong base, wrong units).</span>`;
+    else if (kind === 'seq') h = `<b>${(SKILLS.seq[it.sk] || {}).l}:</b> ${(SKILLS.seq[it.sk] || {}).a} Predict frame 6 before looking at the options.`;
     else if (kind === 'ind') { const m = RULE_META[it.rule.id]; h = `<b>Check ${CAT_LABEL[m.cat]}:</b> ${m.hint}`; }
-    else { const b = BEHAV[it.sk]; h = `This scenario tests <b>${b.l}</b> (UBS: ${b.tag}). <b>Most effective:</b> the option that most clearly shows it. <b>Least effective:</b> the one that most clearly breaks it.`; }
+    else { const b = BEHAV[it.sk]; h = `This scenario tests <b>${b.l}</b> (${b.tag}). <b>Best:</b> the option that most clearly shows it. <b>Worst:</b> the one that most clearly breaks it.`; }
     return `<div class="hintbox">💡 ${h}</div>`;
   }
   function feedbackHTML(it, a) {
@@ -1292,8 +1605,10 @@ function runTest(cfg) {
     let exp;
     if (kind === 'num') exp = `<b>${ANS_NAME[it.ans]}.</b> ${esc(it.exp)} <span class="muted">(Sheet: ${SHEET_LABEL(it.sheet)})</span>`;
     else if (kind === 'verb') exp = `<b>${ANS_NAME[it.ans]}.</b> ${esc(it.exp)}`;
+    else if (kind === 'nummc') exp = `<b>${ABC[it.ans]}: ${esc(it.opts[it.ans])}.</b> ${esc(it.exp)}`;
+    else if (kind === 'seq') exp = `<b>Figure ${ABC[it.ans]}.</b> ${esc(it.rule)}`;
     else if (kind === 'ind') exp = `<b>Figure ${ABC[it.odd]}.</b> Rule: ${esc(it.rule.d)}`;
-    else exp = `The correct most and least effective responses are labelled above. ${esc(it.why)}`;
+    else exp = `The correct answers are labelled above. ${esc(it.why)}`;
     const head = good ? '✅ Correct. ' : (kind === 'sjt' && p === 1 ? '🟡 Half right. ' : '❌ Not quite. ');
     return `<div class="feedback ${good ? 'ok' : p ? 'half' : 'bad'}">${head}${exp}</div>`;
   }
@@ -1315,7 +1630,7 @@ function runTest(cfg) {
     const it = cfg.items[st.i], a = st.ans[st.i], lockedNow = practice && st.locked[st.i];
     const s = step();
     const showKw = st.hint[st.i] || !!(s && s.kw), showHl = st.hint[st.i] || !!(s && s.hl);
-    const choices = choicesFor(kind);
+    const choices = choicesFor(kind, it);
     const btns = choices.map(ch => {
       let cls = a === ch.v ? 'sel' : '';
       if (lockedNow) cls = ch.v === correctOf(kind, it) ? 'right' : (a === ch.v ? 'wrong' : '');
@@ -1326,7 +1641,7 @@ function runTest(cfg) {
     app.innerHTML = `${tour ? tourHTML(s) : ''}
       <div class="tbar">
         <span class="title">${esc(cfg.title)}</span>
-        ${kind === 'num' ? `<span class="calc">🧮 <input id="calc" placeholder="e.g. (87-77)/77*100" autocomplete="off"><output id="calcout"></output></span>` : ''}
+        ${kind === 'num' || kind === 'nummc' ? `<span class="calc">🧮 <input id="calc" placeholder="e.g. (87-77)/77*100" autocomplete="off"><output id="calcout"></output></span>` : ''}
         <span class="tspacer"></span>
         ${pace ? `<span class="pace" id="pacepill" title="Pace coach: target ${T}s per question"></span>` : ''}
         <span class="timer" id="timer" title="${limit ? 'Time left' : 'Time elapsed'}">--:--</span>
@@ -1335,7 +1650,7 @@ function runTest(cfg) {
       <div class="stage">
         ${bodyHTML(it, a, lockedNow, showKw, showHl)}
         ${st.hint[st.i] ? hintHTML(it) : ''}
-        ${btns ? `<div class="choices">${btns}</div>` : ''}
+        ${btns ? `<div class="choices ${kind === 'nummc' ? 'mc' : ''}">${btns}</div>` : ''}
         ${lockedNow ? feedbackHTML(it, a) : ''}
         <div class="navrow">
           ${oneWay ? '' : `<button class="btn" id="prev" ${st.i === 0 ? 'disabled' : ''}>← Back</button>`}
@@ -1395,7 +1710,7 @@ function runTest(cfg) {
 
   document.onkeydown = e => {
     if (e.target && (e.target.id === 'calc' || e.target.tagName === 'INPUT')) return;
-    const ch = choicesFor(kind).find(c => c.key === e.key);
+    const ch = choicesFor(kind, cfg.items[st.i]).find(c => c.key === e.key);
     if (ch) { choose(ch.v); return; }
     if (e.key === 'ArrowRight') go(st.i + 1);
     if (e.key === 'ArrowLeft' && !oneWay) go(st.i - 1);
@@ -1424,7 +1739,7 @@ function buildAttempt(run) {
     if (k === 'sjt') { r.mo = !!(a && a.most === it.most); r.lo = !!(a && a.least === it.least); }
     return r;
   });
-  return { key: cfg.key, mode: cfg.mock ? 'mock' : cfg.mode, date: new Date().toISOString(), secs: Math.round(secs), right: s.right, total: s.total, n: s.n, attempted: s.attempted, items };
+  return { co: CO.id, key: cfg.key, mode: cfg.mock ? 'mock' : cfg.mode, date: new Date().toISOString(), secs: Math.round(secs), right: s.right, total: s.total, n: s.n, attempted: s.attempted, items };
 }
 function skillRows(key, items) {
   const g = {};
@@ -1468,6 +1783,16 @@ function reviewItemHTML(kind, it, a, i, t) {
       <div class="small">Your answer: <b>${a ? ANS_NAME[a] : '—'}</b> · Correct: <b>${ANS_NAME[it.ans]}</b></div>
       <div class="small muted">${esc(it.exp)}</div></div>`;
   }
+  if (kind === 'nummc') {
+    const skl = (SKILLS.nummc[it.sk] || {}).l;
+    return `<div class="rev"><div class="row">${tag}<b>Q${i + 1}</b><span class="muted small">${SHEET_LABEL(it.sheet)} · ${skl}</span><span style="flex:1"></span>${tm}</div>
+      <div style="margin:6px 0">${esc(it.text)}</div>
+      <div class="small">Your answer: <b>${a === null ? '—' : ABC[a] + ': ' + esc(it.opts[a])}</b> · Correct: <b>${ABC[it.ans]}: ${esc(it.opts[it.ans])}</b></div>
+      <div class="small muted">${esc(it.exp)}</div></div>`;
+  }
+  if (kind === 'seq') return `<div class="rev"><div class="row">${tag}<b>Q${i + 1}</b><span class="small">Your answer: <b>${a === null ? '—' : 'Figure ' + ABC[a]}</b> · Correct: <b>Figure ${ABC[it.ans]}</b></span><span style="flex:1"></span>${tm}</div>
+      <div class="seqrow small">${it.frames.map(f => `<div class="seqf">${figSVG(f, 52)}</div><span class="seqarr">›</span>`).join('')}<div class="seqf"><div class="fig right" style="padding:2px">${figSVG(it.opts[it.ans], 52)}</div></div></div>
+      <div class="small muted">${esc(it.rule)}</div></div>`;
   if (kind === 'ind') return `<div class="rev"><div class="row">${tag}<b>Q${i + 1}</b><span class="small">Your answer: <b>${a === null ? '—' : 'Figure ' + ABC[a]}</b> · Correct: <b>Figure ${ABC[it.odd]}</b></span><span style="flex:1"></span>${tm}</div>
       <div class="figs" style="justify-content:flex-start">${it.figs.map((f, k) => `<div class="fig ${k === it.odd ? 'right' : (a === k ? 'wrong' : '')}">${figSVG(f, 72)}<b>${ABC[k]}</b></div>`).join('')}</div>
       <div class="small muted">Rule (${CAT_LABEL[RULE_META[it.rule.id].cat]}): ${esc(it.rule.d)}</div></div>`;
@@ -1529,7 +1854,7 @@ function tipFor(run, s, ps, rows) {
   }
   const nH = hints.filter(Boolean).length;
   if (nH > s.n / 2) tips.push(`You used hints on ${nH} of ${s.n} questions. That's great while learning, but try your next attempt with hints only as a last resort.`);
-  if (kind === 'sjt') tips.push(`Real Culture Match scoring isn't published. These answers are keyed to UBS's stated behaviours, so use them to learn the reasoning, not as an exact score.`);
+  if (kind === 'sjt') tips.push(`${CO.name} doesn't publish how its situational judgement test is scored. These answers are keyed to ${CO.name}'s stated values, so use them to learn the reasoning, not as an exact score.`);
   return tips.length ? `<div class="notice"><b>Coaching notes</b><ul style="margin:6px 0 0;padding-left:18px">${tips.map(t => `<li>${t}</li>`).join('')}</ul></div>` : '';
 }
 function showResults(runs, label, again) {
@@ -1554,8 +1879,8 @@ function showResults(runs, label, again) {
 
 /* ================= test definitions, walkthroughs & launchers ================= */
 function makeSJTItem(q, sk) {
-  const order = shuffle([0, 1, 2]); // order[k] = original index shown at position k
-  return { scenario: q.s, opts: order.map(i => q.o[i]), most: order.indexOf(0), least: order.indexOf(2), why: q.why, sk: sk || q.b, icon: q.i };
+  const order = shuffle(range(0, q.o.length - 1)); // order[k] = original index shown at position k; o[0] = best, o[last] = worst
+  return { scenario: q.s, opts: order.map(i => q.o[i]), most: order.indexOf(0), least: order.indexOf(q.o.length - 1), why: q.why, sk: sk || q.b, icon: q.i };
 }
 // 'story' = the realistic format (one storyline, fixed order); 'mixed' = standalone scenarios, shuffled
 const genSJTSet = set => set === 'mixed' ? shuffle(range(0, SJT.length - 1)).map(makeSJT) : SJT_STORY.map(q => makeSJTItem(q));
@@ -1596,6 +1921,44 @@ const TESTS = {
         <label class="check"><input type="radio" name="sjtset" value="story" ${cfg.set === 'story' ? 'checked' : ''}> <span><b>Storyline</b>: 18 connected scenarios, like the real test (recommended)</span></label>
         <label class="check"><input type="radio" name="sjtset" value="mixed" ${cfg.set === 'mixed' ? 'checked' : ''}> <span><b>Mixed</b>: 18 standalone scenarios, shuffled (extra practice)</span></label></div>`,
       `These are original practice scenarios on the same themes as the real test. UBS doesn't publish its scoring, so answers are keyed to UBS's published behaviours.`] },
+};
+/* Bank of America tests (formats from prep guides and BofA job pages; see the Guide) */
+const BOFA_L = { most: 'best', least: 'worst', Most: 'Best', Least: 'Worst' };
+Object.assign(TESTS, {
+  bnum: {
+    make: mode => { const { company, items } = genNumMC(20); return { key: 'bnum', kind: 'nummc', title: 'Numerical Reasoning', mode, seconds: 20 * 60, company, items, blurb: '20 questions in 20 minutes' }; },
+    intro: (cfg, mode) => [
+      `<b>20 questions</b>${mode === 'practice' ? ', untimed, with instant feedback' : ' in <b>20 minutes</b> (≈1 minute each)'}. Reported format for Bank of America (Kenexa/Glider).`,
+      `Each question shows <b>one table or chart</b> and has <b>5 answer options</b>, one of them correct.`,
+      `A calculator box is in the top bar. Estimate first. The wrong options are built from common mistakes.`] },
+  bseq: {
+    make: mode => ({ key: 'bseq', kind: 'seq', title: 'Logical Reasoning', mode, seconds: 12 * 60, items: Array.from({ length: 24 }, genSeq), blurb: '24 questions in 12 minutes' }),
+    intro: (cfg, mode) => [
+      `<b>24 sequences</b>${mode === 'practice' ? ', untimed, with instant feedback' : ' in <b>12 minutes</b> (≈30s each)'}. Reported format: "around 24 questions in around 12 minutes", which may vary by role.`,
+      `You see <b>five diagrams</b>. Pick the one that comes <b>next</b> from five options (A–E).`,
+      `Rules involve movement around the grid, alternating colours, increasing counts, and two shapes moving at once.`] },
+  bverb: {
+    make: mode => ({ key: 'bverb', kind: 'verb', title: 'Verbal Reasoning', mode, seconds: 8 * 60, items: genVerbal(4), blurb: '16 statements in 8 minutes' }),
+    intro: (cfg, mode) => [
+      `<b>${cfg.items.length} statements</b> on 4 short passages${mode === 'practice' ? ', untimed, with instant feedback' : ' in <b>8 minutes</b>'}.`,
+      `Answer <b>True</b>, <b>False</b> or <b>Cannot say</b> using only the passage.`,
+      `Prep guides list a verbal test for some Bank of America roles but don't describe its exact format, so this uses the most common style.`] },
+  bsjt: {
+    make: mode => ({ key: 'bsjt', kind: 'sjt', title: 'Situational Judgement', mode, seconds: null, oneWay: true, sjtL: BOFA_L, items: shuffle(BSJT).map(q => makeSJTItem(q)), blurb: '15 scenarios, untimed' }),
+    intro: (cfg, mode) => [
+      `<b>15 workplace scenarios</b>, each with <b>four responses</b>. Pick the <b>best</b> and then the <b>worst</b>.${mode === 'practice' ? ' Feedback after each one.' : ' <b>Next</b> submits, with no going back (as reported).'}`,
+      `Reported format: about 20–30 minutes, no strict per-question time limit, judged against Bank of America's values.`,
+      `These are original practice scenarios keyed to Bank of America's four values. The real scoring isn't published.`] },
+});
+const CARD = {
+  num: { pill: 'seen', desc: '18 statements · 6 minutes · True / False / Cannot say · 6 data sheets (tables, stacked bars, line, donut, forecast)' },
+  ind: { pill: 'seen', desc: '12 tasks · 6 minutes · spot the figure that breaks the rule' },
+  verb: { pill: 'rep', desc: '16 statements on 4 passages · 8 minutes · True / False / Cannot say' },
+  sjt: { pill: 'seen', desc: '18 scenarios in one storyline · untimed · click the most, then the least effective response' },
+  bnum: { pill: 'guide', desc: '20 questions · 20 minutes · one chart or table per question · 5 options' },
+  bseq: { pill: 'guide', desc: '24 questions · 12 minutes · which diagram comes next in the sequence?' },
+  bverb: { pill: 'guide', desc: '16 statements on 4 passages · 8 minutes · True / False / Cannot say' },
+  bsjt: { pill: 'guide', desc: '15 scenarios · 4 responses each · pick the best and the worst · untimed' },
 };
 const TOURS = {
   num: () => {
@@ -1655,11 +2018,144 @@ const TOURS = {
     ] };
   },
 };
+Object.assign(TOURS, {
+  bnum: () => {
+    const { company, items } = genNumMC(30), it = items.find(x => x.sk === 'pct') || items[0];
+    return { cfg: { key: 'bnum', kind: 'nummc', title: 'Numerical Reasoning', company, items: [it], seconds: null }, steps: [
+      { sel: '.tbar', t: 'What the test looks like', x: 'A practice question with no scoring. The reported format has about <b>20 questions in 20 minutes</b>, each with its own chart or table and <b>5 options</b>.' },
+      { sel: '.statement', kw: true, t: 'Step 1: read the question first', x: 'Before looking at the data, find exactly what\'s being asked. The keywords are highlighted: <b>which item</b>, <b>which year(s)</b>, and the <b>operation</b> (percentage, combined, how many times…).' },
+      { sel: '.sheet', kw: true, hl: true, t: 'Step 2: pull out only the numbers you need', x: 'The cells you need are highlighted. Ignore everything else on the chart. Check the units too (thousands, € million).' },
+      { sel: '.choices', kw: true, hl: true, t: 'Step 3: estimate, then choose', x: `Work it out roughly first, then pick the closest option. The correct answer here is <b>${ABC[it.ans]}: ${esc(it.opts[it.ans])}</b>, because ${esc(it.exp)} Click it (or press <kbd>${it.ans + 1}</kbd>).`, wait: st => isAnswered(st.ans[0]) },
+      { sel: '#hintbtn', t: 'Hints', x: '<b>💡 Hint</b> highlights the data you need and gives the formula. Use it while learning.' },
+      { sel: '#pacepill', t: 'Pace: about 1 minute per question', x: '20 questions in 20 minutes. If you\'re past 90 seconds, pick your best estimate and move on. The Pace coach pings at 60s.' },
+    ] };
+  },
+  bseq: () => {
+    let it; do { it = genSeq(); } while (it.sk !== 'alt');
+    return { cfg: { key: 'bseq', kind: 'seq', title: 'Logical Reasoning', items: [it], seconds: null }, steps: [
+      { sel: '.seqrow', t: 'The task', x: 'Five diagrams form a sequence. Work out the rule(s) and pick what comes <b>sixth</b>.' },
+      { sel: '.seqrow', t: 'Step 1: track one shape at a time', x: 'Follow the moving shape across frames 1→5. How many cells does it move each step, and which way? Then check the centre shape. Does it change colour?' },
+      { sel: '.seqrow', t: 'Step 2: the rule here', x: `${esc(it.rule)} Predict frame 6 <i>before</i> looking at the options.` },
+      { sel: '.seqopts', t: 'Step 3: eliminate and answer', x: `Each wrong option breaks one rule (wrong position, direction or colour). The answer is <b>${ABC[it.ans]}</b>. Click it (or press <kbd>${it.ans + 1}</kbd>).`, wait: st => isAnswered(st.ans[0]) },
+      { sel: '#hintbtn', t: 'Hints', x: '<b>💡 Hint</b> tells you what kind of rule to look for.' },
+      { sel: '#pacepill', t: 'Pace: about 30 seconds each', x: 'About 24 questions in about 12 minutes. If you\'re stuck at 45 seconds, eliminate what you can, guess, and move on.' },
+    ] };
+  },
+  bsjt: () => {
+    const it = makeSJTItem(BSJT_PRACTICE);
+    const short = s => '"' + s.split(/[,.]/)[0] + '…"';
+    return { cfg: { key: 'bsjt', kind: 'sjt', title: 'Situational Judgement', items: [it], seconds: null, sjtL: BOFA_L }, steps: [
+      { sel: '.kf-left', t: 'Read the scenario', x: 'Each scenario has <b>four responses</b>. Start by asking which Bank of America value it tests. Unexpected access to a client system is about <b>Act responsibly</b>.' },
+      { sel: '.kf-right', t: 'Pick the best, then the worst', x: `Best: the response that protects clients and follows the rules: ${short(it.opts[it.most])}. Worst: the clearest breach: ${short(it.opts[it.least])}. The two in the middle are less effective but not harmful.` },
+      { sel: '.kf-right', t: 'Make both picks', x: 'Click the best response, then the worst.', wait: st => isAnswered(st.ans[0]) },
+      { sel: '#hintbtn', t: 'Hints', x: '<b>💡 Hint</b> names the value each scenario is testing.' },
+      { sel: '.navrow', t: 'No going back', x: 'Reportedly, once you press Next you can\'t return. Timed mode here works the same way.' },
+    ] };
+  },
+});
 function runTour(key, then) {
   setNav('home');
-  const t = TOURS[key]();
+  const t = (TOURS[key] || TOURS[KIND[key]])();
   runTest({ ...t.cfg, title: t.cfg.title + ' · worked example', mode: 'practice', tour: { key, steps: t.steps, onExit: then }, onDone: then });
 }
+/* ================= companies ================= */
+const COMPANIES = {
+  ubs: {
+    id: 'ubs', name: 'UBS', color: '#c8102e', soft: '#f9e3e6', logo: '<span class="logo logo-ubs">UBS</span>',
+    tagline: 'Aon reasoning tests · Korn Ferry Culture Match · HireVue video interview',
+    evidence: { t: 'Formats seen in real 2024–25 recordings', c: 'red' },
+    stages: ['Application', 'Inductive + Numerical (Aon)', 'Culture Match (Korn Ferry)', 'HireVue interview', 'Final interview'],
+    tests: ['ind', 'num', 'verb', 'sjt'], mockCore: ['ind', 'num'],
+    mockLabel: 'UBS-style mock', mockDesc: '<b>UBS-style</b>: Inductive → Numerical (≈15 min), the order seen on the real portal.',
+    firm: 'ubs',
+    hubIntro: 'Built around what the real UBS portal (run by Aon) and the Culture Match (Korn Ferry) showed in 2024 recordings, plus a 2025 candidate\'s HireVue account.',
+    guideRows: [
+      ['<b>Inductive Reasoning (clx)</b>', 'Listed first on the task list and already completed in the video. Content not shown. Aon\'s version: spot the figure that breaks a rule.', 'Seen (content inferred)'],
+      ['<b>Numerical Reasoning</b>', '<b>18 statements, 6 minutes</b>. True / False / Cannot say. 6 data-sheet tabs for one fictional company. You find the right sheet yourself, can go back and change answers, and the test auto-ends at 6:00.', 'Seen directly'],
+      ['Verbal reasoning', 'Aon "scales verbal": passages with True / False / Cannot say statements.', 'Reported for some roles'],
+      ['<b>Culture Match (SJT)</b>', 'Korn Ferry. 1 practice question, then <b>18 scenarios in one continuing story</b>. Click the most effective response, then the least. Untimed (~20 min). Complete within 5 days of the invite.', 'Seen directly (2024 recording)'],
+      ['<b>Video interview (HireVue)</b>', 'After passing the tests. <b>7 questions</b>, <b>2 min to prepare + 2 min to record</b> each, <b>one take only</b>.', 'Candidate account (2025)'],
+    ],
+    rules: '<b>Rules reported for apprenticeships:</b> complete within <b>7 days</b> of the invite (5 days for a graduate role in the recording), <b>one attempt</b>, no retakes. Tests vary by business area, so check your invitation email.',
+    vi: {
+      prep: 120, ans: 120, format: 'Reported 2025 format: <b>7 questions</b>, <b>2 minutes to prepare</b> and <b>2 minutes to record</b> each, <b>one take only</b>.',
+      sets: {
+        main: { l: 'UBS-style apprentice mix (recommended)', d: 'The big three + the 2025 UBS competency questions + "anything to add". 7 questions, as in the real one.', ids: ['tmay', 'whyrole', 'whyubs', 'qualities', 'project', 'adapt', 'final'] },
+        ubs2025: { l: 'UBS 2025 as reported (Global Banking)', d: 'The exact 7 questions one candidate reported, including 2 technical Global Banking questions.', ids: ['whyubs', 'qualities', 'project', 'adapt', 'merge', 'valuation', 'final'] },
+        big3: { l: 'The big three', d: 'Tell me about yourself · Why this role · Why UBS.', ids: ['tmay', 'whyrole', 'whyubs'] },
+        star: { l: '5 random "Tell me about a time…"', d: 'Competency questions drawn at random from the bank.', random: 5 },
+      },
+      guideRows: [
+        ['When', 'After passing the online tests (inductive, numerical, Culture Match)', 'Candidate video, 2025'],
+        ['Format', 'Pre-recorded (one-way), on <b>HireVue</b>. <b>7 questions</b>. <b>2 min to prepare</b>, <b>2 min to record</b>, <b>one take</b>', 'Candidate video, 2025 (Global Banking)'],
+        ['Other reports', '4–7 questions. Some apprentice applicants report ~1 min prep / 2 min answer', 'GraduatesFirst, level6.uk, Glassdoor'],
+        ['Question types', 'Motivation (Why UBS / why this area), competency ("Tell us about a time…"), "anything to add", plus technical questions for some divisions', 'All sources'],
+      ],
+      whyBox: '<ol><li><b>A specific fact</b>: its focus as a global wealth manager, Swiss heritage and global reach, its programme structure (check the latest on ubs.com)</li><li><b>Culture</b>: take ownership · work as one UBS · improve every day</li><li><b>Personal link</b>: an event, a person you spoke to, something you read</li></ol>',
+      says: [
+        ['Prepare answers in advance and practise them a few times on your own, because there\'s only one take.', 'UBS candidate, YouTube 2025'],
+        ['"Why UBS" and "qualities for the role" can be answered from the job description and the company website. Do that research.', 'UBS candidate, YouTube 2025'],
+        ['Prepare "why UBS", "why this business area" and 3–4 STAR stories.', 'GraduatesFirst'],
+        ['Banking HireVues are mostly behavioural: why the firm, a time something went wrong, a leadership example.', 'candidate reports compiled by career sites, WallStreetOasis'],
+      ],
+    },
+  },
+  bofa: {
+    id: 'bofa', name: 'Bank of America', color: '#012169', soft: '#e3e8f4', logo: '<span class="logo logo-bofa">Bank of America</span>',
+    tagline: 'Numerical · Logical · Verbal · Situational judgement · HireVue video interview',
+    evidence: { t: 'Formats from prep guides & BofA job pages', c: 'amber' },
+    stages: ['Application (CV + competency questions)', 'Online tests (vary by role)', 'HireVue video interview', 'Assessment centre (2 interviews)'],
+    tests: ['bnum', 'bseq', 'bverb', 'bsjt'], mockCore: ['bnum', 'bseq', 'bsjt'],
+    mockLabel: 'BofA-style mock', mockDesc: '<b>BofA-style</b>: Numerical → Logical → Situational judgement (≈50 min).',
+    firm: 'bofa',
+    hubIntro: 'No recordings of the real Bank of America tests turned up (YouTube results were generic prep videos), so these formats come from prep guides (GraduatesFirst, Level6) and Bank of America\'s own job pages. Tests vary by role, so check your invitation.',
+    guideRows: [
+      ['Application', 'Online application with CV upload and competency questions.', 'Level6'],
+      ['<b>Numerical reasoning</b>', 'About <b>20 questions in 20 minutes</b>. Charts, tables and percentages. <b>5 options</b>, one correct.', 'GraduatesFirst'],
+      ['<b>Logical reasoning</b>', 'Sequences of <b>five diagrams</b>, 5 options (A–E). "Around <b>24 questions</b> in around <b>12 minutes</b>", which may vary by role.', 'GraduatesFirst'],
+      ['Verbal reasoning', 'Listed for some roles, but the format isn\'t described.', 'GraduatesFirst'],
+      ['<b>Situational judgement</b>', 'Scenarios with <b>four options</b>. Pick the <b>best and worst</b>. 20–30 min, no strict per-question limit, reportedly no going back.', 'GraduatesFirst, CareerTestPrep'],
+      ['Provider', '<b>Kenexa</b> or <b>Glider</b>, depending on the role (SHL in some reports).', 'GraduatesFirst, CareerTestPrep'],
+      ['<b>Video interview</b>', '<b>HireVue</b>, on demand. About <b>30s to prepare</b> and <b>up to 3 min</b> to answer, with practice questions first. Some reports say 5–8 questions and 2 optional retakes.', 'Level6, Assessment-Training'],
+      ['Assessment centre', 'Two interviews: one competency-based, one technical or role-based.', 'Level6'],
+    ],
+    rules: '<b>Good to know:</b> UK apprenticeships recruit on a <b>rolling basis</b>, and assessments often start before the deadline, so apply early (Bank of America job pages). Prep sites say you can retake an assessment after <b>six months</b>. Tests vary by role, so check your invitation.',
+    vi: {
+      prep: 30, ans: 180, format: 'Reported format: <b>HireVue</b>, about <b>30 seconds to prepare</b> and <b>up to 3 minutes</b> to answer each question, with practice questions first. Some reports mention 5–8 questions and 2 optional retakes.',
+      sets: {
+        main: { l: 'BofA-style mix (recommended)', d: 'Self-intro, why Bank of America, and the behavioural themes candidates report.', ids: ['tmay', 'whybofa', 'teamtime', 'failure', 'trainnew', 'goals5'] },
+        values: { l: 'Values-based questions', d: 'Built from Bank of America\'s values: integrity, customer service, inclusion and teamwork.', ids: ['values', 'customer', 'angry', 'diverse', 'trainnew'] },
+        big3: { l: 'The big three', d: 'Tell me about yourself · Why this role · Why Bank of America.', ids: ['tmay', 'whyrole', 'whybofa'] },
+        star: { l: '5 random "Tell me about a time…"', d: 'Competency questions drawn at random from the bank.', random: 5 },
+      },
+      guideRows: [
+        ['When', 'After the online application and tests, before the assessment centre', 'Level6, BofA job pages'],
+        ['Format', 'On-demand <b>HireVue</b>. ~<b>30s prep</b>, up to <b>3 min</b> answer, practice questions first', 'Level6'],
+        ['Other reports', '5–8 questions, 30s prep / 2 min answer, 2 optional retakes. Some tech apprentice reports also include coding tasks', 'Assessment-Training, Glassdoor, FastPrep'],
+        ['Question types', 'Mainly behavioural and open-ended: self-introduction, 5-year goals, situation questions, a project walkthrough, failure, teamwork', 'Glassdoor, FastPrep, prep guides'],
+      ],
+      whyBox: '<ol><li><b>A specific fact</b>: its "Responsible Growth" strategy, its scale in the UK and EMEA, or the specific programme (check careers.bankofamerica.com)</li><li><b>Values</b>: deliver together · act responsibly · realize the power of our people · trust the team</li><li><b>Personal link</b>: an event, a person, an insight programme, something you read</li></ol>',
+      says: [
+        ['Translate the values into competencies (customer service, integrity, diversity, teamwork) and you\'ll know what the behavioural questions are about. Prepare a STAR story for each.', 'ex-hiring manager, Voomer (YouTube)'],
+        ['For motivational questions, link what you genuinely enjoy to what Bank of America values.', 'ex-hiring manager, Voomer (YouTube)'],
+        ['Apprentice candidates report recorded personal questions like 5-year goals and situation questions, and being asked to walk through a project.', 'Glassdoor (apprentice reports)'],
+        ['A good technical set-up (light, sound, framing) shows you value the opportunity, and helps if an AI reviews it.', 'Voomer (YouTube)'],
+      ],
+    },
+  },
+};
+let CO = COMPANIES.ubs;
+function setCompany(id) {
+  CO = COMPANIES[id] || COMPANIES.ubs;
+  settings.company = CO.id; saveSettings();
+  const r = document.documentElement.style;
+  r.setProperty('--accent', CO.color); r.setProperty('--accent-soft', CO.soft);
+  const chip = $('#cochip'); if (chip) { chip.textContent = CO.name; chip.style.display = ''; }
+}
+const forCo = a => (a.co || 'ubs') === CO.id;
+const PILLS = { seen: '<span class="pill red">Seen in the real test</span>', rep: '<span class="pill amber">Reported for some roles</span>', guide: '<span class="pill amber">Format from prep guides</span>' };
+
+/* ================= start screens & mocks ================= */
 function paceToggleHTML(T) {
   return `<div class="opts">
     <label class="check"><input type="checkbox" id="optPace" ${settings.pace ? 'checked' : ''}> <span><b>Pace coach</b>: a per-question timer that pings when you pass ${T ? `<b>${T}s</b>` : 'the target time'} on a question</span></label>
@@ -1674,9 +2170,10 @@ function bindPaceToggles() {
 function intro(title, bullets, onStart, opts = {}) {
   stopTimer(); setNav('home');
   app.innerHTML = `<div class="card introcard">
+    <div class="small muted" style="margin-bottom:4px">${CO.logo}</div>
     <h1>${esc(title)}</h1><ul>${bullets.map(b => `<li>${b}</li>`).join('')}</ul>
     ${opts.key ? `<h2>Before you start</h2>${adviceHTML(opts.key)}` : ''}
-    ${opts.pace !== false ? paceToggleHTML(opts.key ? TARGET[opts.key] : null) : ''}
+    ${opts.pace !== false ? paceToggleHTML(opts.key ? TARGET[KIND[opts.key]] : null) : ''}
     <div class="row" style="margin-top:16px"><button class="btn" id="back">← Back</button><span style="flex:1"></span>
       ${opts.tour ? '<button class="btn" id="tourbtn">▶ Worked example</button>' : ''}
       <button class="btn primary" id="go">${opts.startLabel || 'Start'}</button></div></div>`;
@@ -1695,15 +2192,14 @@ function startTest(key, mode = 'timed') {
   app.querySelectorAll('input[name="sjtset"]').forEach(r => r.onchange = () => { settings.sjtSet = r.value; saveSettings(); startTest(key, mode); });
 }
 function startMock(full = false) {
-  const keys = full ? ['ind', 'num', 'verb', 'sjt'] : ['ind', 'num'];
+  const keys = full ? CO.tests : CO.mockCore;
   const cfgs = keys.map(k => ({ ...TESTS[k].make('timed'), mock: true, hints: false })), runs = [], N = cfgs.length;
-  const label = full ? 'All four tests' : 'Full UBS-style mock';
+  const label = full ? `All ${CO.name} tests` : CO.mockLabel;
   const stepTo = i => {
     if (i === N) return showResults(runs, label + ': results', () => startMock(full));
     const c = cfgs[i];
     const bullets = i === 0
-      ? [`${full ? 'All four modules back to back' : 'Same order as the real UBS portal'}: ${cfgs.map(x => `<b>${x.title}</b> (${x.blurb})`).join(' → ')}.${full ? ' Allow about 45 minutes.' : ''}`,
-         'Exam conditions: <b>no hints</b> and no feedback until the end. Find somewhere quiet.']
+      ? [`${cfgs.map(x => `<b>${x.title}</b> (${x.blurb})`).join(' → ')}.`, 'Exam conditions: <b>no hints</b> and no feedback until the end. Find somewhere quiet.']
       : [`Section ${i} done. Next: <b>${c.title}</b> (${c.blurb}).`, 'Press Start when ready.'];
     intro(i === 0 ? label : `Section ${i + 1} of ${N}: ${c.title}`, bullets,
       () => runTest({ ...c, pace: settings.pace, title: `${i + 1}/${N} · ${c.title}`, onDone: r => { runs.push(r); stepTo(i + 1); } }),
@@ -1713,76 +2209,80 @@ function startMock(full = false) {
 }
 
 /* ================= VIDEO INTERVIEW (HireVue-style) ================= */
+const coT = s => String(s).split('{CO}').join(CO.name);
 const VI_CATS = {
-  core: { l: 'Always asked', c: 'red' },
-  ubs: { l: 'Reported: UBS HireVue 2025', c: 'red' },
-  ubsgb: { l: 'UBS Global Banking only', c: '' },
-  rep: { l: 'Reported by UBS candidates', c: 'amber' },
-  common: { l: 'Common in banking video interviews', c: '' },
+  core: { l: () => 'Always asked', c: 'red' },
+  co: { l: () => `Reported: ${CO.name} video interview`, c: 'red' },
+  cogb: { l: () => 'UBS Global Banking only', c: '' },
+  rep: { l: () => `Reported by ${CO.name} candidates`, c: 'amber' },
+  vals: { l: () => `Built from ${CO.name}'s values`, c: 'amber' },
+  common: { l: () => 'Common in banking video interviews', c: '' },
 };
-const TPL_STAR = 'S (Situation, 1–2 lines):\n\nT (Task: what YOU had to do):\n\nA (Action: 2–3 things YOU did):\n\nR (Result: outcome, ideally a number):\n\nLearning / link to UBS:\n';
+const TPL_STAR = 'S (Situation, 1–2 lines):\n\nT (Task: what YOU had to do):\n\nA (Action: 2–3 things YOU did):\n\nR (Result: outcome, ideally a number):\n\nLearning / link to {CO}:\n';
 const VI_Q = [
-  { id: 'tmay', cat: 'core', q: 'Tell me about yourself.', tpl: 'PRESENT (who I am now: studies, main interest):\n\nPAST (2 experiences that led me here):\n1.\n2.\n\nFUTURE (why this apprenticeship at UBS is my next step):\n',
+  { id: 'tmay', cat: 'core', q: 'Tell me about yourself.', tpl: 'PRESENT (who I am now: studies, main interest):\n\nPAST (2 experiences that led me here):\n1.\n2.\n\nFUTURE (why this apprenticeship at {CO} is my next step):\n',
     tip: 'Present → Past → Future. Who you are now, 1–2 experiences that led you here, and why this role is the natural next step. 60–90 seconds. It\'s a pitch, not your life story.' },
   { id: 'whyrole', cat: 'core', q: 'Why do you want to do this degree apprenticeship and this role?', tpl: 'REASON 1: The work itself (quote the job description):\n\nREASON 2: My fit (skill + proof point):\n\nREASON 3: The route (degree + real experience, learning from professionals):\n\nClose (one line):\n',
     tip: 'Three reasons: the work itself, why you fit (with a proof point), and why the apprenticeship route. Link each one to the job description. Don\'t lead with "no student debt".' },
-  { id: 'whyubs', cat: 'core', reported: true, q: 'Why have you chosen to apply to UBS in particular? What do you think differentiates UBS?', tpl: 'SPECIFIC FACT about UBS (business, strategy, programme):\n\nWHY IT MATTERS TO ME:\n\nCULTURE / VALUES link (take ownership · work as one UBS · improve every day):\n\nPERSONAL CONNECTION (event, person, article):\n',
-    tip: 'Asked first in the 2025 UBS HireVue. Give one or two specific facts about UBS (check the latest on ubs.com), say why they appeal to you, link to UBS\'s values, and add a personal touch (an event, a conversation, an article).' },
-  { id: 'qualities', cat: 'ubs', q: 'What qualities do you think are important to be successful in [your business area / programme]?', tpl: 'QUALITY 1 + why it matters here:\n\nQUALITY 2 + why:\n\nQUALITY 3 + why:\n\nQuick proof I have one of them:\n',
+  { id: 'whyubs', co: 'ubs', cat: 'core', q: 'Why have you chosen to apply to UBS in particular? What do you think differentiates UBS?', tpl: 'SPECIFIC FACT about UBS (business, strategy, programme):\n\nWHY IT MATTERS TO ME:\n\nCULTURE / VALUES link (take ownership · work as one UBS · improve every day):\n\nPERSONAL CONNECTION (event, person, article):\n',
+    tip: 'Asked first in the 2025 UBS HireVue. Give one or two specific facts about UBS (check the latest on ubs.com), say why they appeal to you, link to UBS\'s values, and add a personal touch.' },
+  { id: 'whybofa', co: 'bofa', cat: 'core', q: 'Why do you want to join Bank of America?', tpl: 'SPECIFIC FACT about Bank of America (Responsible Growth, the programme, the business area):\n\nWHY IT MATTERS TO ME:\n\nVALUES link (deliver together · act responsibly · realize the power of our people · trust the team):\n\nPERSONAL CONNECTION (event, person, insight programme):\n',
+    tip: 'Pick one or two specific things (its Responsible Growth strategy, the programme and business area you applied to) and link them to your own motivation and to one of the four values. Generic answers ("a big global bank") score badly.' },
+  { id: 'qualities', co: 'ubs', cat: 'co', q: 'What qualities do you think are important to be successful in [your business area / programme]?', tpl: 'QUALITY 1 + why it matters here:\n\nQUALITY 2 + why:\n\nQUALITY 3 + why:\n\nQuick proof I have one of them:\n',
     tip: 'Pick 3 qualities from the job description, explain why each matters in that area, and back one up with a 15-second example of you showing it.' },
-  { id: 'project', cat: 'ubs', star: true, q: 'Describe a project or idea that was implemented primarily because of your efforts. What was your role, and what was the result?',
-    tip: 'Tests initiative and ownership. Choose something YOU started or drove (a society event, a process improvement at a part-time job, a school project). Spend most of the time on your actions and finish with a concrete result.' },
-  { id: 'adapt', cat: 'ubs', star: true, q: 'Tell us about a time when you had to adjust quickly to a new situation or new priorities. How did you manage this challenge?',
-    tip: 'Tests adaptability. Show the change, how you re-prioritised (what you dropped or delegated, who you told), and the outcome. Stay positive about the change.' },
-  { id: 'final', cat: 'ubs', q: 'You now have 2 minutes to add any further comments you may have.', tpl: 'Something I haven\'t covered (project / strength):\n\nRestate my motivation for UBS (1 line):\n\nThank you:\n',
-    tip: 'This one really comes up. Prepare it. Add something you haven\'t covered yet (a project, achievement or skill), restate why UBS in one line, and thank them. Don\'t say "no, nothing to add".' },
-  { id: 'merge', cat: 'ubsgb', q: 'Name two companies that you think should consider merging, and why.',
-    tip: 'Global Banking only. Pick a pair you can explain: the strategic rationale, synergies (cost and revenue), and risks (regulation, culture, integration). Descriptive reasoning over numbers.' },
-  { id: 'valuation', cat: 'ubsgb', q: 'What are the different types of valuation methodologies?',
-    tip: 'Global Banking only. Intrinsic: DCF. Relative: trading comparables and precedent transactions. Say when each is useful and its main weakness.' },
-  { id: 'organised', cat: 'rep', star: true, q: 'Tell us about a time you organised something.', tip: 'Show planning, delegation and follow-through. Quantify the result (people, money raised, time saved).' },
-  { id: 'notplan', cat: 'rep', star: true, q: 'Tell us about a time something did not go to plan.', tip: 'Own your part, focus on how you recovered, and end with what you learned and now do differently.' },
-  { id: 'team', cat: 'rep', star: true, q: 'Tell us about a time you worked with others to solve a problem.', tip: 'Say "I", not just "we". Make your specific contribution to the team clear.' },
-  { id: 'mistake', cat: 'rep', star: true, q: 'Tell us about a time you made a mistake. What did you learn?', tip: 'Choose a real but recoverable mistake. Spend 70% of the answer on how you fixed it and what you changed afterwards.' },
-  { id: 'better', cat: 'rep', star: true, q: 'Describe a time you found a better way of doing something.', tip: 'Matches UBS\'s "improve every day". Show the old way, your idea, how you got buy-in, and the measurable improvement.' },
-  { id: 'privbank', cat: 'rep', q: 'Why did you choose private banking / wealth management?', tip: 'Reported for the UBS PWMA apprenticeship. Long-term client relationships, understanding markets, and UBS\'s strength in wealth management.' },
-  { id: 'news', cat: 'common', q: 'Tell us about a recent news story that interested you, and why it matters to UBS or the industry.', tip: 'Pick something from the last 1–2 months (rates, AI in banking, a big deal, regulation). Summarise it in two lines, then spend most of the time on the impact on UBS and its clients.' },
-  { id: 'leader', cat: 'common', star: true, q: 'Tell us about a time you showed leadership.', tip: 'Leadership doesn\'t need a title. Taking charge of a group task or motivating others counts.' },
-  { id: 'conflict', cat: 'common', star: true, q: 'Tell us about a time you disagreed with someone. How did you handle it?', tip: 'Show that you listened, found common ground and stayed professional. Avoid making the other person the villain.' },
-  { id: 'pressure', cat: 'common', star: true, q: 'Describe a time you worked under pressure or to a tight deadline.', tip: 'Show prioritisation, communication and calm. Exams plus a part-time job is a fine example.' },
+  { id: 'project', co: 'ubs', cat: 'co', star: true, q: 'Describe a project or idea that was implemented primarily because of your efforts. What was your role, and what was the result?',
+    tip: 'Tests initiative and ownership. Choose something YOU started or drove. Spend most of the time on your actions and finish with a concrete result.' },
+  { id: 'adapt', co: 'ubs', cat: 'co', star: true, q: 'Tell us about a time when you had to adjust quickly to a new situation or new priorities. How did you manage this challenge?',
+    tip: 'Tests adaptability. Show the change, how you re-prioritised, and the outcome. Stay positive about the change.' },
+  { id: 'final', co: 'ubs', cat: 'co', q: 'You now have 2 minutes to add any further comments you may have.', tpl: 'Something I haven\'t covered (project / strength):\n\nRestate my motivation (1 line):\n\nThank you:\n',
+    tip: 'This one really comes up. Prepare it. Add something you haven\'t covered yet, restate why UBS in one line, and thank them. Don\'t say "no, nothing to add".' },
+  { id: 'merge', co: 'ubs', cat: 'cogb', q: 'Name two companies that you think should consider merging, and why.', tip: 'Global Banking only. Cover the strategic rationale, synergies (cost and revenue), and risks (regulation, culture, integration).' },
+  { id: 'valuation', co: 'ubs', cat: 'cogb', q: 'What are the different types of valuation methodologies?', tip: 'Global Banking only. Intrinsic: DCF. Relative: trading comparables and precedent transactions. Say when each is useful.' },
+  { id: 'organised', co: 'ubs', cat: 'rep', star: true, q: 'Tell us about a time you organised something.', tip: 'Show planning, delegation and follow-through. Quantify the result.' },
+  { id: 'notplan', co: 'ubs', cat: 'rep', star: true, q: 'Tell us about a time something did not go to plan.', tip: 'Own your part, focus on how you recovered, and end with what you learned.' },
+  { id: 'privbank', co: 'ubs', cat: 'rep', q: 'Why did you choose private banking / wealth management?', tip: 'Reported for the UBS PWMA apprenticeship. Long-term client relationships, markets, and UBS\'s strength in wealth management.' },
+  { id: 'better', co: 'ubs', cat: 'rep', star: true, q: 'Describe a time you found a better way of doing something.', tip: 'Matches UBS\'s "improve every day". Show the old way, your idea, buy-in, and the measurable improvement.' },
+  { id: 'goals5', co: 'bofa', cat: 'rep', q: 'What are your goals for the next five years?', tip: 'Reported by apprentice candidates. Finish the degree, build expertise in the business area, take on more responsibility, and grow your career at Bank of America. Be ambitious but realistic.' },
+  { id: 'failure', co: 'bofa', cat: 'rep', star: true, q: 'Tell us about a time you experienced a failure.', tip: 'Choose a real setback, own your part, and spend most of the answer on what you did next and what you learned.' },
+  { id: 'teamtime', co: 'bofa', cat: 'rep', star: true, q: 'Tell us about a time you worked as part of a team.', tip: 'Make your own contribution clear ("I"), show how you supported others (Deliver together), and give the team\'s result.' },
+  { id: 'walkproject', co: 'bofa', cat: 'rep', star: true, q: 'Walk us through a project you have worked on.', tip: 'Reported for apprentices, especially in tech. Cover the goal, your role, the key decisions, one challenge, and the result. Use simple language.' },
+  { id: 'values', co: 'bofa', cat: 'vals', star: true, q: 'Tell us about a time your values were challenged.', tip: 'Act responsibly / integrity. A situation where the easy option wasn\'t the right one. Show what you did and why.' },
+  { id: 'trainnew', co: 'bofa', cat: 'vals', star: true, q: 'Describe a time you had to train or help someone new.', tip: 'Teamwork / Realize the power of our people. Show patience, structure and the outcome for the person you helped.' },
+  { id: 'angry', co: 'bofa', cat: 'vals', star: true, q: 'Tell us about a time you had to deal with an angry or upset customer.', tip: 'Customer focus. Listen, empathise, solve or escalate appropriately, and follow up. Part-time jobs make great examples.' },
+  { id: 'diverse', co: 'bofa', cat: 'vals', star: true, q: 'Tell us about a time you worked with someone from a different background to you.', tip: 'Inclusion. Show curiosity and respect, and how different perspectives improved the result.' },
+  { id: 'team', cat: 'common', star: true, q: 'Tell us about a time you worked with others to solve a problem.', tip: 'Say "I", not just "we". Make your specific contribution clear.' },
+  { id: 'mistake', cat: 'common', star: true, q: 'Tell us about a time you made a mistake. What did you learn?', tip: 'Choose a real but recoverable mistake. Spend 70% of the answer on how you fixed it and what you changed.' },
+  { id: 'news', cat: 'common', q: 'Tell us about a recent news story that interested you, and why it matters to {CO} or the industry.', tip: 'Something from the last 1–2 months. Summarise it in two lines, then focus on the impact on the bank and its clients.' },
+  { id: 'leader', cat: 'common', star: true, q: 'Tell us about a time you showed leadership.', tip: 'Leadership doesn\'t need a title. Taking charge of a group task counts.' },
+  { id: 'conflict', cat: 'common', star: true, q: 'Tell us about a time you disagreed with someone. How did you handle it?', tip: 'Show that you listened, found common ground and stayed professional.' },
+  { id: 'pressure', cat: 'common', star: true, q: 'Describe a time you worked under pressure or to a tight deadline.', tip: 'Show prioritisation, communication and calm.' },
   { id: 'learn', cat: 'common', star: true, q: 'Tell us about a time you had to learn something new quickly.', tip: 'Show your method (resources, asking for help, practice) and how fast you became useful.' },
   { id: 'persuade', cat: 'common', star: true, q: 'Tell us about a time you persuaded someone to see things your way.', tip: 'Use evidence, understand their concerns, and get a win-win outcome.' },
-  { id: 'ethics', cat: 'common', star: true, q: 'Tell us about a time you did the right thing even though it was difficult.', tip: 'Ties to "accountability with integrity". Keep it real and proportionate.' },
+  { id: 'ethics', cat: 'common', star: true, q: 'Tell us about a time you did the right thing even though it was difficult.', tip: 'Integrity questions (UBS: accountability with integrity · BofA: act responsibly). Keep it real and proportionate.' },
   { id: 'customer', cat: 'common', star: true, q: 'Tell us about a time you went above and beyond for a customer or someone you were helping.', tip: 'Part-time retail or hospitality jobs make great examples. Show empathy and follow-through.' },
-  { id: 'strength', cat: 'common', q: 'What are your greatest strengths, and one area you are working to improve?', tpl: 'STRENGTH 1 + proof:\n\nSTRENGTH 2 + proof:\n\nDEVELOPMENT AREA + what I\'m doing about it:\n', tip: 'Back each strength with a quick example. Give a real development area plus the concrete steps you\'re taking.' },
-  { id: 'five', cat: 'common', q: 'Where do you see yourself in five years?', tip: 'Finished the degree, a valued member of the team, growing expertise in the area, and keen to take on more responsibility at UBS.' },
+  { id: 'strength', cat: 'common', q: 'What are your greatest strengths, and one area you are working to improve?', tpl: 'STRENGTH 1 + proof:\n\nSTRENGTH 2 + proof:\n\nDEVELOPMENT AREA + what I\'m doing about it:\n', tip: 'Back each strength with an example. Give a real development area plus the steps you\'re taking.' },
+  { id: 'five', cat: 'common', q: 'Where do you see yourself in five years?', tip: 'Finished the degree, a valued member of the team, growing expertise, and keen for more responsibility at {CO}.' },
 ];
 const VI_BY = Object.fromEntries(VI_Q.map(q => [q.id, q]));
-const VI_SETS = {
-  apprentice: { l: 'UBS-style apprentice mix (recommended)', d: 'The big three + the 2025 UBS competency questions + "anything to add". 7 questions, as in the real one.', ids: ['tmay', 'whyrole', 'whyubs', 'qualities', 'project', 'adapt', 'final'] },
-  ubs2025: { l: 'UBS 2025 as reported (Global Banking)', d: 'The exact 7 questions one candidate reported, including 2 technical Global Banking questions.', ids: ['whyubs', 'qualities', 'project', 'adapt', 'merge', 'valuation', 'final'] },
-  big3: { l: 'The big three', d: 'Tell me about yourself · Why this role · Why UBS. These come up in almost every video interview.', ids: ['tmay', 'whyrole', 'whyubs'] },
-  star: { l: '5 random "Tell me about a time…"', d: 'Competency questions drawn at random from the bank.', random: 5 },
-};
-const VI_CHECKS = ['Answered the actual question asked', 'Used a clear structure (STAR, or the formula for that question)', 'Said "I" and described specific actions', 'Gave a result or outcome (ideally a number)', 'Linked back to UBS or the role', 'Looked at the camera and spoke clearly, without reading', 'Finished within the time'];
+const viQs = () => VI_Q.filter(q => !q.co || q.co === CO.id);
+const viChecks = () => ['Answered the actual question asked', 'Used a clear structure (STAR, or the formula for that question)', 'Said "I" and described specific actions', 'Gave a result or outcome (ideally a number)', `Linked back to ${CO.name} or the role`, 'Looked at the camera and spoke clearly, without reading', 'Finished within the time'];
 const VNKEY = 'oa_vi_notes_v1', VSKEY = 'oa_vi_sessions_v1';
 let memVN = {}, memVS = [];
 const loadVN = () => { try { return JSON.parse(localStorage.getItem(VNKEY)) || {}; } catch { return memVN; } };
 const saveVN = o => { memVN = o; try { localStorage.setItem(VNKEY, JSON.stringify(o)); } catch { } };
 const loadVS = () => { try { return JSON.parse(localStorage.getItem(VSKEY)) || []; } catch { return memVS; } };
-const saveVS = s => { const h = loadVS(); h.unshift(s); memVS = h.slice(0, 50); try { localStorage.setItem(VSKEY, JSON.stringify(memVS)); } catch { } };
-const tplFor = q => q.tpl || (q.star ? TPL_STAR : '');
+const saveVS = s => { const h = loadVS(); h.unshift(s); memVS = h.slice(0, 80); try { localStorage.setItem(VSKEY, JSON.stringify(memVS)); } catch { } };
+const tplFor = q => coT(q.tpl || (q.star ? TPL_STAR : ''));
 const speakSecs = txt => Math.round((txt.trim() ? txt.trim().split(/\s+/).length : 0) / 130 * 60); // ~130 words per minute
+const vestText = secs => secs ? `≈ ${mmss(secs)} if read aloud${secs > 120 ? ' · <span style="color:var(--bad)">long for a short answer, so cut to bullet points</span>' : ''}` : 'Saved automatically in this browser.';
 
 function notepadHTML(q, ro) {
   const notes = loadVN()[q.id] || '';
-  const secs = speakSecs(notes);
   return `<div class="vnote">
     <div class="row"><b>📝 Your notes</b><span style="flex:1"></span>${ro ? '' : `<button class="btn tiny" data-vtpl="${q.id}">Insert template</button>`}</div>
     <textarea data-vnote="${q.id}" ${ro ? 'readonly' : ''} placeholder="Bullet points to glance at, not a script. Click 'Insert template' for a structure.">${esc(notes)}</textarea>
-    <div class="small muted" data-vest="${q.id}">${vestText(secs)}</div></div>`;
+    <div class="small muted" data-vest="${q.id}">${vestText(speakSecs(notes))}</div></div>`;
 }
-const vestText = secs => secs ? `≈ ${mmss(secs)} if read aloud${secs > 120 ? ' · <span style="color:var(--bad)">too long for 2 minutes, so cut to bullet points</span>' : ''}` : 'Saved automatically in this browser.';
 function bindNotepads(root) {
   root.querySelectorAll('[data-vnote]').forEach(t => t.oninput = () => {
     const all = loadVN(); all[t.dataset.vnote] = t.value; saveVN(all);
@@ -1790,50 +2290,46 @@ function bindNotepads(root) {
   });
   root.querySelectorAll('[data-vtpl]').forEach(b => b.onclick = () => {
     const q = VI_BY[b.dataset.vtpl], t = root.querySelector(`[data-vnote="${q.id}"]`);
-    t.value = (t.value ? t.value.trimEnd() + '\n\n' : '') + tplFor(q || {}); t.oninput(); t.focus();
+    t.value = (t.value ? t.value.trimEnd() + '\n\n' : '') + tplFor(q); t.oninput(); t.focus();
   });
 }
 
-/* ----- simulator ----- */
 let viCleanup = null;
 function viStop() { if (activeTimer) { clearInterval(activeTimer); activeTimer = null; } if (viCleanup) { viCleanup(); viCleanup = null; } }
 async function runInterview(cfg) {
   stopTimer(); viStop(); setNav('interview');
-  const qs = cfg.qs, n = qs.length, res = qs.map(() => ({ used: 0, checks: [], url: null }));
+  const qs = cfg.qs, n = qs.length, res = qs.map(() => ({ used: 0, checks: [], url: null })), CHECKS = viChecks();
   let i = 0, phase = 'prep', t0 = 0, stream = null, rec = null, chunks = [], warned = false;
   if (cfg.camera && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
     try { stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true }); }
     catch { toast('Camera or microphone not available, so continuing with timers only.'); }
   }
   viCleanup = () => { try { if (rec && rec.state !== 'inactive') rec.stop(); } catch { } if (stream) stream.getTracks().forEach(t => t.stop()); };
-  const limit = () => phase === 'prep' ? cfg.prep : cfg.ans;
   const tickTo = fn => { if (activeTimer) clearInterval(activeTimer); t0 = Date.now(); warned = false; activeTimer = setInterval(fn, 200); fn(); };
 
   function frame(inner) {
     const q = qs[i], cat = VI_CATS[q.cat];
-    app.innerHTML = `<div class="tbar"><span class="title">Video interview · Question ${i + 1} of ${n}</span><span class="tspacer"></span>
+    app.innerHTML = `<div class="tbar"><span class="title">${esc(CO.name)} video interview · Question ${i + 1} of ${n}</span><span class="tspacer"></span>
         <span class="viphase ${phase}">${phase === 'prep' ? 'Preparation' : phase === 'rec' ? '● Recording' : 'Review'}</span>
         ${phase !== 'review' ? `<span class="timer" id="vitime">--:--</span>` : ''}</div>
       <div class="vi">
         <div class="vi-main">
-          <div class="vi-q"><span class="pill ${cat.c}">${cat.l}</span><h2>${esc(q.q)}</h2></div>
+          <div class="vi-q"><span class="pill ${cat.c}">${cat.l()}</span><h2>${esc(coT(q.q))}</h2></div>
           ${inner}
         </div>
         <div class="vi-side">${notepadHTML(q, phase === 'rec')}
-          <div class="starmini"><b>STAR</b>: <b>S</b>ituation · <b>T</b>ask · <b>A</b>ction · <b>R</b>esult<br><span class="muted">In 2 min: S+T ≈ 20s · A ≈ 60s · R + learning ≈ 30s</span></div>
+          <div class="starmini"><b>STAR</b>: <b>S</b>ituation · <b>T</b>ask · <b>A</b>ction · <b>R</b>esult<br><span class="muted">Spend most of your time on the Action, and finish with a clear Result.</span></div>
         </div>
       </div>`;
     bindNotepads(app);
     const v = $('#vicam'); if (v && stream) { v.srcObject = stream; v.play().catch(() => { }); }
   }
   const camHTML = () => stream ? `<video id="vicam" class="vicam" muted playsinline></video>` : `<div class="vicam none">Camera off: answer out loud as if recording.<br><span class="small">Turn the camera on at setup to watch yourself back.</span></div>`;
-
   function prep() {
     phase = 'prep';
-    frame(`${camHTML()}
-      ${cfg.tips ? `<div class="hintbox">💡 ${esc(qs[i].tip || '')}</div>` : ''}
+    frame(`${camHTML()}${cfg.tips ? `<div class="hintbox">💡 ${esc(coT(qs[i].tip || ''))}</div>` : ''}
       <div class="row" style="margin-top:12px"><button class="btn primary" id="vigo">● Start recording now</button>
-      <span class="small muted">Recording starts automatically when prep time ends. <b>One take only.</b></span></div>`);
+      <span class="small muted">Recording starts automatically when prep time ends.</span></div>`);
     $('#vigo').onclick = record;
     tickTo(() => { const left = cfg.prep - (Date.now() - t0) / 1000; const el = $('#vitime'); if (el) el.textContent = mmss(left); if (left <= 0) record(); });
   }
@@ -1866,8 +2362,8 @@ async function runInterview(cfg) {
     frame(`${r.url ? `<video class="vicam" src="${r.url}" controls playsinline></video>` : ''}
       <p class="small">Answer length: <b>${mmss(r.used)}</b> of ${mmss(cfg.ans)}${r.used < 45 ? ' · <span style="color:var(--bad)">quite short. Did you give a full example and result?</span>' : ''}</p>
       <div class="vcheck"><b>Self-review</b>, honestly (watch it back if you recorded):
-        ${VI_CHECKS.map((c, k) => `<label class="check"><input type="checkbox" data-vc="${k}" ${r.checks[k] ? 'checked' : ''}> <span>${c}</span></label>`).join('')}</div>
-      <div class="hintbox">💡 ${esc(qs[i].tip || '')}</div>
+        ${CHECKS.map((c, k) => `<label class="check"><input type="checkbox" data-vc="${k}" ${r.checks[k] ? 'checked' : ''}> <span>${c}</span></label>`).join('')}</div>
+      <div class="hintbox">💡 ${esc(coT(qs[i].tip || ''))}</div>
       <div class="row" style="margin-top:12px"><span style="flex:1"></span><button class="btn primary" id="vinext">${i < n - 1 ? 'Next question →' : 'Finish & see summary'}</button></div>`);
     app.querySelectorAll('[data-vc]').forEach(c => c.onchange = () => { r.checks[+c.dataset.vc] = c.checked; });
     $('#vinext').onclick = () => { if (i < n - 1) { i++; prep(); } else summary(); };
@@ -1876,19 +2372,19 @@ async function runInterview(cfg) {
     if (activeTimer) { clearInterval(activeTimer); activeTimer = null; }
     if (stream) stream.getTracks().forEach(t => t.stop());
     const scored = res.map(r => r.checks.filter(Boolean).length);
-    const avg = Math.round(sum(scored) / n / VI_CHECKS.length * 100);
-    const missCount = VI_CHECKS.map((_, k) => res.filter(r => !r.checks[k]).length);
+    const avg = Math.round(sum(scored) / n / CHECKS.length * 100);
+    const missCount = CHECKS.map((_, k) => res.filter(r => !r.checks[k]).length);
     const worst = missCount.map((c, k) => [c, k]).filter(([c]) => c > 0).sort((a, b) => b[0] - a[0]).slice(0, 3);
-    saveVS({ date: new Date().toISOString(), set: cfg.setName, n, avg, used: res.map(r => r.used), checks: scored, miss: missCount });
+    saveVS({ co: CO.id, date: new Date().toISOString(), set: cfg.setName, n, avg, used: res.map(r => r.used), checks: scored, miss: missCount });
     app.innerHTML = `<div class="row" style="margin-bottom:12px"><h1 style="margin:0">Video interview: summary</h1><span style="flex:1"></span>
         <button class="btn" id="vnotes">📝 Answer notepad</button><button class="btn primary" id="vagain">Practise again</button></div>
       <div class="card">
         <div class="row" style="align-items:flex-end;gap:18px"><div class="score">${avg}%</div><div class="muted">self-review score · ${esc(cfg.setName)} · ${n} questions</div></div>
-        ${worst.length ? `<div class="notice" style="margin-top:12px"><b>Work on next</b><ul style="margin:6px 0 0;padding-left:18px">${worst.map(([c, k]) => `<li><b>${VI_CHECKS[k]}</b>: missed on ${c} of ${n} answers.</li>`).join('')}</ul></div>` : '<p>✅ You ticked every check on every answer. Now practise with the camera on and watch it back.</p>'}
+        ${worst.length ? `<div class="notice" style="margin-top:12px"><b>Work on next</b><ul style="margin:6px 0 0;padding-left:18px">${worst.map(([c, k]) => `<li><b>${CHECKS[k]}</b>: missed on ${c} of ${n} answers.</li>`).join('')}</ul></div>` : '<p>✅ You ticked every check on every answer. Now practise with the camera on and watch it back.</p>'}
       </div>
-      <h2>Your answers</h2><div class="card">${qs.map((q, k) => `<div class="rev"><div class="row"><b>Q${k + 1}</b><span class="small muted">${VI_CATS[q.cat].l}</span><span style="flex:1"></span><span class="small tm">⏱ ${mmss(res[k].used)} / ${mmss(cfg.ans)} · ✓ ${scored[k]}/${VI_CHECKS.length}</span></div>
-        <div style="margin:6px 0">${esc(q.q)}</div>${res[k].url ? `<video class="vicam small" src="${res[k].url}" controls playsinline></video>` : ''}
-        ${res[k].checks.length < VI_CHECKS.length || res[k].checks.some(x => !x) ? `<div class="small muted">Missed: ${VI_CHECKS.filter((_, j) => !res[k].checks[j]).join(' · ') || '–'}</div>` : ''}</div>`).join('')}</div>
+      <h2>Your answers</h2><div class="card">${qs.map((q, k) => `<div class="rev"><div class="row"><b>Q${k + 1}</b><span class="small muted">${VI_CATS[q.cat].l()}</span><span style="flex:1"></span><span class="small tm">⏱ ${mmss(res[k].used)} / ${mmss(cfg.ans)} · ✓ ${scored[k]}/${CHECKS.length}</span></div>
+        <div style="margin:6px 0">${esc(coT(q.q))}</div>${res[k].url ? `<video class="vicam small" src="${res[k].url}" controls playsinline></video>` : ''}
+        ${res[k].checks.filter(Boolean).length < CHECKS.length ? `<div class="small muted">Missed: ${CHECKS.filter((_, j) => !res[k].checks[j]).join(' · ')}</div>` : ''}</div>`).join('')}</div>
       <p class="small muted">Recordings stay on this device only. They're never uploaded and disappear when you leave the page.</p>`;
     $('#vnotes').onclick = () => showInterview('notes');
     $('#vagain').onclick = () => showInterview('sim');
@@ -1896,187 +2392,212 @@ async function runInterview(cfg) {
   }
   prep();
 }
-
-/* ----- interview hub page ----- */
+function viSettings() {
+  settings.vi2 = settings.vi2 || {};
+  return settings.vi2[CO.id] = Object.assign({ set: 'main', prep: CO.vi.prep, ans: CO.vi.ans, camera: false, tips: true }, settings.vi2[CO.id] || {});
+}
 function showInterview(tab = 'sim') {
   stopTimer(); viStop(); setNav('interview');
   const tabs = [['sim', '🎥 Simulator'], ['notes', '📝 Answer notepad'], ['guide', '⭐ STAR & how to ace it'], ['bank', '❓ Question bank']];
-  const s = settings.vi = Object.assign({ set: 'apprentice', prep: 120, ans: 120, camera: false, tips: true }, settings.vi || {});
+  const s = viSettings(), SETS = CO.vi.sets;
+  if (!SETS[s.set]) s.set = 'main';
+  const cats = Object.keys(VI_CATS).filter(c => viQs().some(q => q.cat === c));
   let body = '';
   if (tab === 'sim') {
-    const sess = loadVS();
+    const sess = loadVS().filter(forCo);
+    const opt = (arr, cur) => arr.map(([v, l]) => `<option value="${v}" ${cur == v ? 'selected' : ''}>${l}</option>`).join('');
     body = `<div class="card">
-      <h3 style="margin-top:0">Practise like the real UBS HireVue</h3>
-      <p class="small muted">Reported 2025 format: <b>7 questions</b>, <b>2 minutes to prepare</b> and <b>2 minutes to record</b> each, <b>one take only</b>. Your notes sit beside the question, like sticky notes around your screen.</p>
-      <div class="vset">${Object.entries(VI_SETS).map(([k, v]) => `<label class="check vopt ${s.set === k ? 'on' : ''}"><input type="radio" name="vset" value="${k}" ${s.set === k ? 'checked' : ''}><span><b>${v.l}</b><br><span class="small muted">${v.d}</span></span></label>`).join('')}</div>
+      <h3 style="margin-top:0">Practise like the real ${esc(CO.name)} video interview</h3>
+      <p class="small muted">${CO.vi.format} Your notes sit beside the question, like sticky notes around your screen.</p>
+      <div class="vset">${Object.entries(SETS).map(([k, v]) => `<label class="check vopt ${s.set === k ? 'on' : ''}"><input type="radio" name="vset" value="${k}" ${s.set === k ? 'checked' : ''}><span><b>${v.l}</b><br><span class="small muted">${v.d}</span></span></label>`).join('')}</div>
       <div class="opts">
-        <label class="check">Prep time <select id="vprep">${[[30, '30s'], [60, '1 min'], [120, '2 min (UBS)']].map(([v, l]) => `<option value="${v}" ${s.prep == v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
-        <label class="check">Answer time <select id="vans">${[[60, '1 min'], [90, '1.5 min'], [120, '2 min (UBS)'], [180, '3 min']].map(([v, l]) => `<option value="${v}" ${s.ans == v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+        <label class="check">Prep time <select id="vprep">${opt([[30, '30s'], [60, '1 min'], [120, '2 min']], s.prep)}</select></label>
+        <label class="check">Answer time <select id="vans">${opt([[60, '1 min'], [90, '1.5 min'], [120, '2 min'], [180, '3 min']], s.ans)}</select></label>
         <label class="check"><input type="checkbox" id="vcam" ${s.camera ? 'checked' : ''}> <span><b>Use my camera</b> to record and watch back (stays on this device)</span></label>
         <label class="check"><input type="checkbox" id="vtips" ${s.tips ? 'checked' : ''}> <span>Show a tip during prep</span></label>
       </div>
-      <div class="row" style="margin-top:14px"><span class="small muted">Tip: write your bullet notes first in the 📝 Answer notepad.</span><span style="flex:1"></span><button class="btn primary" id="vstart">Start interview</button></div>
+      <div class="row" style="margin-top:14px"><span class="small muted">Default timings match the reported ${esc(CO.name)} format. Write your bullet notes first in the 📝 Answer notepad.</span><span style="flex:1"></span><button class="btn primary" id="vstart">Start interview</button></div>
     </div>
     <h2>Recent practice</h2>
     ${sess.length ? `<div class="card"><table class="hist"><tr><th>Date</th><th>Set</th><th>Questions</th><th>Self-review</th></tr>${sess.slice(0, 8).map(x => `<tr><td>${new Date(x.date).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</td><td>${esc(x.set)}</td><td>${x.n}</td><td><b>${x.avg}%</b></td></tr>`).join('')}</table></div>` : '<p class="muted">No practice yet. Start with "The big three".</p>'}`;
   } else if (tab === 'notes') {
-    const groups = Object.keys(VI_CATS).map(c => [c, VI_Q.filter(q => q.cat === c)]);
-    body = `<div class="card"><p class="small" style="margin-top:0"><b>Prepare bullet-point answers here.</b> They're saved in this browser and shown beside each question in the simulator, like notes on your screen. Keep them to prompts you can glance at. Reading a script on camera is obvious. The time estimate assumes ~130 words per minute.</p>
+    body = `<div class="card"><p class="small" style="margin-top:0"><b>Prepare bullet-point answers here.</b> They're saved in this browser and shown beside each question in the simulator. Keep them to prompts you can glance at, because reading a script on camera is obvious. The time estimate assumes ~130 words per minute. Notes for shared questions (like "Tell me about yourself") are shared across companies.</p>
       <div class="row"><button class="btn tiny" id="vexport">⬇ Download all notes (.txt)</button></div></div>
-      ${groups.map(([c, qs]) => `<h2>${VI_CATS[c].l}</h2>${qs.map(q => `<div class="card vqcard"><div class="row"><b>${esc(q.q)}</b><span style="flex:1"></span><button class="btn tiny" data-vone="${q.id}">🎥 Practise this</button></div>
-        <p class="small muted" style="margin:6px 0">${esc(q.tip || '')}</p>${notepadHTML(q)}</div>`).join('')}`).join('')}`;
+      ${cats.map(c => `<h2>${VI_CATS[c].l()}</h2>${viQs().filter(q => q.cat === c).map(q => `<div class="card vqcard"><div class="row"><b>${esc(coT(q.q))}</b><span style="flex:1"></span><button class="btn tiny" data-vone="${q.id}">🎥 Practise this</button></div>
+        <p class="small muted" style="margin:6px 0">${esc(coT(q.tip || ''))}</p>${notepadHTML(q)}</div>`).join('')}`).join('')}`;
   } else if (tab === 'guide') {
     body = viGuideHTML();
   } else {
-    body = `${Object.keys(VI_CATS).map(c => `<h2>${VI_CATS[c].l}</h2><div class="card">${VI_Q.filter(q => q.cat === c).map(q => `<div class="rev"><div class="row"><b>${esc(q.q)}</b><span style="flex:1"></span>${q.star ? '<span class="pill">STAR</span>' : ''}<button class="btn tiny" data-vone="${q.id}">🎥 Practise</button></div><div class="small muted" style="margin-top:4px">${esc(q.tip || '')}</div></div>`).join('')}</div>`).join('')}
-      <p class="small muted">Sources: a UBS candidate's 2025 HireVue account (YouTube), GraduatesFirst, Glassdoor, WallStreetOasis, eFinancialCareers, and university careers services. UBS doesn't publish its questions, so treat these as likely, not guaranteed.</p>`;
+    body = `${cats.map(c => `<h2>${VI_CATS[c].l()}</h2><div class="card">${viQs().filter(q => q.cat === c).map(q => `<div class="rev"><div class="row"><b>${esc(coT(q.q))}</b><span style="flex:1"></span>${q.star ? '<span class="pill">STAR</span>' : ''}<button class="btn tiny" data-vone="${q.id}">🎥 Practise</button></div><div class="small muted" style="margin-top:4px">${esc(coT(q.tip || ''))}</div></div>`).join('')}</div>`).join('')}
+      <p class="small muted">Questions are labelled by source. Banks don't publish their questions, so treat these as likely, not guaranteed. "Built from values" questions follow an ex-hiring manager's method of turning the bank's values into competency questions.</p>`;
   }
-  app.innerHTML = `<h1>Video interview (HireVue)</h1>
-    <p class="muted">Comes after the online tests. Prepare your answers, then rehearse under real timings with your notes beside you.</p>
+  app.innerHTML = `<div class="small muted">${CO.logo}</div><h1>Video interview (HireVue)</h1>
+    <p class="muted">Prepare your answers, then rehearse under real timings with your notes beside you.</p>
     <div class="tabs vtabs">${tabs.map(([k, l]) => `<button data-vtab="${k}" class="${tab === k ? 'on' : ''}">${l}</button>`).join('')}</div>${body}`;
   app.querySelectorAll('[data-vtab]').forEach(b => b.onclick = () => showInterview(b.dataset.vtab));
   bindNotepads(app);
-  const save = () => saveSettings();
-  app.querySelectorAll('input[name="vset"]').forEach(r => r.onchange = () => { s.set = r.value; save(); showInterview('sim'); });
-  const bind = (id, fn) => { const e = $(id); if (e) e.onchange = () => { fn(e); save(); }; };
+  app.querySelectorAll('input[name="vset"]').forEach(r => r.onchange = () => { s.set = r.value; saveSettings(); showInterview('sim'); });
+  const bind = (id, fn) => { const e = $(id); if (e) e.onchange = () => { fn(e); saveSettings(); }; };
   bind('#vprep', e => s.prep = +e.value); bind('#vans', e => s.ans = +e.value);
   bind('#vcam', e => s.camera = e.checked); bind('#vtips', e => s.tips = e.checked);
   const vs = $('#vstart');
   if (vs) vs.onclick = () => {
-    const set = VI_SETS[s.set];
-    const qs = set.random ? sample(VI_Q.filter(q => q.star), set.random) : set.ids.map(id => VI_BY[id]);
+    const set = SETS[s.set];
+    const qs = set.random ? sample(viQs().filter(q => q.star), set.random) : set.ids.map(id => VI_BY[id]);
     runInterview({ qs, setName: set.l, prep: s.prep, ans: s.ans, camera: s.camera, tips: s.tips });
   };
   app.querySelectorAll('[data-vone]').forEach(b => b.onclick = () => runInterview({ qs: [VI_BY[b.dataset.vone]], setName: 'Single question', prep: s.prep, ans: s.ans, camera: s.camera, tips: s.tips }));
   const ex = $('#vexport');
   if (ex) ex.onclick = () => {
     const notes = loadVN();
-    const txt = VI_Q.map(q => `## ${q.q}\n${(notes[q.id] || '').trim() || '(no notes yet)'}\n`).join('\n');
-    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/plain' })); a.download = 'interview-notes.txt'; a.click();
+    const txt = viQs().map(q => `## ${coT(q.q)}\n${(notes[q.id] || '').trim() || '(no notes yet)'}\n`).join('\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/plain' })); a.download = `${CO.id}-interview-notes.txt`; a.click();
   };
   window.scrollTo(0, 0);
 }
-
 function viProgressCard() {
-  const S = loadVS();
+  const S = loadVS().filter(forCo), CHECKS = viChecks();
   if (!S.length) return `<div class="card soon"><h3>Video interview</h3><p class="small muted">No practice sessions yet.</p><button class="btn tiny" onclick="showInterview('sim')">Open the simulator</button></div>`;
-  const miss = VI_CHECKS.map((_, k) => sum(S.slice(0, 10).map(s => (s.miss || [])[k] || 0)));
+  const miss = CHECKS.map((_, k) => sum(S.slice(0, 10).map(s => (s.miss || [])[k] || 0)));
   const tot = sum(S.slice(0, 10).map(s => s.n));
-  const rows = VI_CHECKS.map((l, k) => ({ label: l, acc: tot ? 1 - miss[k] / tot : 0, p: tot - miss[k], m: tot })).sort((a, b) => a.acc - b.acc);
+  const rows = CHECKS.map((l, k) => ({ label: l, acc: tot ? 1 - miss[k] / tot : 0, p: tot - miss[k], m: tot })).sort((a, b) => a.acc - b.acc);
   return `<div class="card"><div class="row"><h3 style="margin:0">Video interview</h3><span style="flex:1"></span><button class="btn tiny" onclick="showInterview('sim')">Practise</button></div>
     <div class="stats mini"><div class="stat"><div class="k">Sessions</div><div class="v">${S.length}</div></div><div class="stat"><div class="k">Latest self-review</div><div class="v">${S[0].avg}%</div></div></div>
     <div class="small muted">Self-review trend</div>${sparkline(S.slice(0, 10).map(s => s.avg).reverse())}
     <h4 style="margin:12px 0 4px">Checklist hit-rate (last ${Math.min(10, S.length)} sessions)</h4>${barsHTML(rows)}</div>`;
 }
 function viGuideHTML() {
+  const V = CO.vi;
   return `<div class="guide">
-  <h2>1. The UBS video interview</h2>
-  <table>
-    <tr><th>What</th><th>Detail</th><th>Source</th></tr>
-    <tr><td>When</td><td>After passing the online tests (inductive, numerical, Culture Match)</td><td>Candidate video, 2025</td></tr>
-    <tr><td>Format</td><td>Pre-recorded (one-way), on <b>HireVue</b>. <b>7 questions</b>. <b>2 min to prepare</b>, <b>2 min to record</b>, <b>one take</b></td><td>Candidate video, 2025 (Global Banking)</td></tr>
-    <tr><td>Other reports</td><td>4–7 questions. Some apprentice applicants report ~1 min prep / 2 min answer, and some practice runs are allowed</td><td>GraduatesFirst, level6.uk, Glassdoor</td></tr>
-    <tr><td>Question types</td><td>Motivation (Why UBS / why this area), competency ("Tell us about a time…"), "anything to add", plus technical questions for some divisions</td><td>All sources</td></tr>
-  </table>
+  <h2>1. The ${CO.name} video interview</h2>
+  <table><tr><th>What</th><th>Detail</th><th>Source</th></tr>${V.guideRows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>
   <p class="small muted">Formats vary by programme and year. Your invitation email has the real rules. Always try the practice question HireVue offers.</p>
 
   <h2>2. The STAR technique</h2>
-  <p>Use STAR for every "Tell me about a time…" question. It keeps a 2-minute answer focused, and assessors (and HireVue's scoring) look for each part.</p>
+  <p>Use STAR for every "Tell me about a time…" question. It keeps your answer focused, and assessors (and HireVue's scoring) look for each part.</p>
   <div class="advice">
-    <div class="abox"><h4>S: Situation (≈10s)</h4>Set the scene in 1–2 sentences: where, when, what was going on. Don't over-explain.</div>
-    <div class="abox"><h4>T: Task (≈10s)</h4>What <i>you</i> needed to achieve: the goal or problem, and your responsibility.</div>
-    <div class="abox"><h4>A: Action (≈60s)</h4>The heart of the answer. 2–3 specific things <b>you</b> did, and why. Say "I", not "we".</div>
-    <div class="abox"><h4>R: Result (≈20s)</h4>What happened. Use numbers if you can (£ raised, % improved, time saved). Then one line on what you learned and how it applies to UBS.</div>
+    <div class="abox"><h4>S: Situation (≈10%)</h4>Set the scene in 1–2 sentences: where, when, what was going on.</div>
+    <div class="abox"><h4>T: Task (≈10%)</h4>What <i>you</i> needed to achieve: the goal or problem, and your responsibility.</div>
+    <div class="abox"><h4>A: Action (≈60%)</h4>The heart of the answer. 2–3 specific things <b>you</b> did, and why. Say "I", not "we".</div>
+    <div class="abox"><h4>R: Result (≈20%)</h4>What happened. Use numbers if you can. Then one line on what you learned and how it applies to ${CO.name}.</div>
   </div>
   <h3>Worked example: "Tell us about a time you organised something"</h3>
   <div class="example">
     <p><b>S:</b> In Year 12, our school's charity committee lost its organiser two weeks before the annual bake sale.</p>
     <p><b>T:</b> I volunteered to take over and make sure it still ran, with a target of £500 for a local food bank.</p>
     <p><b>A:</b> I split the work into three teams (baking, stalls and publicity), each with a lead. I set up a shared checklist so I could see progress daily and step in where things slipped. I also pitched to two local cafés, who donated stock.</p>
-    <p><b>R:</b> We raised £640, 28% above target, and the committee still uses my checklist. I learned that clear delegation is what lets a project scale, and that's what I'd bring to project work at UBS.</p>
+    <p><b>R:</b> We raised £640, 28% above target, and the committee still uses my checklist. I learned that clear delegation is what lets a project scale, and that's what I'd bring to project work at ${CO.name}.</p>
   </div>
   <h3>STAR mistakes to avoid</h3>
-  <ul><li>Spending a minute on the situation and rushing the actions</li><li>"We did…" all the way through. Make your own role clear</li><li>No result, or a vague one ("it went well")</li><li>A hypothetical ("I would…") instead of a real example</li><li>Re-using the same story for every question. Build a <b>story bank</b> of 5–6 examples instead</li></ul>
+  <ul><li>Spending a minute on the situation and rushing the actions</li><li>"We did…" all the way through. Make your own role clear</li><li>No result, or a vague one ("it went well")</li><li>A hypothetical ("I would…") instead of a real example</li><li>Re-using one story for every question. Build a <b>story bank</b> of 5–6 examples</li></ul>
   <h3>Build your story bank</h3>
-  <p>Prepare 5–6 real stories and map each to several themes: <b>teamwork · leadership · a challenge or failure · initiative / a project you drove · adapting to change · doing the right thing</b>. Sources: school or college, part-time jobs, sport, volunteering, societies, work experience, personal projects.</p>
+  <p>Prepare 5–6 real stories and map each to several themes: <b>teamwork · leadership · a challenge or failure · initiative / a project you drove · adapting to change · doing the right thing · helping a customer</b>. Sources: school, part-time jobs, sport, volunteering, societies, work experience, personal projects.</p>
 
   <h2>3. The big three (they come up in almost every video interview)</h2>
   <div class="advice">
-    <div class="abox"><h4>"Tell me about yourself"</h4><ol><li><b>Present</b>: who you are now (studies, main interest)</li><li><b>Past</b>: 1–2 experiences that led you here</li><li><b>Future</b>: why this apprenticeship at UBS is the next step</li></ol><p class="small muted">60–90s. Professional, not your life story. End on why you're here.</p></div>
-    <div class="abox"><h4>"Why this role / apprenticeship?"</h4><ol><li><b>The work</b>: what attracts you, from the job description</li><li><b>Your fit</b>: a skill plus a proof point</li><li><b>The route</b>: learning on the job alongside a degree, from experienced professionals</li></ol><p class="small muted">Avoid leading with salary or "no debt".</p></div>
-    <div class="abox"><h4>"Why UBS? What differentiates UBS?"</h4><ol><li><b>A specific fact</b>: its focus as a global wealth manager, its Swiss heritage and global reach, its programme structure (check the latest on ubs.com)</li><li><b>Culture</b>: take ownership · work as one UBS · improve every day</li><li><b>Personal link</b>: an event, a person you spoke to, something you read</li></ol><p class="small muted">Generic answers ("a big global bank") score badly. Be specific.</p></div>
+    <div class="abox"><h4>"Tell me about yourself"</h4><ol><li><b>Present</b>: who you are now (studies, main interest)</li><li><b>Past</b>: 1–2 experiences that led you here</li><li><b>Future</b>: why this apprenticeship at ${CO.name} is the next step</li></ol><p class="small muted">60–90s. Professional, not your life story.</p></div>
+    <div class="abox"><h4>"Why this role / apprenticeship?"</h4><ol><li><b>The work</b>: what attracts you, from the job description</li><li><b>Your fit</b>: a skill plus a proof point</li><li><b>The route</b>: learning on the job alongside a degree</li></ol><p class="small muted">Avoid leading with salary or "no debt".</p></div>
+    <div class="abox"><h4>"Why ${CO.name}?"</h4>${V.whyBox}<p class="small muted">Generic answers score badly. Be specific.</p></div>
   </div>
 
   <h2>4. How to come across well on camera</h2>
   <div class="advice">
-    <div class="abox"><h4>Set-up</h4><ul><li>Camera at eye level, face lit from the front (no window behind you)</li><li>Plain, tidy background. Quiet room. Phone on silent</li><li>Laptop on mains power and a stable connection</li><li>Dress as you would for an in-person interview</li></ul></div>
-    <div class="abox"><h4>Delivery</h4><ul><li>Look at the <b>lens</b>, not your own face on screen. That's how eye contact comes across</li><li>Smile at the start, and speak a little slower than normal</li><li>If you stumble, carry on. With one take, recovering well is what matters</li><li>Wrap up when ~20s are left. Finish on your result</li></ul></div>
-    <div class="abox"><h4>Notes</h4><ul><li>Bullet-point prompts near the camera are fine for a one-way interview. Reading a script is not, because it shows</li><li>Use the 2-minute prep to jot S/T/A/R keywords for the question</li><li>Prepare the "anything to add?" question in advance</li></ul></div>
-    <div class="abox"><h4>Practise</h4><ul><li>Record yourself (this simulator can) and watch it back for eye contact, pace and filler words</li><li>Do every question in the big three until each is smooth in under 2 minutes</li><li>Try HireVue's own practice question before the real thing</li><li>Some platforms allow retakes and some don't. UBS was reported as one take</li></ul></div>
+    <div class="abox"><h4>Set-up</h4><ul><li>Camera at eye level, face lit from the front (no window behind you)</li><li>Plain background, quiet room, phone on silent</li><li>Laptop on mains power, stable connection</li><li>Dress as you would in person</li></ul></div>
+    <div class="abox"><h4>Delivery</h4><ul><li>Look at the <b>lens</b>, not your own face on screen</li><li>Smile at the start, and speak a little slower than normal</li><li>If you stumble, carry on. Recovering well is what matters</li><li>Wrap up when ~20s are left. Finish on your result</li></ul></div>
+    <div class="abox"><h4>Notes</h4><ul><li>Bullet-point prompts near the camera are fine for a one-way interview. Reading a script is not, because it shows</li><li>Use the prep time to jot S/T/A/R keywords</li><li>Short prep (e.g. 30s) means your stories must be ready <i>before</i> the interview</li></ul></div>
+    <div class="abox"><h4>Practise</h4><ul><li>Record yourself (this simulator can) and watch it back for eye contact, pace and filler words</li><li>Get the big three smooth and under 2 minutes</li><li>Try HireVue's own practice question first</li><li>Check whether retakes are allowed. It varies by employer</li></ul></div>
   </div>
 
   <h2>5. What candidates and recruiters say</h2>
-  <ul>
-    <li><b>Prepare answers in advance and practise a few times on your own</b>, because there's only one take. <span class="muted">(UBS candidate, YouTube 2025)</span></li>
-    <li><b>"Why UBS" and "qualities for the role" can be answered from the job description and the company website.</b> Do that research. <span class="muted">(UBS candidate, YouTube 2025)</span></li>
-    <li><b>Prepare "why UBS", "why this business area" and 3–4 STAR stories.</b> <span class="muted">(GraduatesFirst)</span></li>
-    <li><b>Banking HireVues are mostly behavioural</b>: why the firm, a time something went wrong, a leadership example. <span class="muted">(Reddit candidate reports compiled by career sites, WallStreetOasis)</span></li>
-    <li><b>Look into the webcam, not the screen</b>, and do the demo question. <span class="muted">(HireVue candidate support)</span></li>
-    <li><b>Your tone, pace and clarity may be analysed</b>, so speak clearly and keep your energy up. <span class="muted">(university careers guides)</span></li>
-  </ul>
-  <p class="small muted">Searches of Reddit, TikTok and LinkedIn didn't turn up any usable first-hand UBS threads. The tips above come from a UBS candidate's YouTube account, forums (WSO, Glassdoor) and careers services. See RESEARCH.md for links.</p>
+  <ul>${V.says.map(([t, s]) => `<li>${t} <span class="muted">(${s})</span></li>`).join('')}
+    <li>Look into the webcam, not the screen, and do the demo question. <span class="muted">(HireVue candidate support)</span></li>
+    <li>Your tone, pace and clarity may be analysed, so speak clearly and keep your energy up. <span class="muted">(university careers guides)</span></li></ul>
+  <p class="small muted">Searches of Reddit, TikTok and LinkedIn didn't turn up usable first-hand threads. The tips above come from YouTube, forums (WallStreetOasis, Glassdoor), prep sites and careers services. See RESEARCH.md for links.</p>
   </div>`;
 }
 
-/* ================= home ================= */
+/* ================= landing (main page) ================= */
+function showLanding() {
+  stopTimer(); setNav('');
+  const chip = $('#cochip'); if (chip) chip.style.display = 'none';
+  const A = loadAtt();
+  app.innerHTML = `<div class="hero">
+      <h1>Online assessment practice for degree apprenticeships</h1>
+      <p class="muted">Pick a company to practise its real test formats: reasoning tests, situational judgement and video interviews. Each one has worked examples, hints, a pace coach and progress tracking. Free and unofficial: not affiliated with any employer or test provider.</p>
+    </div>
+    <div class="cogrid">${Object.values(COMPANIES).map(c => {
+      const n = A.filter(a => (a.co || 'ubs') === c.id).length;
+      return `<div class="cocard" data-co="${c.id}" style="--co:${c.color};--cosoft:${c.soft}">
+        <div class="cobadge">${c.logo}</div>
+        <div class="cotag">${c.tagline}</div>
+        <span class="pill ${c.evidence.c}">${c.evidence.t}</span>
+        <div class="costages">${c.stages.map((s, k) => `<span>${k + 1}. ${s}</span>`).join('')}</div>
+        <div class="row" style="margin-top:12px"><span class="small muted">${n ? `${n} attempt${n > 1 ? 's' : ''} so far` : 'Not started yet'}</span><span style="flex:1"></span><button class="btn primary">Practise ${c.name} →</button></div>
+      </div>`; }).join('')}
+      <div class="cocard soon"><div class="cobadge"><span class="logo" style="color:var(--muted)">More companies</span></div>
+        <div class="cotag">Each company gets the same treatment: real test formats, worked examples, a culture guide and video interview prep.</div>
+        <p class="small muted">Ideas: JPMorgan, Goldman Sachs, Barclays, Lloyds, Deloitte, PwC…</p></div>
+    </div>
+    <h2>How it works</h2>
+    <div class="advice">
+      <div class="abox"><h4>1 · Learn the format</h4>Every test starts with an optional worked example. Practice mode gives instant feedback and 💡 hints.</div>
+      <div class="abox"><h4>2 · Train under time</h4>Timed tests and full mocks match each company's reported timings. Switch on the Pace coach.</div>
+      <div class="abox"><h4>3 · Fix weak spots</h4>Progress breaks your accuracy down by skill (e.g. percentage change, symmetry, claims vs facts) and tells you what to work on.</div>
+      <div class="abox"><h4>4 · Nail the interview</h4>STAR guide, answer notepad and a HireVue simulator with each company's timings.</div>
+    </div>`;
+  app.querySelectorAll('[data-co]').forEach(el => el.onclick = () => { setCompany(el.dataset.co); showHome(); });
+  window.scrollTo(0, 0);
+}
+
+/* ================= company hub ================= */
 function attName(a) { return NAMES[a.key] + (a.mode === 'practice' ? ' (practice)' : a.mode === 'mock' ? ' (mock)' : ''); }
 function showHome() {
-  stopTimer(); setNav('home');
-  const A = loadAtt();
+  stopTimer(); setNav('home'); setCompany(CO.id);
+  const A = loadAtt().filter(forCo);
   const best = key => { const r = A.filter(a => a.key === key && a.mode !== 'practice'); return r.length ? Math.max(...r.map(a => Math.round(a.right / a.total * 100))) + '%' : '—'; };
-  const card = (key, pills, desc) => `<div class="card">${pills}<span class="pill">Best: ${best(key)}</span>
-      <h3>${NAMES[key]}${key === 'sjt' ? ' (situational judgement)' : ''}</h3>
-      <p class="small muted">${desc}</p>
-      <div class="row"><button class="btn primary" data-start="${key}">${key === 'sjt' ? 'Start (untimed)' : 'Timed test'}</button><button class="btn" data-start="${key}-p">Practice + feedback</button></div></div>`;
-  const seen = '<span class="pill red">Seen in the real test</span>', rep = '<span class="pill amber">Reported for some roles</span>';
+  const card = key => `<div class="card">${PILLS[CARD[key].pill]}<span class="pill">Best: ${best(key)}</span>
+      <h3>${NAMES[key]}</h3><p class="small muted">${CARD[key].desc}</p>
+      <div class="row"><button class="btn primary" data-start="${key}">${KIND[key] === 'sjt' ? 'Start (untimed)' : 'Timed test'}</button><button class="btn" data-start="${key}-p">Practice + feedback</button></div></div>`;
   app.innerHTML = `
-    <h1>UBS online assessment practice</h1>
-    <p class="muted">Built around what the real UBS portal (run by Aon) showed in a 2024 recording, plus prep-site research. Unofficial: not affiliated with UBS or Aon. Every test starts with an optional worked example, and every question has a 💡 hint.</p>
+    <div class="row"><a href="#" class="small backlink" id="tolanding">← All companies</a></div>
+    <div class="hubhead"><div class="cobadge big">${CO.logo}</div><div><h1 style="margin:0">${CO.name} online assessment practice</h1>
+      <div class="costages" style="margin-top:8px">${CO.stages.map((s, k) => `<span>${k + 1}. ${s}</span>`).join('')}</div></div></div>
+    <p class="muted">${CO.hubIntro} Every test starts with an optional worked example, and every question has a 💡 hint.</p>
     <div class="grid" style="margin-top:18px">
-      ${card('num', seen, '18 statements · 6 minutes · True / False / Cannot say · 6 data sheets (tables, stacked bars, line, donut, forecast)')}
-      ${card('ind', seen, '12 tasks · 6 minutes · spot the figure that breaks the rule')}
-      ${card('verb', rep, '16 statements on 4 passages · 8 minutes · True / False / Cannot say · 8 passages that rotate')}
-      ${card('sjt', rep, '18 workplace scenarios · untimed · pick the most and least effective response')}
+      ${CO.tests.map(card).join('')}
       <div class="card">
         <span class="pill">Mock exams</span>
         <h3>Full mock</h3>
-        <p class="small muted"><b>UBS-style</b>: Inductive → Numerical (≈15 min), the order seen on the real portal.<br><b>All four</b>: Inductive → Numerical → Verbal → Culture Match (≈45 min). No hints.</p>
-        <div class="row"><button class="btn primary" data-start="mock">UBS-style mock</button><button class="btn" data-start="mock-all">All four tests</button></div>
+        <p class="small muted">${CO.mockDesc}<br><b>All tests</b>: ${CO.tests.map(k => NAMES[k]).join(' → ')}. No hints.</p>
+        <div class="row"><button class="btn primary" data-start="mock">${CO.mockLabel}</button><button class="btn" data-start="mock-all">All tests</button></div>
       </div>
       <div class="card">
-        <span class="pill red">Next stage</span>
+        <span class="pill red">Interview stage</span>
         <h3>🎥 Video interview (HireVue)</h3>
-        <p class="small muted">7 questions · 2 min prep + 2 min answer · one take. Includes a STAR guide, an answer notepad that sits beside each question, a question bank and a camera simulator.</p>
+        <p class="small muted">${CO.vi.format.replace(/<[^>]+>/g, '')} Includes a STAR guide, an answer notepad, a question bank and a camera simulator.</p>
         <div class="row"><button class="btn primary" id="govi">Open interview prep</button></div>
       </div>
       <div class="card">
         <span class="pill">Track yourself</span>
         <h3>📈 Progress</h3>
-        <p class="small muted">See your strengths, weak skills (e.g. percentage change, Cannot-say spotting, symmetry), pacing and score trends across all attempts.</p>
-        <div class="row"><button class="btn" id="goprog">Open Progress</button></div>
+        <p class="small muted">Strengths, weak skills, pacing and score trends across your ${CO.name} attempts.</p>
+        <div class="row"><button class="btn" id="goprog">Open Progress</button><button class="btn" id="goguide">📘 ${CO.name} guide</button></div>
       </div>
     </div>
-    <h2>Your recent results</h2>
+    <h2>Your recent ${CO.name} results</h2>
     ${A.length ? `<div class="card"><table class="hist"><tr><th>Date</th><th>Test</th><th>Score</th><th>Attempted</th><th>Time</th></tr>
       ${A.slice(0, 12).map(r => `<tr><td>${new Date(r.date).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</td><td>${esc(attName(r))}</td><td><b>${r.right}/${r.total}</b> (${Math.round(r.right / r.total * 100)}%)</td><td>${r.attempted}/${r.n}</td><td>${mmss(r.secs)}</td></tr>`).join('')}
-      </table><div class="row" style="margin-top:10px"><button class="btn tiny" id="clear">Clear history</button><button class="btn tiny" id="resettours">Show worked examples again</button></div></div>`
+      </table><div class="row" style="margin-top:10px"><button class="btn tiny" id="clear">Clear all history</button><button class="btn tiny" id="resettours">Show worked examples again</button></div></div>`
       : `<p class="muted">No attempts yet. Start with <b>Practice + feedback</b> to learn each format, then switch to timed tests.</p>`}
   `;
   app.querySelectorAll('[data-start]').forEach(b => b.onclick = () => launch(b.dataset.start));
+  $('#tolanding').onclick = e => { e.preventDefault(); showLanding(); };
   $('#goprog').onclick = showProgress;
   $('#govi').onclick = () => showInterview('sim');
-  const cl = $('#clear'); if (cl) cl.onclick = () => { if (confirm('Clear all saved results and progress?')) { clearAtt(); showHome(); } };
+  $('#goguide').onclick = showGuide;
+  const cl = $('#clear'); if (cl) cl.onclick = () => { if (confirm('Clear all saved results and progress (all companies)?')) { clearAtt(); showHome(); } };
   const rt = $('#resettours'); if (rt) rt.onclick = () => { settings.tourOff = {}; saveSettings(); toast('Worked examples will show again before each test.'); };
+  window.scrollTo(0, 0);
 }
 function launch(v) {
   if (v === 'mock') return startMock(false);
@@ -2090,121 +2611,120 @@ function sparkline(vals) {
   if (vals.length < 2) return `<div class="small muted">${vals.length ? 'One attempt so far: ' + vals[0] + '%' : ''}</div>`;
   const W = 280, H = 60, x = i => 8 + i * (W - 16) / (vals.length - 1), y = v => H - 8 - v / 100 * (H - 16);
   return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><line x1="0" x2="${W}" y1="${y(80)}" y2="${y(80)}" stroke="#e3e1dc" stroke-dasharray="3 3"/><text x="${W}" y="${y(80) - 3}" font-size="9" text-anchor="end" fill="#aaa">80%</text>
-    <polyline fill="none" stroke="#c8102e" stroke-width="2" points="${vals.map((v, i) => x(i) + ',' + y(v)).join(' ')}"/>${vals.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="3" fill="#c8102e"><title>${v}%</title></circle>`).join('')}</svg>`;
+    <polyline fill="none" stroke="${CO.color}" stroke-width="2" points="${vals.map((v, i) => x(i) + ',' + y(v)).join(' ')}"/>${vals.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="3" fill="${CO.color}"><title>${v}%</title></circle>`).join('')}</svg>`;
 }
 function showProgress() {
-  stopTimer(); setNav('progress');
-  const A = loadAtt();
+  stopTimer(); setNav('progress'); setCompany(CO.id);
+  const A = loadAtt().filter(forCo);
+  const head = `<div class="row"><a href="#" class="small backlink" id="tolanding">← All companies</a></div><div class="small muted">${CO.logo}</div><h1>Your ${CO.name} progress</h1>`;
+  const bindBack = () => { $('#tolanding').onclick = e => { e.preventDefault(); showLanding(); }; };
   if (!A.length) {
-    app.innerHTML = `<h1>Your progress</h1><p class="muted">No test attempts yet. Do any test (practice or timed) and your strengths, weak spots and pacing will show up here.</p><button class="btn primary" id="gohome">Go to practice</button>
+    app.innerHTML = `${head}<p class="muted">No ${CO.name} test attempts yet. Do any test (practice or timed) and your strengths, weak spots and pacing will show up here.</p><button class="btn primary" id="gohome">Go to ${CO.name} practice</button>
       <div class="grid" style="margin-top:16px;grid-template-columns:repeat(auto-fit,minmax(440px,1fr))">${viProgressCard()}</div>`;
-    $('#gohome').onclick = showHome; return;
+    $('#gohome').onclick = showHome; bindBack(); return;
   }
   const focus = [];
-  const cards = ['num', 'ind', 'verb', 'sjt'].map(key => {
-    const atts = A.filter(a => a.key === key);
+  const cards = CO.tests.map(key => {
+    const kind = KIND[key], atts = A.filter(a => a.key === key);
     if (!atts.length) return `<div class="card soon"><h3>${NAMES[key]}</h3><p class="small muted">Not attempted yet.</p><button class="btn tiny" data-start="${key}-p">Try it in practice mode</button></div>`;
     const recent = atts.slice(0, 10), items = recent.flatMap(a => a.items);
     const pcts = recent.map(a => Math.round(a.right / a.total * 100)).reverse();
     const timed = atts.filter(a => a.mode !== 'practice');
     const bestT = timed.length ? Math.max(...timed.map(a => Math.round(a.right / a.total * 100))) + '%' : '—';
-    const rows = skillRows(key, items), ps = paceStats(key, items);
+    const rows = skillRows(kind, items), ps = paceStats(kind, items);
     const hintRate = items.length ? items.filter(x => x.h).length / items.length : 0;
     const strengths = rows.filter(r => r.acc >= .8 && r.m >= 3).reverse().slice(0, 3);
     const weak = rows.filter(r => r.acc < .75 && r.m >= 2).slice(0, 3);
     weak.forEach(r => focus.push({ key, ...r }));
     const slow = ps && ps.avg > ps.T * 1.15;
     if (slow) focus.push({ key, label: 'Pace', acc: 0.5, advice: `You average ${Math.round(ps.avg)}s per question against a ${ps.T}s target. Turn on the Pace coach and practise guessing at the ping.` });
-    const sjtExtra = key === 'sjt' && items.length ? `<div class="small" style="margin-top:6px">"Most effective" picks right: <b>${Math.round(items.filter(x => x.mo).length / items.length * 100)}%</b> · "Least effective" picks right: <b>${Math.round(items.filter(x => x.lo).length / items.length * 100)}%</b></div>` : '';
+    const sjtExtra = kind === 'sjt' && items.length ? `<div class="small" style="margin-top:6px">"Best/most effective" picks right: <b>${Math.round(items.filter(x => x.mo).length / items.length * 100)}%</b> · "Worst/least effective" picks right: <b>${Math.round(items.filter(x => x.lo).length / items.length * 100)}%</b></div>` : '';
     return `<div class="card">
       <div class="row"><h3 style="margin:0">${NAMES[key]}</h3><span style="flex:1"></span><button class="btn tiny" data-start="${key}">Timed</button><button class="btn tiny" data-start="${key}-p">Practice</button></div>
       <div class="stats mini">
         <div class="stat"><div class="k">Attempts</div><div class="v">${atts.length}</div></div>
         <div class="stat"><div class="k">Best (timed)</div><div class="v">${bestT}</div></div>
         <div class="stat"><div class="k">Latest</div><div class="v">${pcts[pcts.length - 1]}%</div></div>
-        <div class="stat"><div class="k">Avg time / question</div><div class="v ${slow ? 'bad' : ''}">${ps ? Math.round(ps.avg) : 0}s <span class="small muted">/ ${TARGET[key]}s</span></div></div>
+        <div class="stat"><div class="k">Avg time / question</div><div class="v ${slow ? 'bad' : ''}">${ps ? Math.round(ps.avg) : 0}s <span class="small muted">/ ${TARGET[kind]}s</span></div></div>
         <div class="stat"><div class="k">Hints used</div><div class="v">${Math.round(hintRate * 100)}%</div></div>
       </div>
       <div class="small muted">Score trend (last ${pcts.length} attempts)</div>${sparkline(pcts)}
       <h4 style="margin:12px 0 4px">Skills (last ${recent.length} attempts)</h4>${barsHTML(rows)}${sjtExtra}
       ${strengths.length ? `<p class="small" style="margin-top:10px"><b style="color:var(--ok)">Strong:</b> ${strengths.map(r => esc(r.label)).join(' · ')}</p>` : ''}
-      ${weak.length || slow ? `<div class="notice small" style="margin-top:8px"><b>Work on:</b><ul style="margin:4px 0 0;padding-left:18px">${weak.map(r => `<li><b>${esc(r.label)}</b> (${Math.round(r.acc * 100)}%): ${r.advice}</li>`).join('')}${slow ? `<li><b>Pace</b>: averaging ${Math.round(ps.avg)}s vs ${ps.T}s target (${ps.over} of ${ps.n} answers over). Turn on the Pace coach and guess when it pings.</li>` : ''}</ul></div>` : ''}
+      ${weak.length || slow ? `<div class="notice small" style="margin-top:8px"><b>Work on:</b><ul style="margin:4px 0 0;padding-left:18px">${weak.map(r => `<li><b>${esc(r.label)}</b> (${Math.round(r.acc * 100)}%): ${r.advice}</li>`).join('')}${slow ? `<li><b>Pace</b>: averaging ${Math.round(ps.avg)}s vs ${ps.T}s target (${ps.over} of ${ps.n} answers over).</li>` : ''}</ul></div>` : ''}
     </div>`;
   });
   focus.sort((a, b) => a.acc - b.acc);
-  app.innerHTML = `<h1>Your progress</h1>
+  app.innerHTML = `${head}
     <p class="muted">Built from your last 10 attempts per test (practice, timed and mock). Saved in this browser only.</p>
     ${focus.length ? `<div class="card focus"><h3 style="margin-top:0">🎯 Focus next</h3><ol>${focus.slice(0, 3).map(f => `<li><b>${NAMES[f.key]}: ${esc(f.label)}</b>. ${f.advice}</li>`).join('')}</ol></div>` : `<div class="card focus"><h3 style="margin-top:0">🎯 Looking strong</h3><p class="small">No weak areas yet with enough data. Keep doing timed tests and mocks to confirm.</p></div>`}
     <div class="grid" style="margin-top:16px;grid-template-columns:repeat(auto-fit,minmax(440px,1fr))">${cards.join('')}${viProgressCard()}</div>`;
   app.querySelectorAll('[data-start]').forEach(b => b.onclick = () => launch(b.dataset.start));
+  bindBack();
 }
 
 /* ================= guide ================= */
 function showGuide() {
-  stopTimer(); setNav('guide');
+  stopTimer(); setNav('guide'); setCompany(CO.id);
+  const sections = CO.tests.map((k, i) => ({ id: 'g-' + k, n: i + 4, k }));
+  const last = sections.length + 4;
   app.innerHTML = `<div class="guide">
-  <h1>Online assessments: the guide</h1>
-  <p class="muted">Condensed from a recording of the real UBS test, prep-site guides, university careers services and student forums. Full notes with sources are in <a href="https://github.com/Rvyxzn/ubs-oa-practice/blob/main/RESEARCH.md" target="_blank" rel="noopener">RESEARCH.md</a>.</p>
-  <nav class="toc small"><a href="#g1">The UBS test</a> · <a href="#g2">What OAs are</a> · <a href="#g3">How to practise</a> · <a href="#g-num">Numerical</a> · <a href="#g-ind">Inductive</a> · <a href="#g-verb">Verbal</a> · <a href="#g-sjt">Culture Match</a> · <a href="#g-day">On the day</a></nav>
+  <div class="row"><a href="#" class="small backlink" id="tolanding">← All companies</a></div>
+  <div class="small muted">${CO.logo}</div>
+  <h1>${CO.name}: online assessment guide</h1>
+  <p class="muted">Condensed from recordings, prep-site guides, candidate accounts, careers services and ${CO.name}'s own pages. Full notes with sources are in <a href="https://github.com/Rvyxzn/ubs-oa-practice/blob/main/RESEARCH.md" target="_blank" rel="noopener">RESEARCH.md</a>.</p>
+  <nav class="toc small"><a href="#g1">The ${CO.name} process</a> · <a href="#g2">What OAs are</a> · <a href="#g3">How to practise</a> · ${sections.map(s => `<a href="#${s.id}">${NAMES[s.k]}</a>`).join(' · ')} · <a href="#g-day">On the day</a></nav>
 
-  <h2 id="g1">1. What the UBS test actually looks like</h2>
-  <p>From a 2024 screen recording of the UBS Graduate Talent Program portal (maptq.com, © Aon):</p>
-  <table>
-    <tr><th>Section</th><th>Format</th><th>Confidence</th></tr>
-    <tr><td><b>Inductive Reasoning (clx)</b></td><td>Listed first on the task list and already completed in the video. Content not shown. Aon's version: spot the figure that breaks a rule.</td><td>Seen (content inferred)</td></tr>
-    <tr><td><b>Numerical Reasoning</b></td><td><b>18 statements, 6 minutes</b>. True / False / Cannot say. 6 data-sheet tabs for one fictional company. You find the right sheet yourself. You can go back and change answers, and the test auto-ends at 6:00. Whole assessment about 18 minutes.</td><td>Seen directly</td></tr>
-    <tr><td>Verbal reasoning</td><td>Aon "scales verbal": passages with True / False / Cannot say statements.</td><td>Reported for some roles</td></tr>
-    <tr><td><b>Culture Match (SJT)</b></td><td>Korn Ferry. 1 practice question, then <b>18 scenarios in one continuing story</b>. Click the most effective response, then the least effective. Untimed (~20 min). Complete within 5 days of the invite.</td><td>Seen directly (2024 recording)</td></tr>
-    <tr><td><b>Video interview (HireVue)</b></td><td>After passing the tests. <b>7 questions</b>, <b>2 min to prepare + 2 min to record</b> each, <b>one take only</b>. Why UBS, qualities for the role, competency questions, and a final "anything to add".</td><td>Candidate account (2025)</td></tr>
-  </table>
-  <p><b>Rules reported for apprenticeships:</b> complete within <b>7 days</b> of the invite, <b>one attempt</b>, no retakes. Tests vary by business area, so check your invitation email.</p>
+  <h2 id="g1">1. What the ${CO.name} process looks like</h2>
+  <table><tr><th>Stage / test</th><th>Format</th><th>Source / confidence</th></tr>${CO.guideRows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>
+  <p>${CO.rules}</p>
 
   <h2 id="g2">2. What online assessments are</h2>
   <p>Online assessments (OAs) are timed tests employers use to filter large applicant pools before interviews. They measure how fast and accurately you reason, not what you've memorised. For degree apprenticeships, they usually come straight after the application form.</p>
   <table>
     <tr><th>Type</th><th>What it tests</th><th>Main providers</th></tr>
-    <tr><td>Numerical reasoning</td><td>Reading tables and charts; %, ratios and differences under time pressure</td><td>Aon (cut-e), SHL, Cappfinity, Talent Q</td></tr>
+    <tr><td>Numerical reasoning</td><td>Reading tables and charts; %, ratios and differences under time pressure</td><td>Aon (cut-e), SHL, Kenexa, Cappfinity</td></tr>
     <tr><td>Verbal reasoning</td><td>True / False / Cannot say from a passage</td><td>Aon, SHL, Kenexa</td></tr>
-    <tr><td>Inductive / logical / diagrammatic</td><td>Finding rules in shape patterns</td><td>Aon, SHL, Saville</td></tr>
+    <tr><td>Inductive / logical / diagrammatic</td><td>Finding rules in shape patterns or sequences</td><td>Aon, SHL, Saville, Kenexa</td></tr>
     <tr><td>Situational judgement (SJT)</td><td>Work behaviour and fit with company values</td><td>Korn Ferry, Cappfinity, SHL</td></tr>
-    <tr><td>Gamified</td><td>Attention, memory, risk (e.g. Aon switchChallenge, Arctic Shores, pymetrics)</td><td>Aon, Arctic Shores, Harver</td></tr>
-    <tr><td>Personality questionnaire</td><td>Work style; no right answers</td><td>SHL OPQ, Hogan</td></tr>
+    <tr><td>Gamified</td><td>Attention, memory, risk</td><td>Aon, Arctic Shores, Harver</td></tr>
     <tr><td>Video interview</td><td>Recorded answers to set questions</td><td>HireVue, Sonru</td></tr>
   </table>
 
   <h2 id="g3">3. How to practise</h2>
   <ol>
     <li><b>Learn each format untimed first</b> (Practice + feedback, with hints), then switch to timed tests with the Pace coach on.</li>
-    <li><b>Review every mistake.</b> Repetition alone doesn't raise scores, but understanding errors does. Your <b>Progress</b> page shows which skills are weakest.</li>
-    <li><b>Do Aon's own free practice tests</b> (UBS reportedly links to them), then free sets on AssessmentDay, Graduates First and JobTestPrep's samples.</li>
-    <li><b>Simulate the real conditions:</b> quiet room, laptop, a calculator you're fast with, pen and paper, no phone. Do mocks without hints.</li>
-    <li><b>Spread practice across days</b> (e.g. 20 minutes a day for 1–2 weeks) rather than cramming.</li>
+    <li><b>Review every mistake.</b> Your Progress page shows which skills are weakest.</li>
+    <li><b>Do the provider's own free practice tests</b> where they exist, then free sets on AssessmentDay and Graduates First.</li>
+    <li><b>Simulate real conditions:</b> quiet room, laptop, calculator, pen and paper, no phone. Do mocks without hints.</li>
+    <li><b>Spread practice across days</b> (e.g. 20 minutes a day for 1–2 weeks).</li>
   </ol>
+  ${sections.map(s => `<h2 id="${s.id}">${s.n}. ${NAMES[s.k]}</h2>${adviceHTML(s.k)}`).join('')}
 
-  <h2 id="g-num">4. Numerical reasoning: how to answer</h2>${adviceHTML('num')}
-  <h2 id="g-ind">5. Inductive reasoning: finding patterns</h2>${adviceHTML('ind')}
-  <h2 id="g-verb">6. Verbal reasoning: pulling out the key data</h2>${adviceHTML('verb')}
-  <h2 id="g-sjt">7. Culture Match: tailoring to the firm</h2>
-  <p>Situational judgement tests score you against what <i>that firm</i> considers effective behaviour. The trick is to learn the firm's stated values and judge every option against them. More firms will be added. For now, here's UBS.</p>
-  ${adviceHTML('sjt')}
-
-  <h2 id="g-day">8. On the day</h2>
+  <h2 id="g-day">${last}. On the day</h2>
   <ul>
     <li>Use a laptop with a stable connection, never your phone. Close other tabs. Have a calculator, paper and pen ready.</li>
-    <li>Read the instructions and do the example questions; the timer only starts with the first real statement.</li>
-    <li>Take the tests early in the 7-day window, when you're fresh, rather than at the deadline.</li>
-    <li>Need adjustments (extra time, screen reader)? Contact UBS <i>before</i> starting.</li>
+    <li>Read the instructions and do the example questions; timers usually start with the first real question.</li>
+    <li>Do the tests early in the window, when you're fresh, not at the deadline.</li>
+    <li>Need adjustments (extra time, screen reader)? Contact ${CO.name} <i>before</i> starting.</li>
   </ul>
   </div>`;
   app.querySelectorAll('.toc a').forEach(a => a.onclick = e => { e.preventDefault(); const t = document.getElementById(a.getAttribute('href').slice(1)); if (t) t.scrollIntoView({ behavior: 'smooth' }); });
+  $('#tolanding').onclick = e => { e.preventDefault(); showLanding(); };
+  window.scrollTo(0, 0);
 }
 
+/* ================= navigation ================= */
 function setNav(v) { document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.go === v)); }
+const leaveOK = () => !activeTimer || confirm('Leave the current test? Progress will be lost.');
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
-  if (activeTimer && !confirm('Leave the current test? Progress will be lost.')) return;
+  if (!leaveOK()) return;
   ({ home: showHome, interview: () => showInterview('sim'), progress: showProgress, guide: showGuide })[b.dataset.go]();
 });
-showHome();
+$('#brand').onclick = () => { if (leaveOK()) showLanding(); };
+$('#cochip').onclick = () => { if (leaveOK()) showLanding(); };
+setCompany(settings.company || 'ubs');
+showLanding();
 </script>
 </body>
 </html>

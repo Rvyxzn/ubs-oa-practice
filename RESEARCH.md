@@ -94,6 +94,29 @@ _Answers for items 1–16 are worked out from the visible data, not from the tes
 
 **Other reports (secondary):** 4–7 questions; some apprentice reports of ~1 min prep / 2 min answer; prompts like "a time you organised something", "a time something did not go to plan", "Why private banking?" (PWMA apprenticeship), and a current-affairs question ([GraduatesFirst](https://www.graduatesfirst.com/ubs-interviews), [level6.uk](https://www.level6.uk/employers/ubs), [Glassdoor apprenticeship](https://www.glassdoor.com/Interview/UBS-Apprenticeship-Interview-Questions-EI_IE3419.0,3_KO4,18.htm), [WallStreetOasis](https://www.wallstreetoasis.com/forum/investment-banking/ubs-sonru-first-round-video-interview)). Banking HireVues are mostly behavioural ([IGotAnOffer](https://igotanoffer.com/en/advice/investment-banking-hirevue-interviews), [eFinancialCareers](https://www.efinancialcareers.com/news/2023/11/hirevue-questions-barclays-deutsche-bank-ubs)). Delivery advice (look at the lens, eye-level camera, front lighting, record and watch back, check the retake rules) comes from [HireVue support](https://hirevuesupport.zendesk.com/hc/en-us/articles/360028139732-Preparing-for-your-Interview), [HireVue's STAR guide](https://hirevue.com/blog/candidates/star-method-for-video-interviews), [Colorado HR](https://www.colorado.edu/hr/sites/default/files/attached-files/tips_for_video_interviewing_and_hirevue_3-25-21_with_logo.pdf) and [Sheffield Hallam](https://blogs.shu.ac.uk/shuprogressblog/files/2022/10/Video-and-phone-interview-tips.pdf). Searches of Reddit, TikTok and LinkedIn didn't surface usable first-hand UBS threads.
 
+## 1d. Bank of America: early careers / UK apprenticeships
+
+**Evidence quality:** No recordings of the real Bank of America online tests were found. YouTube searches returned generic prep videos (CandiMentor, which says its examples are "original practice" questions, not real items; Online Training for Everyone; JobConquer) and HireVue strategy videos (Voomer). The formats below come from prep guides and Bank of America's own pages. Treat them as likely, and check your invitation.
+
+**Process (UK/EMEA)**
+- Application: CV upload + competency questions → online assessment (varies by role) → HireVue video interview → assessment centre with two interviews (competency + technical/role-based). [Level6](https://www.level6.uk/employers/bank-of-america), [GraduatesFirst](https://www.graduatesfirst.com/bank-of-america-aptitude-tests)
+- 2027 apprenticeships (Global Markets, Data Science, COO, Technology in Bromley/Chester, Global Payment Solutions…) recruit on a **rolling basis**, with assessments starting before the deadline. Typical eligibility: 3 years' UK residence, right to work, GCSE Maths and English at grade 5 or above (some roles higher). [BofA careers](https://careers.bankofamerica.com/en-us/students/job-detail/15333/emea-global-markets-apprenticeship-2027-london-london-united-kingdom)
+
+**Online tests (GraduatesFirst unless noted)**
+- Provider: **Kenexa or Glider**, depending on role (SHL in some reports: [CareerTestPrep](https://www.careertestprep.com/knowledge/bank-of-america-aptitude-test)).
+- **Numerical:** 20 questions in 20 minutes. Charts, tables, percentages. 5 options, one correct.
+- **Logical:** sequences of five diagrams, 5 options. "Around 24 questions in around 12 minutes", which may vary.
+- **Verbal:** listed but not described.
+- **Situational judgement:** four options, pick best and worst. 20–30 min, no strict per-question limit. Judged against BofA's values. Reportedly no going back once you press Next.
+- Retake after six months (prep sites).
+
+**Video interview**
+- HireVue on-demand. ~30s prep, up to 3 min per answer, practice questions available ([Level6](https://www.level6.uk/employers/bank-of-america)). Other reports: 5–8 questions, 30s prep / 2 min answer, 2 optional retakes ([Assessment-Training](https://blog.assessment-training.com/interview-questions/bank-of-america-hirevue-interview-questions)).
+- Apprentice reports: 3 recorded personal questions (e.g. 5-year goals, situation questions), a project walkthrough, and coding tasks for tech roles ([Glassdoor apprentice](https://www.glassdoor.co.uk/Interview/Bank-of-America-Apprentice-Interview-Questions-EI_IE8874.0,15_KO16,26.htm), [FastPrep](https://www.fastprep.io/experience/bank-of-america-oa-october-2025-3f92wt26k6)).
+- Voomer (ex-hiring manager, YouTube): BofA's values translate to the competencies customer service, integrity, diversity and teamwork. Expect questions like "a time your values were challenged", "training someone new", "going above and beyond for a customer", "an angry customer", "working with someone from a different background". Use STAR. For motivational questions, link what you enjoy to what the bank values.
+
+**Values & strategy:** Deliver together · Act responsibly · Realize the power of our people · Trust the team ([2026 proxy statement](https://www.sec.gov/Archives/edgar/data/70858/000119312526118929/d43888ddef14a.htm)). Strategy: **Responsible Growth**, meaning grow with a client focus, within a risk framework, sustainably ([BofA](https://about.bankofamerica.com/en/our-company/responsible-growth)).
+
 ## 2. UBS: other reported details (secondary sources)
 
 - Up to **four** test types depending on business area: **numerical, verbal, inductive/logical reasoning**, and a **Culture Match** situational-judgement questionnaire.
